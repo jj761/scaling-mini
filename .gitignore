@@ -6,3 +6,5 @@ data/raw/
 data/tokens/
 results/ckpt/
 results/locks/
+results_pilot.log
+results_batch.log

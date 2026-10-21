@@ -30,8 +30,8 @@ schedule:
 
 batch:
   tps_divisor: 600              # tokens_per_step = clamp(2**round(log2(D/600)), min, max)
-  tps_min: 2048
-  tps_max: 16384
+  tps_min: 1024                 # fixed batch (CHANGELOG 2026-10-22, docs/BATCH_STUDY.md)
+  tps_max: 1024
 
 grid:
   budgets_core: [3.0e+12, 1.0e+13, 3.0e+13, 1.0e+14]

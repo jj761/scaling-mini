@@ -1,0 +1,16 @@
+{
+ "kind": "seed",
+ "tier": 1,
+ "C": 3000000000000.0,
+ "L": 3,
+ "d": 64,
+ "D_used": 2867200,
+ "tps": 4096,
+ "steps": 700,
+ "warmup": 39,
+ "peak_lr": 0.024,
+ "beta2": 0.99,
+ "seed_init": 2028,
+ "seed_data": 2028,
+ "run_id": "seed_L3d64_C3e12_3301104749"
+}

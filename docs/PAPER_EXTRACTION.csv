@@ -1,0 +1,20 @@
+paper_id,quantity,value_as_printed,units,applies_to,location,checker_1,checker_2,date_checked,comparable_to_ours,caveat
+P1 Kaplan 2020 (arXiv 2001.08361),alpha_N,0.076,dimensionless,"L(N) pure power law, non-embedding N, converged, WebText2 BPE",UNVERIFIED (build plan 2.1),,,,roughly,"no offset term; tokens not chars"
+P1 Kaplan 2020,alpha_D,0.095,dimensionless,"L(D) pure power law, early stopping",UNVERIFIED (build plan 2.1),,,,roughly,"joint fit Table 2 reports ~0.103"
+P1 Kaplan 2020,alpha_C_min,0.050,dimensionless,L(C_min),UNVERIFIED (build plan 2.1),,,,no,"uses batch-optimal compute C_min"
+P1 Kaplan 2020,a (N_opt ~ C^a),0.73,dimensionless,"compute-efficient allocation vs C_min, non-embedding N, 6N",UNVERIFIED (build plan 2.1; Table 6 / eq. 1.7?),,,,yes with caveats,"Porian et al. report a different value for reproducing Kaplan; record which definition"
+P1 Kaplan 2020,b (D_opt ~ C^b),0.27,dimensionless,as above,UNVERIFIED (build plan 2.1),,,,yes with caveats,
+P2 Hoffmann 2022 (arXiv 2203.15556),a approach 1,0.50,dimensionless,"fixed sizes, varied horizons",UNVERIFIED (build plan 2.2; Table 2?),,,,yes with caveats,
+P2 Hoffmann 2022,a approach 2 (IsoFLOP),0.49,dimensionless,"9 budgets 6e18-3e21, parabola minima",UNVERIFIED (build plan 2.2),,,,yes with caveats,our method mirrors this
+P2 Hoffmann 2022,b approach 2,0.51,dimensionless,as above,UNVERIFIED (build plan 2.2),,,,yes with caveats,
+P2 Hoffmann 2022,a approach 3 (parametric),0.46,dimensionless,"L = E + A/N^alpha + B/D^beta, Huber on log L",UNVERIFIED (build plan 2.2),,,,yes with caveats,
+P2 Hoffmann 2022,b approach 3,0.54,dimensionless,as above,UNVERIFIED (build plan 2.2),,,,yes with caveats,
+P2 Hoffmann 2022,alpha,0.34,dimensionless,approach 3 surface,UNVERIFIED (build plan 2.2),,,,roughly,
+P2 Hoffmann 2022,beta,0.28,dimensionless,approach 3 surface,UNVERIFIED (build plan 2.2),,,,roughly,
+P2 Hoffmann 2022,"E, A, B","1.69, 406.4, 410.7",nats/token,approach 3 surface,UNVERIFIED (build plan 2.2),,,,no,different data/units/scale
+P3 Porian 2024 (arXiv 2406.19146),a reproducing Kaplan (OpenWebText2),0.864,dimensionless,factor-by-factor table,UNVERIFIED (build plan 2.3),,,,qualitative,
+P3 Porian 2024,a + last-layer FLOPs,0.699,dimensionless,as above,UNVERIFIED (build plan 2.3),,,,no,"head term is <=2.6% of our FLOPs (V=27)"
+P3 Porian 2024,a + warmup fix,0.603,dimensionless,as above,UNVERIFIED (build plan 2.3),,,,qualitative,
+P3 Porian 2024,a + cosine per budget,0.574,dimensionless,as above,UNVERIFIED (build plan 2.3),,,,qualitative,
+P3 Porian 2024,a + optimizer tuning,0.518,dimensionless,as above,UNVERIFIED (build plan 2.3),,,,yes with caveats,
+P4 Pearce & Song 2024 (arXiv 2406.12907),main claim,"non-embedding vs total N explains much of the gap",text,,UNVERIFIED (build plan 2.4),,,,qualitative,
