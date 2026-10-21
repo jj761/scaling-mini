@@ -1,6 +1,6 @@
 """Project CLI. Usage: python tasks.py <command> [args]
 
-Implemented: setup, test, data [--verify], probe [--seconds S --sizes i ...]. The rest are stubs until their build step (docs/IMPLEMENTATION_PLAN.md, section C).
+Implemented: setup, test, data [--verify], probe, calibrate, pilot, status. The rest are stubs until their build step (docs/IMPLEMENTATION_PLAN.md, section C).
 """
 from __future__ import annotations
 
@@ -13,42 +13,16 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "src"))
+from scalemini.hostinfo import cpu_model, physical_cores  # noqa: E402
+
 PACKAGES = ["torch", "numpy", "scipy", "pandas", "matplotlib", "yaml", "pytest"]
 
+SCRIPTS = {"probe": "probe.py", "calibrate": "calibrate.py", "pilot": "pilot.py"}
 PENDING = {
-    "design": "C9", "calibrate": "C11", "pilot": "C12-C13",
-    "run": "C15", "status": "C10", "analyze": "C16", "samples": "C18",
+    "design": "C14", "run": "C15", "analyze": "C16", "samples": "C18",
     "final-test": "C18", "check-numbers": "C19",
 }
-
-
-def cpu_model() -> str:
-    if sys.platform == "win32":
-        import winreg
-        key = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,
-                             r"HARDWARE\DESCRIPTION\System\CentralProcessor\0")
-        return winreg.QueryValueEx(key, "ProcessorNameString")[0].strip()
-    if sys.platform == "darwin":
-        return subprocess.run(["sysctl", "-n", "machdep.cpu.brand_string"],
-                              capture_output=True, text=True).stdout.strip()
-    for line in Path("/proc/cpuinfo").read_text().splitlines():
-        if line.startswith("model name"):
-            return line.split(":", 1)[1].strip()
-    return platform.processor() or "UNKNOWN"
-
-
-def physical_cores() -> int | None:
-    try:
-        import psutil  # optional
-        return psutil.cpu_count(logical=False)
-    except ImportError:
-        pass
-    if sys.platform == "win32":
-        out = subprocess.run(["powershell", "-NoProfile", "-Command",
-                              "(Get-CimInstance Win32_Processor | Measure-Object NumberOfCores -Sum).Sum"],
-                             capture_output=True, text=True).stdout.strip()
-        return int(out) if out.isdigit() else None
-    return None
 
 
 def cmd_setup() -> int:
@@ -142,6 +116,23 @@ def cmd_data(args: list[str]) -> int:
     return 0
 
 
+def cmd_status(args: list[str]) -> int:
+    """Status of every run that has a spec file (results/specs), grouped by kind."""
+    from collections import Counter
+    from scalemini.grid import RunSpec
+    from scalemini.runner import status
+    specs = [RunSpec.from_dict(json.loads(p.read_text(encoding="utf-8")))
+             for p in sorted((ROOT / "results" / "specs").glob("*.json"))]
+    rows = status(specs)
+    for kind in sorted({r["kind"] for r in rows}):
+        c = Counter(r["status"] for r in rows if r["kind"] == kind)
+        print(f"{kind:9s} " + "  ".join(f"{k}={v}" for k, v in sorted(c.items())))
+    bad = [r for r in rows if r["status"] in ("stale", "interrupted", "diverged")]
+    for r in bad:
+        print(f"  {r['status']:11s} {r['run_id']}")
+    return 0
+
+
 def cmd_test(args: list[str]) -> int:
     return subprocess.call([sys.executable, "-m", "pytest", *args], cwd=ROOT)
 
@@ -157,8 +148,10 @@ def main(argv: list[str]) -> int:
         return cmd_test(rest)
     if cmd == "data":
         return cmd_data(rest)
-    if cmd == "probe":
-        return subprocess.call([sys.executable, str(ROOT / "scripts" / "probe.py"), *rest], cwd=ROOT)
+    if cmd in SCRIPTS:
+        return subprocess.call([sys.executable, str(ROOT / "scripts" / SCRIPTS[cmd]), *rest], cwd=ROOT)
+    if cmd == "status":
+        return cmd_status(rest)
     if cmd in PENDING:
         print(f"'{cmd}' is not built yet (build step {PENDING[cmd]}).")
         return 2

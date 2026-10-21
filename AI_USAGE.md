@@ -7,3 +7,4 @@ This file records which files a coding agent (Claude Code) produced. The team re
 | 2026-10-21 | docs/IMPLEMENTATION_PLAN.md | agent, from the team's build plan | |
 | 2026-10-21 | config.yaml, tasks.py, src/scalemini/{config,flops,model}.py, tests/test_{config,flops,model,imports}.py | agent | |
 | 2026-10-21 | src/scalemini/{data,grid,schedule}.py (partial), scripts/probe.py, tests/test_{data,grid}.py, tasks.py data/probe | agent | |
+| 2026-10-21 | src/scalemini/{schedule,grid,train,fits,runner,hostinfo}.py, scripts/{calibrate,pilot}.py, tests/test_{schedule,train,fits,runner}.py | agent | |

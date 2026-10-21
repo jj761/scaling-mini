@@ -3,7 +3,7 @@ import ast
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1] / "src" / "scalemini"
-NO_TORCH = {"config", "flops", "schedule", "fits", "analysis", "grid"}
+NO_TORCH = {"config", "flops", "schedule", "fits", "analysis", "grid", "hostinfo"}
 
 
 def _imports(path):

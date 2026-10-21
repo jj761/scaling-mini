@@ -28,7 +28,7 @@ from scalemini.flops import fpt  # noqa: E402
 from scalemini.grid import cells  # noqa: E402
 from scalemini.model import GPT, param_groups  # noqa: E402
 from scalemini.schedule import tokens_per_step  # noqa: E402
-from tasks import cpu_model, physical_cores  # noqa: E402
+from scalemini.hostinfo import cpu_model, physical_cores  # noqa: E402
 
 WARMUP_STEPS = 10
 
@@ -75,6 +75,8 @@ def main():
     ap.add_argument("--sizes", type=int, nargs="*", help="indices into config model.sizes")
     ap.add_argument("--threads", type=int, nargs="*", help="default: 1 and all physical cores")
     ap.add_argument("--vocab", type=int, default=27)
+    ap.add_argument("--worker", action="store_true",
+                    help="time one size at one thread count; print one JSON line (used by calibrate.py)")
     a = ap.parse_args()
 
     cfg = load_config()
@@ -84,10 +86,18 @@ def main():
     sizes = [cfg.model.sizes[i] for i in a.sizes] if a.sizes is not None else list(cfg.model.sizes)
     grid = cells(cfg, V)
 
+    def typical_tps(L, d):
+        Ds = sorted(c["D"] for c in grid if (c["L"], c["d"]) == (L, d))
+        return tokens_per_step(Ds[len(Ds) // 2], cfg.batch.tps_min, cfg.batch.tps_max, cfg.batch.tps_divisor)
+
+    if a.worker:
+        (L, d), t = sizes[0], thread_list[0]
+        print(json.dumps(time_size(L, d, typical_tps(L, d), t, a.seconds, cfg, V)))
+        return
+
     results = []
     for L, d in sizes:
-        Ds = sorted(c["D"] for c in grid if (c["L"], c["d"]) == (L, d))
-        tps = tokens_per_step(Ds[len(Ds) // 2], cfg.batch.tps_min, cfg.batch.tps_max, cfg.batch.tps_divisor)
+        tps = typical_tps(L, d)
         for t in thread_list:
             r = time_size(L, d, tps, t, a.seconds, cfg, V)
             results.append(r)
