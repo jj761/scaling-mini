@@ -39,6 +39,27 @@ def test_missing_key_raises(tmp_path):
         load_config(_write(tmp_path, raw))
 
 
+def test_numeric_string_rejected(tmp_path):
+    p = tmp_path / "c.yaml"
+    text = (ROOT / "config.yaml").read_text(encoding="utf-8").replace("3.0e+12", "3.0e12", 1)
+    p.write_text(text, encoding="utf-8")
+    with pytest.raises(ValueError, match="looks like a number"):
+        load_config(p)
+
+
+def test_scalar_type_checked(tmp_path):
+    raw = _raw()
+    raw["context"] = "128x"
+    with pytest.raises(ValueError, match="expected int"):
+        load_config(_write(tmp_path, raw))
+
+
+def test_all_numbers_are_numbers():
+    cfg = load_config()
+    assert all(isinstance(c, float) for c in cfg.grid.budgets_core + cfg.grid.budgets_supplementary)
+    assert isinstance(cfg.grid.D_min, float) and isinstance(cfg.fits.huber_delta, float)
+
+
 def test_hash_stable_and_sensitive(tmp_path):
     assert config_hash(load_config()) == config_hash(load_config())
     raw = _raw()

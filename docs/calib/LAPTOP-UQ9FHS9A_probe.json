@@ -1,0 +1,181 @@
+{
+  "recorded_utc": "2026-10-21T13:59:34+00:00",
+  "host": "LAPTOP-UQ9FHS9A",
+  "cpu_model": "12th Gen Intel(R) Core(TM) i7-1255U",
+  "physical_cores": 10,
+  "torch": "2.14.1+cpu",
+  "seconds_per_config": 40.0,
+  "results": [
+    {
+      "L": 2,
+      "d": 32,
+      "tps": 16384,
+      "threads": 1,
+      "steps_timed": 264,
+      "s_per_step_median": 0.14377424999838695,
+      "s_per_step_mean": 0.15195373446961943,
+      "tokens_per_s": 113956.42822121359,
+      "gflops_effective": 23.104893734707495
+    },
+    {
+      "L": 2,
+      "d": 32,
+      "tps": 16384,
+      "threads": 10,
+      "steps_timed": 391,
+      "s_per_step_median": 0.10155109997140244,
+      "s_per_step_mean": 0.10242271278773452,
+      "tokens_per_s": 161337.49417400558,
+      "gflops_effective": 32.71149961876798
+    },
+    {
+      "L": 2,
+      "d": 48,
+      "tps": 16384,
+      "threads": 1,
+      "steps_timed": 180,
+      "s_per_step_median": 0.21661945001687855,
+      "s_per_step_mean": 0.22323925944704873,
+      "tokens_per_s": 75634.94413231772,
+      "gflops_effective": 31.3673240305548
+    },
+    {
+      "L": 2,
+      "d": 48,
+      "tps": 16384,
+      "threads": 10,
+      "steps_timed": 253,
+      "s_per_step_median": 0.15996299998369068,
+      "s_per_step_mean": 0.15870559841887694,
+      "tokens_per_s": 102423.68548770942,
+      "gflops_effective": 42.47715084546285
+    },
+    {
+      "L": 3,
+      "d": 64,
+      "tps": 16384,
+      "threads": 1,
+      "steps_timed": 83,
+      "s_per_step_median": 0.45690260000992566,
+      "s_per_step_mean": 0.48594666144555343,
+      "tokens_per_s": 35858.846064005935,
+      "gflops_effective": 37.481387130710075
+    },
+    {
+      "L": 3,
+      "d": 64,
+      "tps": 16384,
+      "threads": 10,
+      "steps_timed": 122,
+      "s_per_step_median": 0.3258022000081837,
+      "s_per_step_mean": 0.32830700163918425,
+      "tokens_per_s": 50288.180987078835,
+      "gflops_effective": 52.56362060038218
+    },
+    {
+      "L": 4,
+      "d": 80,
+      "tps": 16384,
+      "threads": 1,
+      "steps_timed": 44,
+      "s_per_step_median": 0.8808573000133038,
+      "s_per_step_mean": 0.9248004909128543,
+      "tokens_per_s": 18600.061553389576,
+      "gflops_effective": 39.17619364621126
+    },
+    {
+      "L": 4,
+      "d": 80,
+      "tps": 16384,
+      "threads": 10,
+      "steps_timed": 66,
+      "s_per_step_median": 0.6287944999930914,
+      "s_per_step_mean": 0.6162534515121175,
+      "tokens_per_s": 26056.20755299229,
+      "gflops_effective": 54.88062659641448
+    },
+    {
+      "L": 4,
+      "d": 112,
+      "tps": 16384,
+      "threads": 1,
+      "steps_timed": 29,
+      "s_per_step_median": 1.3863846000167541,
+      "s_per_step_mean": 1.4099435586209312,
+      "tokens_per_s": 11817.788512510888,
+      "gflops_effective": 47.04576518753294
+    },
+    {
+      "L": 4,
+      "d": 112,
+      "tps": 16384,
+      "threads": 10,
+      "steps_timed": 43,
+      "s_per_step_median": 0.9613080999697559,
+      "s_per_step_mean": 0.9454953441813285,
+      "tokens_per_s": 17043.443200484282,
+      "gflops_effective": 67.8487202532175
+    },
+    {
+      "L": 6,
+      "d": 128,
+      "tps": 8192,
+      "threads": 1,
+      "steps_timed": 31,
+      "s_per_step_median": 1.292395199998282,
+      "s_per_step_mean": 1.3210773161263205,
+      "tokens_per_s": 6338.618404038401,
+      "gflops_effective": 48.797422757438156
+    },
+    {
+      "L": 6,
+      "d": 128,
+      "tps": 8192,
+      "threads": 10,
+      "steps_timed": 45,
+      "s_per_step_median": 0.9077044000150636,
+      "s_per_step_mean": 0.9062011111074955,
+      "tokens_per_s": 9024.964514729741,
+      "gflops_effective": 69.47807561905991
+    },
+    {
+      "L": 8,
+      "d": 160,
+      "tps": 8192,
+      "threads": 1,
+      "steps_timed": 16,
+      "s_per_step_median": 2.5578472500201315,
+      "s_per_step_mean": 2.6018300687537703,
+      "tokens_per_s": 3202.6932022369692,
+      "gflops_effective": 50.50929016929498
+    },
+    {
+      "L": 8,
+      "d": 160,
+      "tps": 8192,
+      "threads": 10,
+      "steps_timed": 25,
+      "s_per_step_median": 1.6446073000552133,
+      "s_per_step_mean": 1.6437557400064542,
+      "tokens_per_s": 4981.128321469189,
+      "gflops_effective": 78.556777022492
+    }
+  ],
+  "projection_core_grid": {
+    "threads_1": {
+      "cells": 20,
+      "of": 20,
+      "serial_hours_one_process": 4.208202889121643
+    },
+    "threads_10": {
+      "cells": 20,
+      "of": 20,
+      "serial_hours_one_process": 2.935201825138797
+    },
+    "ideal_parallel_1thread_procs": {
+      "processes": 10,
+      "hours": 0.4208202889121643,
+      "note": "[Guessing] assumes perfect scaling over physical cores; measured in C11"
+    }
+  }
+}

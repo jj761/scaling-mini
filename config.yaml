@@ -34,10 +34,10 @@ batch:
   tps_max: 16384
 
 grid:
-  budgets_core: [3.0e12, 1.0e13, 3.0e13, 1.0e14]
-  budgets_supplementary: [1.0e12]
-  D_min: 1.0e6
-  D_max: 9.0e7
+  budgets_core: [3.0e+12, 1.0e+13, 3.0e+13, 1.0e+14]
+  budgets_supplementary: [1.0e+12]
+  D_min: 1.0e+6
+  D_max: 9.0e+7
   flop_count: exact
 
 lr_sweep:
@@ -49,7 +49,7 @@ seeds:
   base: 2026
   grid_offset: 1000             # ADDED: grid seeds differ from sweep seeds (winner's curse)
   extra_seeds: 2
-  noise_cells: [[3.0e12, [3, 64]], [1.0e13, [4, 80]], [3.0e13, [4, 112]]]
+  noise_cells: [[3.0e+12, [3, 64]], [1.0e+13, [4, 80]], [3.0e+13, [4, 112]]]
 
 eval:
   fit_slice: [0, 2000000]       # val chars used for final loss and fits
@@ -62,7 +62,7 @@ fits:
   n_starts: 60
   bootstrap_resamples: 2000
   bootstrap_seed: 2026
-  n_search_range: [1.0e3, 1.0e9]
+  n_search_range: [1.0e+3, 1.0e+9]
 
 compute:
   allowance_hours_per_machine: 72   # ADDED: set by team at G0 [Guessing]

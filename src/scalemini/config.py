@@ -4,6 +4,7 @@ from __future__ import annotations
 import dataclasses
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -117,9 +118,16 @@ class Config:
     compute: Compute
 
 
-def _freeze(v: Any) -> Any:
+_NUMERIC_STR = re.compile(r"^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$")
+_SCALARS = {"int": int, "float": (int, float), "str": str, "bool": bool}
+
+
+def _freeze(v: Any, where: str) -> Any:
     if isinstance(v, list):
-        return tuple(_freeze(x) for x in v)
+        return tuple(_freeze(x, where) for x in v)
+    if isinstance(v, str) and _NUMERIC_STR.match(v):
+        # PyYAML (YAML 1.1) reads 3.0e12 as a string; it must be written 3.0e+12
+        raise ValueError(f"{where}: {v!r} is a string that looks like a number; write e.g. 3.0e+12")
     return v
 
 
@@ -136,10 +144,13 @@ def _build(cls, raw: dict, where: str):
     kwargs = {}
     for name, f in fields.items():
         v = raw[name]
-        if dataclasses.is_dataclass(f.type) or (isinstance(f.type, str) and f.type in _SECTIONS):
+        if f.type in _SECTIONS:
             v = _build(_SECTIONS[f.type], v, f"{where}.{name}")
         else:
-            v = _freeze(v)
+            v = _freeze(v, f"{where}.{name}")
+            want = _SCALARS.get(f.type)
+            if want and (not isinstance(v, want) or (f.type != "bool" and isinstance(v, bool))):
+                raise ValueError(f"{where}.{name}: expected {f.type}, got {type(v).__name__} {v!r}")
         kwargs[name] = v
     return cls(**kwargs)
 
