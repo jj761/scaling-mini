@@ -1,0 +1,16 @@
+recorded_utc: 2026-10-21T13:42:34+00:00
+host: LAPTOP-UQ9FHS9A
+os: Windows-11-10.0.26300-SP0
+python: 3.13.5
+cpu_model: 12th Gen Intel(R) Core(TM) i7-1255U
+logical_cores: 12
+physical_cores: 10
+torch: 2.14.1+cpu
+numpy: 2.5.4
+scipy: 1.18.1
+pandas: 3.0.6
+matplotlib: 3.11.2
+yaml: 6.0.3
+pytest: 9.1.1
+torch_num_threads_default: 10
+torch_parallel_info: ['ATen/Parallel:', '\tat::get_num_threads() : 10', '\tat::get_num_interop_threads() : 10']

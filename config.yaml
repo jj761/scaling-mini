@@ -1,0 +1,70 @@
+# Every fixed setting. Frozen at the protocol tag (C14); after that, changes need a CHANGELOG entry.
+# Lines marked ADDED are not in the build plan's Appendix A; see docs/IMPLEMENTATION_PLAN.md.
+project: scalemini
+
+corpus:
+  name: text8                   # VERIFY source, licence, size (C5)
+  n_train: 90000000
+  n_val: 5000000
+  n_test: 5000000
+  vocab_size: 27                # VERIFY from data; code reads the real value from vocab.json
+
+context: 128
+
+model:
+  sizes: [[2, 32], [2, 48], [3, 64], [4, 80], [4, 112], [6, 128], [8, 160]]   # (n_layer, d_model)
+  head_dim: 16
+  mlp_ratio: 4
+  init_std: 0.02
+
+optimizer:
+  betas: [0.9, 0.99]            # VERIFY against Porian et al.; 0.95 tested in the sweep
+  weight_decay: 0.1             # 2-D block weights only
+  grad_clip: 1.0
+
+schedule:
+  final_lr_fraction: 0.1
+  warmup_min_steps: 10          # ADDED (W2): raw min(N_total, 0.2D) gives 2 steps for (2,32)
+  warmup_min_frac: 0.01         # ADDED (W2)
+  warmup_max_frac: 0.2
+
+batch:
+  tps_divisor: 600              # tokens_per_step = clamp(2**round(log2(D/600)), min, max)
+  tps_min: 2048
+  tps_max: 16384
+
+grid:
+  budgets_core: [3.0e12, 1.0e13, 3.0e13, 1.0e14]
+  budgets_supplementary: [1.0e12]
+  D_min: 1.0e6
+  D_max: 9.0e7
+  flop_count: exact
+
+lr_sweep:
+  ladder_ratio: 2
+  n_lrs: 3
+  guess_lr: 3.0e-3              # ADDED: centre of the first ladder [Guessing]
+
+seeds:
+  base: 2026
+  grid_offset: 1000             # ADDED: grid seeds differ from sweep seeds (winner's curse)
+  extra_seeds: 2
+  noise_cells: [[3.0e12, [3, 64]], [1.0e13, [4, 80]], [3.0e13, [4, 112]]]
+
+eval:
+  fit_slice: [0, 2000000]       # val chars used for final loss and fits
+  lr_select_slice: [2000000, 3000000]   # ADDED: disjoint val chars for LR selection
+  interim_chars: 262144         # ADDED (W1): intermediate evals on a sub-slice
+  n_interim: 10
+
+fits:
+  huber_delta: 1.0e-3
+  n_starts: 60
+  bootstrap_resamples: 2000
+  bootstrap_seed: 2026
+  n_search_range: [1.0e3, 1.0e9]
+
+compute:
+  allowance_hours_per_machine: 72   # ADDED: set by team at G0 [Guessing]
+  torch_compile: false
+  dtype: float32

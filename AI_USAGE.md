@@ -1,0 +1,8 @@
+# AI usage
+
+This file records which files a coding agent (Claude Code) produced. The team reviews every module and must be able to explain it. The team writes the report. Check the department's disclosure policy [VERIFY].
+
+| Date | Files | Produced by | Reviewed by |
+|---|---|---|---|
+| 2026-10-21 | docs/IMPLEMENTATION_PLAN.md | agent, from the team's build plan | |
+| 2026-10-21 | config.yaml, tasks.py, src/scalemini/{config,flops,model}.py, tests/test_{config,flops,model,imports}.py | agent | |

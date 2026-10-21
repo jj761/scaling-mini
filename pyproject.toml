@@ -1,0 +1,10 @@
+[project]
+name = "scalemini"
+version = "0.1.0"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: long-running tests (run with -m slow)"]
+addopts = "-m 'not slow'"
