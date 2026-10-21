@@ -5,6 +5,7 @@ import csv
 import dataclasses
 import hashlib
 import json
+import math
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -87,20 +88,27 @@ TIER1_BUDGETS = (3e12, 1e13, 3e13)
 
 def design_grid(cfg: Config, V: int, lr_table: dict, slices: bool = True) -> list[RunSpec]:
     """The frozen grid: core budgets (Tier 1 = 3e12..3e13, Tier 2 = 1e14), supplementary 1e12 (Tier 2),
-    and the Tier 2 slices. lr_table: {"lr": {"LxD": peak_lr}, "beta2": float} from the pilot."""
-    lr = {tuple(map(int, k.split("x"))): v for k, v in lr_table["lr"].items()}
+    and the Tier 2 slices. lr_table (from the pilot) holds "beta2" and either "lr_model"
+    {c0, c1, c2}: log LR = c0 + c1 log N_nonemb + c2 log D (pilot v2), or "lr": {"LxD": peak_lr}."""
     beta2 = lr_table["beta2"]
+    m = lr_table.get("lr_model")
+
+    def lr(L, d, D):
+        if m:
+            N = n_params(L, d, cfg.context, V, cfg.model.mlp_ratio)["N_nonemb"]
+            return float(math.exp(m["c0"] + m["c1"] * math.log(N) + m["c2"] * math.log(D)))
+        return lr_table["lr"][f"{L}x{d}"]
+
     specs = []
     for c in cells(cfg, V, cfg.grid.budgets_core + cfg.grid.budgets_supplementary):
-        sz = (c["L"], c["d"])
         tier = 1 if c["C"] in TIER1_BUDGETS else 2
-        specs.append(make_spec(cfg, V, "grid", *sz, c["D"], lr[sz], C=c["C"], tier=tier, beta2=beta2))
+        specs.append(make_spec(cfg, V, "grid", c["L"], c["d"], c["D"], lr(c["L"], c["d"], c["D"]),
+                               C=c["C"], tier=tier, beta2=beta2))
     if slices:
         for L, d in cfg.model.sizes[:5]:
-            specs.append(make_spec(cfg, V, "slice", L, d, SLICE_D, lr[(L, d)], tier=2, beta2=beta2))
-        for D in SLICE_DS:
-            if D != SLICE_D:
-                specs.append(make_spec(cfg, V, "slice", 4, 80, D, lr[(4, 80)], tier=2, beta2=beta2))
+            specs.append(make_spec(cfg, V, "slice", L, d, SLICE_D, lr(L, d, SLICE_D), tier=2, beta2=beta2))
+        for D in SLICE_DS:   # (4,80) at SLICE_D is already in the L-vs-N slice and serves both
+            specs.append(make_spec(cfg, V, "slice", 4, 80, D, lr(4, 80, D), tier=2, beta2=beta2))
     return specs
 
 

@@ -75,3 +75,24 @@ def test_rule_wording():
     assert r3_verdict(0.20, 0.40) == "outside both (below Hoffmann)"
     assert r4_verdict(0.01, 0.05) == "convention effect detected"
     assert r4_verdict(-0.01, 0.05) == "no detectable effect at this scale"
+
+
+def test_comparison_and_number_checker(result, tmp_path):
+    import subprocess
+    from make_comparison import main as make_comparison
+    out, _ = result
+    comp = tmp_path / "COMPARISON.md"
+    make_comparison(out / "facts.json", comp)
+    text = comp.read_text(encoding="utf-8")
+    assert "under rule R3 this is **" in text and "not yet verified" in text
+    # a report quoting a fact passes the checker; an invented number fails it
+    facts = json.loads((out / "facts.json").read_text())["facts"]
+    a = facts["a_nonemb_exact"]["value"]
+    good, bad = tmp_path / "good.md", tmp_path / "bad.md"
+    good.write_text(f"We find a = {a:.3f}.", encoding="utf-8")
+    bad.write_text(f"We find a = {a:.3f} and b = 0.123456.", encoding="utf-8")
+    run = lambda f: subprocess.run([sys.executable, str(ROOT / "scripts" / "check_numbers.py"), str(f),
+                                    "--facts", str(out / "facts.json")], capture_output=True, text=True)
+    assert run(good).returncode == 0
+    r = run(bad)
+    assert r.returncode == 1 and "0.123456" in r.stdout

@@ -27,3 +27,22 @@ def test_core_cells_match_plan():
                                         (14.87e6, 16384), (90e6, 16384)])
 def test_tokens_per_step(D, expected):
     assert tokens_per_step(D) == expected
+
+
+def test_design_grid_with_lr_model(tmp_path):
+    import math
+    from scalemini.flops import n_params
+    from scalemini.grid import design_grid, read_csv, write_csv
+    cfg = load_config()
+    table = {"beta2": 0.99, "lr_model": {"c0": 1.0, "c1": -0.4, "c2": -0.1}}
+    specs = design_grid(cfg, 27, table)
+    grid = [s for s in specs if s.kind == "grid"]
+    assert len(grid) == 22 and sum(s.tier == 1 for s in grid) == 16
+    assert len([s for s in specs if s.kind == "slice"]) == 10   # 5 sizes at 15M + (4,80) at 5 D
+    assert len({s.run_id for s in specs}) == len(specs)
+    s = grid[0]
+    N = n_params(s.L, s.d, 128, 27)["N_nonemb"]
+    D = s.C / __import__("scalemini.flops", fromlist=["fpt"]).fpt(s.L, s.d, 128, 27)
+    assert s.peak_lr == pytest.approx(math.exp(1.0 - 0.4 * math.log(N) - 0.1 * math.log(D)))
+    write_csv(specs, tmp_path / "g.csv")
+    assert read_csv(tmp_path / "g.csv") == specs
