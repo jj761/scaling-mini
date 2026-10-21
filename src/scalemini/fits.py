@@ -30,13 +30,17 @@ def _huber_grad(theta, lnN, lnD, lnL, delta):
     return h.sum(), g
 
 
-def fit_parametric(N, D, L, n_starts: int = 60, seed: int = 0, x0=None, delta: float = DELTA) -> dict:
+def fit_parametric(N, D, L, n_starts: int = 60, seed: int = 0, x0=None, delta: float = DELTA,
+                   no_offset: bool = False) -> dict:
     """L(N,D) = E + A/N^alpha + B/D^beta by Huber loss on log L, multi-start L-BFGS-B.
 
     x0 (optional): a previous fit's dict, used as one extra start (warm start for bootstraps).
     at_bound lists parameters within 0.1% of the bound width of a bound; such a fit is not reported
-    as an exponent.
+    as an exponent. no_offset=True fixes E at ~0 (exp(-50)) for the RQ5 with/without-E comparison.
     """
+    bounds = list(BOUNDS)
+    if no_offset:
+        bounds[2] = (-50.0, -50.0)
     rng = np.random.default_rng(seed)
     lnN, lnD, lnL = np.log(N), np.log(D), np.log(L)
     starts = [np.array([rng.uniform(0, 25), rng.uniform(0, 25), rng.uniform(-1, 1),
@@ -44,15 +48,18 @@ def fit_parametric(N, D, L, n_starts: int = 60, seed: int = 0, x0=None, delta: f
     if x0 is not None:
         starts.insert(0, np.array([np.log(x0["A"]), np.log(x0["B"]), np.log(x0["E"]),
                                    x0["alpha"], x0["beta"]]))
+    if no_offset:
+        for st in starts:
+            st[2] = -50.0
     best = None
     for s in starts:
         res = minimize(_huber_grad, s, args=(lnN, lnD, lnL, delta), jac=True, method="L-BFGS-B",
-                       bounds=BOUNDS, options=dict(maxiter=2000, ftol=1e-15, gtol=1e-12))
+                       bounds=bounds, options=dict(maxiter=2000, ftol=1e-15, gtol=1e-12))
         if best is None or res.fun < best.fun:
             best = res
     a, b, e, alpha, beta = best.x
-    at_bound = [n for n, v, (lo, hi) in zip(NAMES, best.x, BOUNDS)
-                if min(v - lo, hi - v) < 1e-3 * (hi - lo)]
+    at_bound = [n for n, v, (lo, hi) in zip(NAMES, best.x, bounds)
+                if hi > lo and min(v - lo, hi - v) < 1e-3 * (hi - lo)]
     return dict(E=float(np.exp(e)), A=float(np.exp(a)), B=float(np.exp(b)), alpha=float(alpha),
                 beta=float(beta), loss=float(best.fun), at_bound=at_bound)
 

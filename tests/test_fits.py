@@ -153,3 +153,12 @@ def test_T15_bootstrap_coverage():
     cov = np.mean(hits)
     print(f"coverage = {cov:.3f}")
     assert cov >= 0.90
+
+
+def test_no_offset_fit_recovers_pure_surface():
+    law = dict(E=0.0, A=40.0, B=60.0, alpha=0.3, beta=0.25)
+    N, D = np.meshgrid(np.logspace(4, 7, 5), np.logspace(6, 8, 5))
+    L = predict(law, N.ravel(), D.ravel())
+    p = fit_parametric(N.ravel(), D.ravel(), L, n_starts=20, no_offset=True)
+    assert p["E"] < 1e-20 and p["at_bound"] == []
+    assert p["alpha"] == pytest.approx(0.3, abs=1e-3) and p["beta"] == pytest.approx(0.25, abs=1e-3)

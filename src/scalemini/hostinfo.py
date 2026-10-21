@@ -34,3 +34,16 @@ def physical_cores() -> int | None:
                              capture_output=True, text=True).stdout.strip()
         return int(out) if out.isdigit() else None
     return None
+
+
+def git_commit(root: Path | None = None) -> str:
+    """HEAD sha of the repo, with '-dirty' if tracked files changed; 'UNKNOWN' without git."""
+    root = root or Path(__file__).resolve().parents[2]
+    try:
+        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True,
+                             text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=root,
+                               capture_output=True, text=True).stdout.strip()
+        return sha + ("-dirty" if dirty else "")
+    except (OSError, subprocess.CalledProcessError):
+        return "UNKNOWN"

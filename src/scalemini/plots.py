@@ -1,0 +1,195 @@
+"""Figures 1-10 (build plan 9.3), drawn only from results/tables and results/runs.
+
+Colour-blind-safe palette (Okabe-Ito), log axes stated, units on every axis, intervals described in
+captions (written to results/figures/captions.md).
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+from .analysis import CONVENTIONS, HEADLINE, HOFFMANN_A, KAPLAN_A, RESULTS  # noqa: E402
+from .fits import predict  # noqa: E402
+
+OKABE = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"]
+MARKERS = ["o", "s", "^", "D", "v", "P", "X"]
+LOSS = "validation loss (nats/char)"
+
+
+def _save(fig, out: Path, name: str, captions: dict, caption: str):
+    out.mkdir(parents=True, exist_ok=True)
+    fig.tight_layout()
+    fig.savefig(out / f"{name}.png", dpi=160)
+    fig.savefig(out / f"{name}.pdf")
+    plt.close(fig)
+    captions[name] = caption
+
+
+def make_all(results: Path = RESULTS) -> list[str]:
+    results = Path(results)
+    T = results / "tables"
+    out = results / "figures"
+    caps: dict[str, str] = {}
+    g = pd.read_csv(T / "grid_runs.csv")
+    surf = pd.read_csv(T / "surface_params.csv").set_index("convention")
+    p = surf.loc[HEADLINE][["E", "A", "B", "alpha", "beta"]].to_dict()
+    ex = pd.read_csv(T / "exponents.csv").set_index("quantity")
+    iso = pd.read_csv(T / "isoflop_vertices.csv")
+    fr = pd.read_csv(T / "frontier.csv")
+    budgets = sorted(g.C.unique())
+    color = {c: OKABE[i % len(OKABE)] for i, c in enumerate(budgets)}
+
+    # Fig 3: IsoFLOP curves
+    fig, ax = plt.subplots(figsize=(6.4, 4.4))
+    for i, c in enumerate(budgets):
+        s = g[g.C == c].sort_values("N_nonemb")
+        ax.plot(s.N_nonemb, s.val_loss_final, MARKERS[i % 7], color=color[c], label=f"C = {c:.0e} FLOPs")
+        if len(s) >= 3:
+            x = np.log(s.N_nonemb)
+            c2, c1, c0 = np.polyfit(x, s.val_loss_final, 2)
+            xx = np.linspace(x.min(), x.max(), 100)
+            ax.plot(np.exp(xx), c2 * xx ** 2 + c1 * xx + c0, "-", color=color[c], lw=1)
+        v = iso[iso.C == c]
+        if len(v) and np.isfinite(v.N_opt.iloc[0]):
+            ok = bool(v.interior.iloc[0])
+            n = v.N_opt.iloc[0]
+            if s.N_nonemb.min() / 10 < n < s.N_nonemb.max() * 10:
+                ax.axvline(n, color=color[c], ls="-" if ok else ":", lw=0.8)
+    ax.set_xscale("log"); ax.set_xlabel("non-embedding parameters N (log scale)"); ax.set_ylabel(LOSS)
+    ax.legend(fontsize=8); ax.set_title("IsoFLOP curves")
+    _save(fig, out, "fig3_isoflop", caps, "Final validation loss against N at each compute budget; lines are "
+          "parabolas in log N; vertical lines mark parabola minima (solid: strictly inside the tested sizes, "
+          "accepted under R6; dotted: not accepted). One seed per point.")
+
+    # Fig 4: N_opt and D_opt vs C with reference slopes
+    fig, axs = plt.subplots(1, 2, figsize=(9, 4))
+    a = ex.loc[f"a_{HEADLINE}"]; b = ex.loc[f"b_{HEADLINE}"]
+    for axi, col, q, lab in ((axs[0], "N_opt", a, "N_opt (non-emb. params)"), (axs[1], "D_opt", b, "D_opt (chars)")):
+        axi.plot(fr.C, fr[col], "o-", color=OKABE[0], label=f"surface frontier, slope {q.point:.3f} "
+                 f"[{q.headline_lo:.3f}, {q.headline_hi:.3f}]")
+        acc = iso[iso.interior.astype(bool)]
+        if len(acc):
+            axi.plot(acc.C, acc[col], "s", color=OKABE[1], label="IsoFLOP minima (accepted)")
+        c0, y0 = fr.C.iloc[0], fr[col].iloc[0]
+        refs = ((KAPLAN_A, 1 - KAPLAN_A) if col == "N_opt" else (1 - KAPLAN_A, KAPLAN_A))
+        for slope, name, ls in ((refs[0], "Kaplan", "--"), (0.5, "Hoffmann", ":")):
+            cc = np.array([fr.C.min(), fr.C.max()])
+            axi.plot(cc, y0 * (cc / c0) ** slope, ls, color="gray", label=f"{name} slope {slope:.2f}")
+        axi.set_xscale("log"); axi.set_yscale("log"); axi.set_xlabel("compute C (FLOPs, log scale)")
+        axi.set_ylabel(lab + " (log scale)"); axi.legend(fontsize=7)
+    _save(fig, out, "fig4_allocation", caps, "Compute-optimal N and D against C from the fitted surface "
+          "(exact FLOPs, non-embedding N), with 95% bootstrap intervals for the slopes in the legend, accepted "
+          "IsoFLOP minima, and reference slopes anchored at our smallest budget (Kaplan 0.73/0.27, Hoffmann 0.5; "
+          "values to be verified against the papers).")
+
+    # Fig 1 & 2: slices (or surface-implied curves if no slices)
+    pl_path = T / "powerlaws.csv"
+    pl = pd.read_csv(pl_path).set_index("slice") if pl_path.exists() and pl_path.stat().st_size > 5 else None
+    runs = pd.read_csv(T / "runs.csv")
+    sl = runs[(runs.kind == "slice") & (runs.status == "done")]
+    for name, xcol, xl, fname in (("L_vs_N", "N_nonemb", "non-embedding parameters N (log scale)", "fig1_loss_vs_N"),
+                                  ("L_vs_D", "D_used", "training characters D (log scale)", "fig2_loss_vs_D")):
+        fig, ax = plt.subplots(figsize=(5.4, 4))
+        if pl is not None and name in pl.index:
+            if name == "L_vs_N":
+                dsh = sl.groupby("D_used").apply(lambda t: t[["L", "d"]].drop_duplicates().shape[0]).idxmax()
+                s = sl[sl.D_used == dsh]
+            else:
+                s = sl[(sl.L == 4) & (sl.d == 80)]
+            s = s.sort_values(xcol)
+            r = pl.loc[name]
+            ax.plot(s[xcol], s.val_loss_final, "o", color=OKABE[0], label="runs")
+            xx = np.geomspace(s[xcol].min(), s[xcol].max(), 50)
+            ax.plot(xx, r.c_no_offset * xx ** -r.alpha_no_offset, "--", color=OKABE[1],
+                    label=f"pure power law, exponent {r.alpha_no_offset:.3f}")
+            ax.plot(xx, r.E_offset + r.c_offset * xx ** -r.alpha_offset, "-", color=OKABE[2], lw=1,
+                    label=f"with offset E={r.E_offset:.2f}, exponent {r.alpha_offset:.3f}")
+            ax.set_title(f"{name.replace('_', ' ')}: {r.R1}", fontsize=9)
+        else:
+            ax.text(0.5, 0.5, "Tier 2 slice not run", ha="center", transform=ax.transAxes)
+        ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel(xl); ax.set_ylabel(LOSS + " (log scale)")
+        ax.legend(fontsize=8)
+        _save(fig, out, fname, caps, f"Final validation loss against {xcol} on the Tier 2 slice with a pure power-law "
+              "fit (no offset), for comparison with Kaplan's form; title states rule R1.")
+
+    # Fig 5: surface residuals
+    fig, axs = plt.subplots(1, 2, figsize=(9, 3.8))
+    res = np.log(g.val_loss_final) - np.log(predict(p, g.N_nonemb, g.D_used))
+    for axi, col, lab in ((axs[0], "N_nonemb", "N (log scale)"), (axs[1], "D_used", "D (chars, log scale)")):
+        for i, c in enumerate(budgets):
+            m = g.C == c
+            axi.plot(g[col][m], 100 * res[m], MARKERS[i % 7], color=color[c], label=f"{c:.0e}")
+        axi.axhline(0, color="k", lw=0.6); axi.set_xscale("log"); axi.set_xlabel(lab)
+        axi.set_ylabel("residual, log(obs/fit) x 100 (%)")
+    axs[0].legend(fontsize=7, title="budget")
+    _save(fig, out, "fig5_residuals", caps, "Relative residuals of the parametric surface (headline convention). "
+          "Systematic patterns show where the form fails.")
+
+    # Fig 6: a under four conventions
+    fig, ax = plt.subplots(figsize=(6, 3.6))
+    names = list(CONVENTIONS)
+    for i, c in enumerate(names):
+        r = ex.loc[f"a_{c}"]
+        ax.errorbar(i, r.point, yerr=[[r.point - r.headline_lo], [r.headline_hi - r.point]], fmt="o",
+                    color=OKABE[i], capsize=4)
+    for y, lab, ls in ((KAPLAN_A, "Kaplan 0.73", "--"), (HOFFMANN_A, "Hoffmann 0.5", ":")):
+        ax.axhline(y, color="gray", ls=ls, lw=0.8); ax.text(len(names) - 0.5, y, lab, fontsize=7, va="bottom")
+    ax.set_xticks(range(len(names)), [n.replace("_", "\n") for n in names], fontsize=8)
+    ax.set_ylabel("a in N_opt ~ C^a"); ax.set_title("Counting conventions (RQ4)")
+    _save(fig, out, "fig6_conventions", caps, "Frontier exponent a under each parameter/compute counting convention "
+          "with 95% bootstrap intervals (see exponents.csv for which interval type is used).")
+
+    # Fig 7: seed noise
+    fig, ax = plt.subplots(figsize=(5.4, 3.6))
+    sn = pd.read_csv(T / "seed_noise.csv") if (T / "seed_noise.csv").stat().st_size > 5 else pd.DataFrame()
+    for i, r in sn.reset_index().iterrows():
+        vals = [float(v) for v in str(r.losses).split(";")]
+        ax.plot([i] * len(vals), vals, "o", color=OKABE[i], alpha=0.8)
+        ax.text(i, max(vals), f" sd {r.rel_sd:.2%}", fontsize=8, va="bottom")
+    ax.set_xticks(range(len(sn)), [f"{r.C:.0e}\n{r['size']}" for _, r in sn.iterrows()], fontsize=8)
+    ax.set_ylabel(LOSS); ax.set_title("Seed-to-seed spread (pilot)")
+    _save(fig, out, "fig7_seed_noise", caps, "Final validation loss of each seed at the three noise cells "
+          "(different init and data-order seeds); relative sd annotated. Rule R5 uses the pooled value.")
+
+    # Fig 8: training and validation curves at one budget
+    fig, ax = plt.subplots(figsize=(6.4, 4))
+    c8 = 1e13 if 1e13 in budgets else budgets[0]
+    for i, (_, r) in enumerate(g[g.C == c8].sort_values("N_nonemb").iterrows()):
+        rec = json.loads((results / "runs" / f"{r.run_id}.json").read_text())
+        tc = np.array(rec["train_loss_curve"]); vc = np.array(rec["val_loss_curve"])
+        if len(tc):
+            ax.plot(tc[:, 0] * rec["tps"], tc[:, 1], "-", color=OKABE[i % 8], lw=0.8, alpha=0.6)
+        if len(vc):
+            ax.plot(vc[:, 0] * rec["tps"], vc[:, 1], "o", color=OKABE[i % 8], ms=3,
+                    label=f"({rec['L']},{rec['d']}) N={rec['N_nonemb']:.3g}")
+    ax.set_xscale("log"); ax.set_xlabel("characters seen (log scale)"); ax.set_ylabel("loss (nats/char)")
+    ax.set_ylim(top=3.4); ax.legend(fontsize=7); ax.set_title(f"Training (lines) and validation (dots), C = {c8:.0e}")
+    _save(fig, out, "fig8_curves", caps, "Training loss (lines) and intermediate validation loss on the 256k-char "
+          "sub-slice (dots) for every size at one budget.")
+
+    # Fig 10: comparison chart
+    fig, ax = plt.subplots(figsize=(6, 3.4))
+    r = ex.loc[f"a_{HEADLINE}"]; ri = ex.loc["a_isoflop"]
+    items = [("ours: surface", r), ("ours: IsoFLOP", ri)]
+    for i, (lab, q) in enumerate(items):
+        if np.isfinite(q.point):
+            lo = q.headline_lo if np.isfinite(q.headline_lo) else q.point
+            hi = q.headline_hi if np.isfinite(q.headline_hi) else q.point
+            ax.errorbar(q.point, i, xerr=[[q.point - lo], [hi - q.point]], fmt="o", color=OKABE[i], capsize=4)
+    ax.plot(KAPLAN_A, 2, "D", color="gray"); ax.plot(HOFFMANN_A, 3, "D", color="gray")
+    ax.set_yticks(range(4), [it[0] for it in items] + ["Kaplan et al. 2020*", "Hoffmann et al. 2022*"], fontsize=8)
+    ax.set_xlabel("a in N_opt ~ C^a")
+    ax.set_title("* paper values: verify in PDFs; different scale, data, tokenizer", fontsize=8)
+    _save(fig, out, "fig10_comparison", caps, "Our frontier exponent a (95% interval) beside the published values. "
+          "Not directly comparable: tiny scale, character-level data, one corpus.")
+
+    (out / "captions.md").write_text("\n".join(f"- **{k}**: {v}" for k, v in sorted(caps.items())) + "\n",
+                                     encoding="utf-8")
+    return sorted(caps)

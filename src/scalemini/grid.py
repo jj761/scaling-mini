@@ -80,6 +80,30 @@ def make_spec(cfg: Config, V: int, kind: str, L: int, d: int, D: float, peak_lr:
                    seed_data=base if seed_data is None else seed_data)
 
 
+SLICE_D = 15e6                                   # Tier 2 L-vs-N slice: sizes 1-5 at this D
+SLICE_DS = (1.5e6, 3e6, 6e6, 12e6, 24e6)         # Tier 2 L-vs-D slice: size (4,80) at these D
+TIER1_BUDGETS = (3e12, 1e13, 3e13)
+
+
+def design_grid(cfg: Config, V: int, lr_table: dict, slices: bool = True) -> list[RunSpec]:
+    """The frozen grid: core budgets (Tier 1 = 3e12..3e13, Tier 2 = 1e14), supplementary 1e12 (Tier 2),
+    and the Tier 2 slices. lr_table: {"lr": {"LxD": peak_lr}, "beta2": float} from the pilot."""
+    lr = {tuple(map(int, k.split("x"))): v for k, v in lr_table["lr"].items()}
+    beta2 = lr_table["beta2"]
+    specs = []
+    for c in cells(cfg, V, cfg.grid.budgets_core + cfg.grid.budgets_supplementary):
+        sz = (c["L"], c["d"])
+        tier = 1 if c["C"] in TIER1_BUDGETS else 2
+        specs.append(make_spec(cfg, V, "grid", *sz, c["D"], lr[sz], C=c["C"], tier=tier, beta2=beta2))
+    if slices:
+        for L, d in cfg.model.sizes[:5]:
+            specs.append(make_spec(cfg, V, "slice", L, d, SLICE_D, lr[(L, d)], tier=2, beta2=beta2))
+        for D in SLICE_DS:
+            if D != SLICE_D:
+                specs.append(make_spec(cfg, V, "slice", 4, 80, D, lr[(4, 80)], tier=2, beta2=beta2))
+    return specs
+
+
 def write_csv(specs: list[RunSpec], path: Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

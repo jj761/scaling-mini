@@ -10,7 +10,6 @@ import json
 import math
 import os
 import platform
-import subprocess
 import time
 from pathlib import Path
 
@@ -21,7 +20,7 @@ from .config import ROOT, Config, config_hash, load_config
 from .data import eval_starts, get_batch, load_meta, load_split, run_windows
 from .flops import n_params, run_flops
 from .grid import RunSpec
-from .hostinfo import cpu_model
+from .hostinfo import cpu_model, git_commit
 from .model import GPT, count_params, param_groups
 from .schedule import lr_at
 
@@ -42,17 +41,6 @@ def atomic_torch_save(path: Path, obj) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     torch.save(obj, tmp)
     os.replace(tmp, path)
-
-
-def git_commit() -> str:
-    try:
-        sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
-                             text=True, check=True).stdout.strip()
-        dirty = subprocess.run(["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT,
-                               capture_output=True, text=True).stdout.strip()
-        return sha + ("-dirty" if dirty else "")
-    except (OSError, subprocess.CalledProcessError):
-        return "UNKNOWN"
 
 
 @torch.inference_mode()
