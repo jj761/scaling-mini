@@ -3,7 +3,7 @@
 Commands:
   setup | test [pytest args] | data [--verify] | probe | calibrate | pilot
   design            write docs/GRID.csv from config + docs/pilot/lr_table.json
-  run [--tier N]    run GRID.csv (Tier 1 first, LPT within a tier); resumable
+  run [--tier N] [--grid CSV]  run GRID.csv (or another run list); Tier 1 first, LPT; resumable
   status            per-kind run status
   analyze [--B N]   fits, bootstrap, tables, figures, facts sheet
   samples           text samples from the largest model at each budget
@@ -164,7 +164,8 @@ def cmd_run(args: list[str]) -> int:
     from scalemini.flops import fpt
     from scalemini.grid import read_csv
     from scalemini.runner import run_queue
-    specs = read_csv(GRID_CSV)
+    grid_csv = Path(args[args.index("--grid") + 1]) if "--grid" in args else GRID_CSV
+    specs = read_csv(grid_csv)
     if "--tier" in args:
         specs = [s for s in specs if s.tier == int(args[args.index("--tier") + 1])]
     specs.sort(key=lambda s: (s.tier, -s.D_used * fpt(s.L, s.d, 128, 27)))

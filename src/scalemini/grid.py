@@ -13,7 +13,7 @@ from .config import Config
 from .flops import fpt, n_params
 from .schedule import n_steps, tokens_per_step, warmup_steps
 
-KINDS = ("grid", "sweep", "seed", "bracket", "batchchk", "slice", "probe", "test")
+KINDS = ("grid", "sweep", "seed", "bracket", "batchchk", "slice", "probe", "test", "addendum")
 
 
 @dataclass(frozen=True)
