@@ -1,0 +1,2 @@
+Test split unlocked 2026-10-22 after the protocol analysis (commit 0f98867) was final.
+Test losses are reported separately and are never used in fits or any decision.
