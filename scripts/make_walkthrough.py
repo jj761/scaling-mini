@@ -468,7 +468,7 @@ def build(d):
         "docs/TEST_UNLOCKED exists. That file was created in a dated commit after the analysis was final. A unit "
         "test scans every source file to make sure no other code refers to the test data."))
     A(H2("3.3 Encoding and windows"))
-    A(P("Each character is stored as one byte (its index 0 to 26) in data/tokens/train.bin, val.bin and test.bin. "
+    A(P("Each character is stored as one byte (its index 0 to 26) in one binary file per split under data/tokens/. "
         "Training reads <b>windows</b>: 128 consecutive characters as input plus the next character as the final "
         "target. The training text is cut into non-overlapping windows starting at multiples of 128 (90M/128 gives "
         "703,124 windows). For each run, a seeded random permutation of all windows is made and the run takes the first "

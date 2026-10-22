@@ -86,7 +86,8 @@ def test_comparison_and_number_checker(result, tmp_path):
     comp = tmp_path / "COMPARISON.md"
     make_comparison(out / "facts.json", comp)
     text = comp.read_text(encoding="utf-8")
-    assert "under rule R3 this is **" in text and "not yet verified" in text
+    assert "under rule R3 this is **" in text and "read from the downloaded PDF" in text
+    assert "UNVERIFIED" not in text and "†" not in text
     # a report quoting a fact passes the checker; an invented number fails it
     facts = json.loads((out / "facts.json").read_text())["facts"]
     a = facts["a_nonemb_exact"]["value"]

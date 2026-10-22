@@ -24,6 +24,24 @@ MARKERS = ["o", "s", "^", "D", "v", "P", "X"]
 LOSS = "validation loss (nats/char)"
 
 
+def paper_points(path: Path | None = None) -> dict:
+    """{row id: (point, lo, hi)} from docs/PAPER_EXTRACTION.csv: the first number of value_as_printed and, when
+    printed, the bracket that follows it (lo/hi are NaN otherwise)."""
+    import csv
+    import re
+    path = path or RESULTS.parent / "docs" / "PAPER_EXTRACTION.csv"
+    out = {}
+    for row in csv.DictReader(Path(path).open(encoding="utf-8")):
+        if row["status"] not in ("VERIFIED", "CORRECTED"):
+            continue
+        m = re.search(r"(\d+\.\d+)(?:\s*\((\d+\.\d+),\s*(\d+\.\d+)\))?", row["value_as_printed"])
+        if m:
+            pt = float(m.group(1))
+            lo, hi = (float(m.group(2)), float(m.group(3))) if m.group(2) else (np.nan, np.nan)
+            out[row["id"]] = (pt, lo, hi)
+    return out
+
+
 def _tidy(ax, logx: bool = True, logy: bool = False):
     """Plain tick labels: no minor labels on log x; decimal labels on log y."""
     if logx:
@@ -37,8 +55,8 @@ def _tidy(ax, logx: bool = True, logy: bool = False):
 def _save(fig, out: Path, name: str, captions: dict, caption: str):
     out.mkdir(parents=True, exist_ok=True)
     fig.tight_layout()
-    fig.savefig(out / f"{name}.png", dpi=160)
-    fig.savefig(out / f"{name}.pdf")
+    fig.savefig(out / f"{name}.png", dpi=160, bbox_inches="tight")
+    fig.savefig(out / f"{name}.pdf", bbox_inches="tight")
     plt.close(fig)
     captions[name] = caption
 
@@ -99,8 +117,8 @@ def make_all(results: Path = RESULTS) -> list[str]:
         axi.set_ylabel(lab + " (log scale)"); axi.legend(fontsize=7)
     _save(fig, out, "fig4_allocation", caps, "Compute-optimal N and D against C from the fitted surface "
           "(exact FLOPs, non-embedding N), with 95% bootstrap intervals for the slopes in the legend, accepted "
-          "IsoFLOP minima, and reference slopes anchored at our smallest budget (Kaplan 0.73/0.27, Hoffmann 0.5; "
-          "values to be verified against the papers).")
+          "IsoFLOP minima, and reference slopes anchored at our smallest budget: Kaplan 0.73 / 0.27 (Kaplan et al. "
+          "2020, Table 6, against batch-adjusted compute) and Hoffmann 0.5 (Hoffmann et al. 2022, Table 2).")
 
     # Fig 1 & 2: slices (or surface-implied curves if no slices)
     pl_path = T / "powerlaws.csv"
@@ -200,21 +218,35 @@ def make_all(results: Path = RESULTS) -> list[str]:
     _save(fig, out, "fig8_curves", caps, "Training loss (lines) and intermediate validation loss on the 256k-char "
           "sub-slice (dots) for every size at one budget (first seed of each cell).")
 
-    # Fig 10: comparison chart
-    fig, ax = plt.subplots(figsize=(6, 3.4))
+    # Fig 10: comparison chart (paper values read from the verified extraction sheet)
+    pts = paper_points()
+    fig, ax = plt.subplots(figsize=(8.2, 4.0))
     r = ex.loc[f"a_{HEADLINE}"]; ri = ex.loc["a_isoflop"]
-    items = [("ours: surface", r), ("ours: IsoFLOP", ri)]
-    for i, (lab, q) in enumerate(items):
-        if np.isfinite(q.point):
-            lo = q.headline_lo if np.isfinite(q.headline_lo) else q.point
-            hi = q.headline_hi if np.isfinite(q.headline_hi) else q.point
-            ax.errorbar(q.point, i, xerr=[[q.point - lo], [hi - q.point]], fmt="o", color=OKABE[i], capsize=4)
-    ax.plot(KAPLAN_A, 2, "D", color="gray"); ax.plot(HOFFMANN_A, 3, "D", color="gray")
-    ax.set_yticks(range(4), [it[0] for it in items] + ["Kaplan et al. 2020*", "Hoffmann et al. 2022*"], fontsize=8)
+    rows = [("ours: surface frontier", r.point, r.headline_lo, r.headline_hi, OKABE[0]),
+            ("ours: IsoFLOP", ri.point, ri.headline_lo, ri.headline_hi, OKABE[1])]
+    rows += [(lab, *pts[k], "gray") for lab, k in (
+        ("Kaplan, fixed-batch compute (Fig. 14)", "K6"), ("Kaplan, batch-adjusted C_min (Table 6)", "K5"),
+        ("Porian, reproducing Kaplan, OWT2 (Table 1)", "P2"), ("Porian, after corrections, OWT2 (Table 1)", "P6"),
+        ("Hoffmann approach 2, IsoFLOP (Table 2)", "H2"), ("Hoffmann approach 3, parametric (Table 2)", "H3"))]
+    for i, (lab, pt, lo, hi, col) in enumerate(rows):
+        if not np.isfinite(pt):
+            continue
+        lo = lo if np.isfinite(lo) else pt
+        hi = hi if np.isfinite(hi) else pt
+        ax.errorbar(pt, i, xerr=[[max(0.0, pt - lo)], [max(0.0, hi - pt)]], fmt="o" if i < 2 else "D", color=col,
+                    capsize=3)
+        if lo > pt or hi < pt:   # printed interval does not contain the printed point (Hoffmann approach 3)
+            ax.hlines(i, lo, hi, color=col, lw=2.5)
+    ax.set_yticks(range(len(rows)), [x[0] for x in rows], fontsize=7.5)
+    ax.invert_yaxis()
+    ax.axvline(0.5, color="gray", ls=":", lw=0.7)
     ax.set_xlabel("a in N_opt ~ C^a")
-    ax.set_title("* paper values: verify in PDFs; different scale, data, tokenizer", fontsize=8)
-    _save(fig, out, "fig10_comparison", caps, "Our frontier exponent a (95% interval) beside the published values. "
-          "Not directly comparable: tiny scale, character-level data, one corpus.")
+    ax.set_title("Paper values verified in the PDFs; scale, data and tokenizer differ", fontsize=8)
+    _save(fig, out, "fig10_comparison", caps, "Our frontier and IsoFLOP exponents (95% bootstrap intervals) beside "
+          "published values read from the PDFs (docs/PAPER_EXTRACTION.csv): Porian and Hoffmann intervals are as "
+          "printed (Porian: the bracket printed beside each estimate in Table 1; Hoffmann: 10th-90th percentiles). Kaplan's fixed-batch 0.88 "
+          "uses the same compute definition as ours; 0.73 uses batch-adjusted compute. Not directly comparable: tiny "
+          "scale, character-level data, one corpus.")
 
     (out / "captions.md").write_text("\n".join(f"- **{k}**: {v}" for k, v in sorted(caps.items())) + "\n",
                                      encoding="utf-8")

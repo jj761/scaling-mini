@@ -1,3 +1,3 @@
-file,url,access_date,sha256,bytes,licence
-data/raw/text8.zip,http://mattmahoney.net/dc/text8.zip,2026-10-21,a6640522afe85d1963ad56c05b0ede0a0c000dddc9671758a6cc09b7a38e5232,31344016,VERIFY (derived from English Wikipedia)
-data/raw/text8,extracted from text8.zip,2026-10-21,6e890197040d37d85beb962ae1f041ff1d9a9ca8d20c7d99c85027eebf51dca7,100000000,VERIFY (derived from English Wikipedia)
+file,url,access_date,sha256,bytes,licence,source_page_md5
+data/raw/text8.zip,http://mattmahoney.net/dc/text8.zip,2026-10-21,a6640522afe85d1963ad56c05b0ede0a0c000dddc9671758a6cc09b7a38e5232,31344016,"no licence stated on source page http://mattmahoney.net/dc/textdata.html (accessed 2026-10-23); page says text8 = first 10^8 bytes of fil9, cleaned from the English Wikipedia dump of 2006-03-03; licence decision: see docs/HUMAN_TODO.md",
+data/raw/text8,extracted from text8.zip,2026-10-21,6e890197040d37d85beb962ae1f041ff1d9a9ca8d20c7d99c85027eebf51dca7,100000000,"no licence stated on source page http://mattmahoney.net/dc/textdata.html (accessed 2026-10-23); page says text8 = first 10^8 bytes of fil9, cleaned from the English Wikipedia dump of 2006-03-03; licence decision: see docs/HUMAN_TODO.md","3bea1919949baf155f99411df5fada7e (text8, printed on source page)"
