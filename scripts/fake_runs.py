@@ -20,10 +20,15 @@ sys.path.insert(0, str(ROOT / "src"))
 from scalemini.config import load_config  # noqa: E402
 from scalemini.fits import predict  # noqa: E402
 from scalemini.flops import n_params, run_flops  # noqa: E402
-from scalemini.grid import cells, make_spec  # noqa: E402
+from scalemini.grid import design_grid  # noqa: E402
 
 LAW = dict(E=1.0, A=15.0, B=25.0, alpha=0.34, beta=0.28)   # build plan 6.9 assumed law
 V = 27
+
+
+def noise_for(C: float, base: float) -> float:
+    """Seed noise that shrinks with budget like the pilot's (3e12: 3x base ... 1e14: base)."""
+    return base if C == 0 else base * max(1.0, (1e14 / C) ** 0.3)
 
 
 def write_fake(out: Path, noise: float, seed: int, law: dict = LAW, slices: bool = True) -> list[dict]:
@@ -31,15 +36,11 @@ def write_fake(out: Path, noise: float, seed: int, law: dict = LAW, slices: bool
     rng = np.random.default_rng(seed)
     out = Path(out)
     (out / "runs").mkdir(parents=True, exist_ok=True)
-    specs = [make_spec(cfg, V, "grid", c["L"], c["d"], c["D"], 3e-3, C=c["C"])
-             for c in cells(cfg, V, cfg.grid.budgets_core + cfg.grid.budgets_supplementary)]
-    if slices:
-        specs += [make_spec(cfg, V, "slice", L, d, 15e6, 3e-3) for L, d in cfg.model.sizes[:5]]
-        specs += [make_spec(cfg, V, "slice", 4, 80, D, 3e-3) for D in (1.5e6, 3e6, 6e6, 12e6, 24e6)]
+    specs = design_grid(cfg, V, {"beta2": 0.99, "lr_model": {"c0": 3.25, "c1": -0.346, "c2": -0.282}}, slices)
     recs = []
     for s in specs:
         p = n_params(s.L, s.d, cfg.context, V)
-        L = float(predict(law, p["N_nonemb"], s.D_used) * np.exp(rng.normal(0, noise)))
+        L = float(predict(law, p["N_nonemb"], s.D_used) * np.exp(rng.normal(0, noise_for(s.C, noise))))
         rec = s.to_dict() | p | {"status": "done", "vocab": V, "ctx": cfg.context, "val_loss_final": L,
                                  "flops": run_flops(s.L, s.d, cfg.context, V, s.D_used),
                                  "train_loss_curve": [], "val_loss_curve": [], "wall_seconds": 0.0}

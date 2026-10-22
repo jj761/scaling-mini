@@ -37,7 +37,7 @@ def test_recovers_frontier_exponent(result):
 
 def test_all_outputs_written_and_facts_resolve(result):
     out, res = result
-    for name in ("runs", "grid_runs", "surface_params", "exponents", "convention_deltas",
+    for name in ("runs", "grid_runs", "grid_cells", "budget_noise", "surface_params", "exponents", "convention_deltas",
                  "isoflop_vertices", "frontier", "powerlaws", "seed_noise", "rq5_offset"):
         assert (out / "tables" / f"{name}.csv").exists(), name
     facts = json.loads((out / "facts.json").read_text())["facts"]
@@ -50,14 +50,16 @@ def test_fits_use_D_used_and_grid_only(result):
     _, res = result
     g = res["tables"]["grid_runs"]
     assert set(g.kind) == {"grid"} and "D_used" in g.columns
-    assert res["summary"]["n_grid_runs"] == 22                      # 20 core + 2 supplementary
+    assert res["summary"]["n_grid_runs"] == 89 and res["summary"]["n_grid_cells"] == 26
+    cells = res["tables"]["grid_cells"]
+    assert set(cells.n_seeds) == {1, 2, 4, 6}
 
 
 def test_slice_power_laws_present(result):
     _, res = result
     pl = res["tables"]["powerlaws"].set_index("slice")
     assert set(pl.index) == {"L_vs_N", "L_vs_D"}
-    assert pl.loc["L_vs_N", "n_runs"] == 5 and pl.loc["L_vs_D", "n_runs"] == 6
+    assert pl.loc["L_vs_N", "n_runs"] == 5 and pl.loc["L_vs_D", "n_runs"] == 6     # slice points (cell means)
 
 
 def test_four_conventions(result):
@@ -96,3 +98,12 @@ def test_comparison_and_number_checker(result, tmp_path):
     assert run(good).returncode == 0
     r = run(bad)
     assert r.returncode == 1 and "0.123456" in r.stdout
+
+
+def test_all_figures_render(result):
+    from scalemini.plots import make_all
+    out, _ = result
+    names = make_all(out)
+    assert len(names) == 9
+    for n in names:
+        assert (out / "figures" / f"{n}.png").stat().st_size > 10_000

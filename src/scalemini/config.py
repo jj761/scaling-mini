@@ -75,6 +75,8 @@ class Seeds:
     grid_offset: int
     extra_seeds: int
     noise_cells: tuple
+    grid_seeds: tuple
+    slice_seeds: int
 
 
 @dataclass(frozen=True)

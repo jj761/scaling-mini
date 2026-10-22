@@ -37,7 +37,8 @@ def make_all(results: Path = RESULTS) -> list[str]:
     T = results / "tables"
     out = results / "figures"
     caps: dict[str, str] = {}
-    g = pd.read_csv(T / "grid_runs.csv")
+    g = pd.read_csv(T / "grid_cells.csv")         # cell means over seed replicates
+    g_runs = pd.read_csv(T / "grid_runs.csv")
     surf = pd.read_csv(T / "surface_params.csv").set_index("convention")
     p = surf.loc[HEADLINE][["E", "A", "B", "alpha", "beta"]].to_dict()
     ex = pd.read_csv(T / "exponents.csv").set_index("quantity")
@@ -64,9 +65,10 @@ def make_all(results: Path = RESULTS) -> list[str]:
                 ax.axvline(n, color=color[c], ls="-" if ok else ":", lw=0.8)
     ax.set_xscale("log"); ax.set_xlabel("non-embedding parameters N (log scale)"); ax.set_ylabel(LOSS)
     ax.legend(fontsize=8); ax.set_title("IsoFLOP curves")
-    _save(fig, out, "fig3_isoflop", caps, "Final validation loss against N at each compute budget; lines are "
+    _save(fig, out, "fig3_isoflop", caps, "Final validation loss against N at each compute budget (geometric "
+          "mean over seed replicates: 6 seeds at 1e12 and 3e12, 4 at 1e13, 2 at 3e13, 1 at 1e14); lines are "
           "parabolas in log N; vertical lines mark parabola minima (solid: strictly inside the tested sizes, "
-          "accepted under R6; dotted: not accepted). One seed per point.")
+          "accepted under R6; dotted: not accepted).")
 
     # Fig 4: N_opt and D_opt vs C with reference slopes
     fig, axs = plt.subplots(1, 2, figsize=(9, 4))
@@ -98,11 +100,14 @@ def make_all(results: Path = RESULTS) -> list[str]:
                                   ("L_vs_D", "D_used", "training characters D (log scale)", "fig2_loss_vs_D")):
         fig, ax = plt.subplots(figsize=(5.4, 4))
         if pl is not None and name in pl.index:
+            slm = sl.groupby(["L", "d", "D_used"], as_index=False).agg(
+                val_loss_final=("val_loss_final", lambda x: float(np.exp(np.log(x).mean()))),
+                N_nonemb=("N_nonemb", "first"))
             if name == "L_vs_N":
-                dsh = sl.groupby("D_used").apply(lambda t: t[["L", "d"]].drop_duplicates().shape[0]).idxmax()
-                s = sl[sl.D_used == dsh]
+                dsh = slm.groupby("D_used").size().idxmax()
+                s = slm[slm.D_used == dsh]
             else:
-                s = sl[(sl.L == 4) & (sl.d == 80)]
+                s = slm[(slm.L == 4) & (slm.d == 80)]
             s = s.sort_values(xcol)
             r = pl.loc[name]
             ax.plot(s[xcol], s.val_loss_final, "o", color=OKABE[0], label="runs")
@@ -146,22 +151,32 @@ def make_all(results: Path = RESULTS) -> list[str]:
     _save(fig, out, "fig6_conventions", caps, "Frontier exponent a under each parameter/compute counting convention "
           "with 95% bootstrap intervals (see exponents.csv for which interval type is used).")
 
-    # Fig 7: seed noise
-    fig, ax = plt.subplots(figsize=(5.4, 3.6))
-    sn = pd.read_csv(T / "seed_noise.csv") if (T / "seed_noise.csv").stat().st_size > 5 else pd.DataFrame()
-    for i, r in sn.reset_index().iterrows():
-        vals = [float(v) for v in str(r.losses).split(";")]
-        ax.plot([i] * len(vals), vals, "o", color=OKABE[i], alpha=0.8)
-        ax.text(i, max(vals), f" sd {r.rel_sd:.2%}", fontsize=8, va="bottom")
-    ax.set_xticks(range(len(sn)), [f"{r.C:.0e}\n{r['size']}" for _, r in sn.iterrows()], fontsize=8)
-    ax.set_ylabel(LOSS); ax.set_title("Seed-to-seed spread (pilot)")
-    _save(fig, out, "fig7_seed_noise", caps, "Final validation loss of each seed at the three noise cells "
-          "(different init and data-order seeds); relative sd annotated. Rule R5 uses the pooled value.")
+    # Fig 7: seed noise from the grid replicates
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.8), gridspec_kw={"width_ratios": [3, 1.3]})
+    rep = g[g.n_seeds > 1].reset_index(drop=True)
+    for i, r in rep.iterrows():
+        vals = np.array([float(v) for v in str(r.losses).split(";")])
+        axs[0].plot([i] * len(vals), 100 * (vals / np.exp(np.log(vals).mean()) - 1), "o", ms=3,
+                    color=color[r.C], alpha=0.8)
+    axs[0].axhline(0, color="k", lw=0.5)
+    axs[0].set_xticks(range(len(rep)), [f"{r.C:.0e} ({r.L},{r.d})" for _, r in rep.iterrows()], rotation=90, fontsize=6)
+    axs[0].set_ylabel("seed loss / cell mean - 1 (%)"); axs[0].set_title("Seed-to-seed spread per cell")
+    nb = pd.read_csv(T / "budget_noise.csv")
+    own = nb[nb.df > 0]
+    axs[1].errorbar(own.C, 100 * own.pooled_rel_sd, yerr=[np.zeros(len(own)), 100 * (own.upper95 - own.pooled_rel_sd)],
+                    fmt="o", color=OKABE[0], capsize=3)
+    axs[1].set_xscale("log"); axs[1].set_xlabel("budget C (FLOPs, log scale)"); axs[1].set_ylabel("pooled seed sd (%)")
+    axs[1].axhline(1.0, color="gray", ls=":", lw=0.8); axs[1].set_title("per budget (R5 line at 1%)", fontsize=9)
+    _save(fig, out, "fig7_seed_noise", caps, "Left: each seed's final loss relative to its cell's geometric mean, "
+          "for every replicated grid cell (different init and data-order seeds). Right: pooled seed sd per budget "
+          "with its chi-square 95% upper bound; shorter runs (smaller budgets) are noisier, which is why they have "
+          "more replicates.")
 
     # Fig 8: training and validation curves at one budget
     fig, ax = plt.subplots(figsize=(6.4, 4))
     c8 = 1e13 if 1e13 in budgets else budgets[0]
-    for i, (_, r) in enumerate(g[g.C == c8].sort_values("N_nonemb").iterrows()):
+    one_seed = g_runs.sort_values("seed_init").drop_duplicates(["C", "L", "d"])
+    for i, (_, r) in enumerate(one_seed[one_seed.C == c8].sort_values("N_nonemb").iterrows()):
         rec = json.loads((results / "runs" / f"{r.run_id}.json").read_text())
         tc = np.array(rec["train_loss_curve"]); vc = np.array(rec["val_loss_curve"])
         if len(tc):
@@ -172,7 +187,7 @@ def make_all(results: Path = RESULTS) -> list[str]:
     ax.set_xscale("log"); ax.set_xlabel("characters seen (log scale)"); ax.set_ylabel("loss (nats/char)")
     ax.set_ylim(top=3.4); ax.legend(fontsize=7); ax.set_title(f"Training (lines) and validation (dots), C = {c8:.0e}")
     _save(fig, out, "fig8_curves", caps, "Training loss (lines) and intermediate validation loss on the 256k-char "
-          "sub-slice (dots) for every size at one budget.")
+          "sub-slice (dots) for every size at one budget (first seed of each cell).")
 
     # Fig 10: comparison chart
     fig, ax = plt.subplots(figsize=(6, 3.4))

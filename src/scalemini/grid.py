@@ -81,7 +81,8 @@ def make_spec(cfg: Config, V: int, kind: str, L: int, d: int, D: float, peak_lr:
                    seed_data=base if seed_data is None else seed_data)
 
 
-SLICE_D = 15e6                                   # Tier 2 L-vs-N slice: sizes 1-5 at this D
+SLICE_D = 15e6                                   # Tier 2 L-vs-N slice: build plan's five sizes at this D
+SLICE_SIZES = ((2, 32), (2, 48), (3, 64), (4, 80), (4, 112))
 SLICE_DS = (1.5e6, 3e6, 6e6, 12e6, 24e6)         # Tier 2 L-vs-D slice: size (4,80) at these D
 TIER1_BUDGETS = (3e12, 1e13, 3e13)
 
@@ -99,16 +100,21 @@ def design_grid(cfg: Config, V: int, lr_table: dict, slices: bool = True) -> lis
             return float(math.exp(m["c0"] + m["c1"] * math.log(N) + m["c2"] * math.log(D)))
         return lr_table["lr"][f"{L}x{d}"]
 
+    n_seeds = {float(C): int(k) for C, k in cfg.seeds.grid_seeds}
+    base = cfg.seeds.base + cfg.seeds.grid_offset
     specs = []
     for c in cells(cfg, V, cfg.grid.budgets_core + cfg.grid.budgets_supplementary):
         tier = 1 if c["C"] in TIER1_BUDGETS else 2
-        specs.append(make_spec(cfg, V, "grid", c["L"], c["d"], c["D"], lr(c["L"], c["d"], c["D"]),
-                               C=c["C"], tier=tier, beta2=beta2))
+        for j in range(n_seeds[c["C"]]):
+            specs.append(make_spec(cfg, V, "grid", c["L"], c["d"], c["D"], lr(c["L"], c["d"], c["D"]),
+                                   C=c["C"], tier=tier, beta2=beta2, seed_init=base + j, seed_data=base + j))
     if slices:
-        for L, d in cfg.model.sizes[:5]:
-            specs.append(make_spec(cfg, V, "slice", L, d, SLICE_D, lr(L, d, SLICE_D), tier=2, beta2=beta2))
-        for D in SLICE_DS:   # (4,80) at SLICE_D is already in the L-vs-N slice and serves both
-            specs.append(make_spec(cfg, V, "slice", 4, 80, D, lr(4, 80, D), tier=2, beta2=beta2))
+        pts = [(L, d, SLICE_D) for L, d in SLICE_SIZES]
+        pts += [(4, 80, D) for D in SLICE_DS]   # (4,80) at SLICE_D is in the L-vs-N slice and serves both
+        for L, d, D in pts:
+            for j in range(cfg.seeds.slice_seeds):
+                specs.append(make_spec(cfg, V, "slice", L, d, D, lr(L, d, D), tier=2, beta2=beta2,
+                                       seed_init=base + j, seed_data=base + j))
     return specs
 
 

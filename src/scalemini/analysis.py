@@ -59,6 +59,43 @@ def grid_runs(df: pd.DataFrame, reruns: dict) -> pd.DataFrame:
     return pd.DataFrame(out)
 
 
+def cell_means(g: pd.DataFrame) -> pd.DataFrame:
+    """One row per cell (C, L, d, D_used): geometric-mean final loss over its seed replicates and the seed
+    sd of log loss."""
+    rows = []
+    for (C, L, d, _), t in g.groupby(["C", "L", "d", "D_used"]):   # D_used separates slice points (C = 0)
+        logs = np.log(t.val_loss_final.to_numpy(float))
+        first = t.iloc[0]
+        rows.append({"C": C, "L": L, "d": d, "N_nonemb": first.N_nonemb, "N_total": first.N_total,
+                     "D_used": first.D_used, "vocab": first.vocab, "val_loss_final": float(np.exp(logs.mean())),
+                     "n_seeds": len(t), "rel_sd": float(logs.std(ddof=1)) if len(t) > 1 else float("nan"),
+                     "losses": ";".join(f"{x:.5f}" for x in t.val_loss_final)})
+    return pd.DataFrame(rows).sort_values(["C", "N_nonemb"]).reset_index(drop=True)
+
+
+def budget_noise(cm: pd.DataFrame) -> pd.DataFrame:
+    """Pooled seed-to-seed relative sd per budget (from replicates) with its chi-square 95% upper bound.
+    A budget without replicates borrows the value of the nearest budget (in log C) that has them."""
+    from scipy.stats import chi2
+    rows = []
+    for C, t in cm.groupby("C"):
+        dfs = (t.n_seeds - 1).clip(lower=0)
+        df = int(dfs.sum())
+        sd = float(np.sqrt(np.nansum(dfs * t.rel_sd.fillna(0) ** 2) / df)) if df > 0 else float("nan")
+        up = sd * math.sqrt(df / chi2.ppf(0.025, df)) if df > 0 else float("nan")
+        rows.append({"C": C, "n_cells": len(t), "seeds_per_cell": int(t.n_seeds.max()), "df": df,
+                     "pooled_rel_sd": sd, "upper95": up, "borrowed_from": np.nan})
+    nb = pd.DataFrame(rows).sort_values("C").reset_index(drop=True)
+    have = nb[nb.df > 0]
+    for i, r in nb.iterrows():
+        if r.df == 0 and len(have):
+            j = (np.log(have.C) - math.log(r.C)).abs().idxmin()
+            nb.loc[i, "pooled_rel_sd"] = have.loc[j, "pooled_rel_sd"]
+            nb.loc[i, "upper95"] = have.loc[j, "upper95"]
+            nb.loc[i, "borrowed_from"] = have.loc[j, "C"]
+    return nb
+
+
 # ---------------------------------------------------------------- conventions
 
 @dataclass
@@ -128,6 +165,12 @@ def par_bootstrap(data, stat_fn, B, seed, mode, sigma=None, center=None, workers
 
 # ---------------------------------------------------------------- rules
 
+def slice_noise(sub: pd.DataFrame, fallback: float) -> float:
+    """Typical relative sd of a slice point's mean: mean seed sd over the slice divided by sqrt(seeds)."""
+    sd = float(sub.rel_sd.mean()) if sub.rel_sd.notna().any() else fallback
+    return sd / math.sqrt(float(sub.n_seeds.mean()))
+
+
 def r3_verdict(lo: float, hi: float) -> str:
     """IMPLEMENTATION_PLAN H, amended R3."""
     k_in, h_in = lo <= KAPLAN_A <= hi, lo <= HOFFMANN_A <= hi
@@ -173,11 +216,20 @@ def analyze(cfg: Config | None = None, results: Path = RESULTS, B: int | None = 
     lad = ladder(cfg, V)
     core = sorted(set(cfg.grid.budgets_core) & set(g.C))
     C_list = np.array(core, float)
+    runs_grid = g
+    g = cell_means(runs_grid)                     # every fit uses cell means over seed replicates
+    nb = budget_noise(g)
+    sd_of = dict(zip(nb.C, nb.pooled_rel_sd))
+    g["sigma_cell"] = [sd_of[c] / math.sqrt(n) for c, n in zip(g.C, g.n_seeds)]
 
-    # noise sigma (R5) from the pilot, frozen at the protocol tag
+    # R5: per-run seed noise pooled over all replicated cells (the build plan's definition)
+    from scipy.stats import chi2
+    df_all = int((g.n_seeds - 1).sum())
+    sigma_seed = (float(np.sqrt(np.nansum((g.n_seeds - 1) * g.rel_sd.fillna(0) ** 2) / df_all))
+                  if df_all else float("nan"))
+    sigma_up = sigma_seed * math.sqrt(df_all / chi2.ppf(0.025, df_all)) if df_all else float("nan")
+    sigma_mean_max = float(g.sigma_cell.max())
     pilot = json.loads(Path(pilot_table).read_text()) if Path(pilot_table).exists() else None
-    sigma_seed = pilot["noise"]["pooled_rel_sd"] if pilot else float("nan")
-    sigma_up = pilot["noise"]["upper95"] if pilot else float("nan")
 
     # full-data fits per convention
     fits0, surf_rows, expo_rows = {}, [], []
@@ -188,11 +240,13 @@ def analyze(cfg: Config | None = None, results: Path = RESULTS, B: int | None = 
         rms = rms_log_resid(p, d["N"], d["D"], d["L"])
         surf_rows.append({"convention": conv, **{k: p[k] for k in ("E", "A", "B", "alpha", "beta")},
                           "huber_loss": p["loss"], "rms_log_resid": rms, "at_bound": ";".join(p["at_bound"]),
-                          "n_runs": len(d["L"])})
+                          "n_cells": len(d["L"]), "n_runs": int(g.n_seeds.sum())})
     headline = fits0[HEADLINE]
     dH = data_for(g, HEADLINE)
     rms_head = rms_log_resid(headline, dH["N"], dH["D"], dH["L"])
-    sigma_boot = max(sigma_seed if math.isfinite(sigma_seed) else 0.0, rms_head)
+    # per-cell noise of the cell mean for the bootstrap; never below the surface misfit
+    sigma_boot = np.maximum(g.sigma_cell.fillna(sigma_seed if math.isfinite(sigma_seed) else 0.0)
+                            .to_numpy(float), rms_head)
 
     # RQ5: same surface without the offset E
     p0 = fit_parametric(dH["N"], dH["D"], dH["L"], n_starts=cfg.fits.n_starts, seed=seed, no_offset=True)
@@ -259,7 +313,8 @@ def analyze(cfg: Config | None = None, results: Path = RESULTS, B: int | None = 
     front_rows = [{"C": c, "N_opt": n, "D_opt": dd} for c, (n, dd) in zip(C_list, fr)]
 
     # Tier 2 slices: pure power laws (RQ1, RQ2) and R1
-    sl = runs[(runs.kind == "slice") & (runs.status == "done")]
+    sl_runs = runs[(runs.kind == "slice") & (runs.status == "done")]
+    sl = cell_means(sl_runs.assign(C=0.0)) if len(sl_runs) else sl_runs
     pl_rows = []
     if len(sl):   # the L-vs-N slice is the D value shared by the most distinct sizes
         d_shared = sl.groupby("D_used").apply(lambda t: t[["L", "d"]].drop_duplicates().shape[0]).idxmax()
@@ -278,17 +333,16 @@ def analyze(cfg: Config | None = None, results: Path = RESULTS, B: int | None = 
                             "rms_no_offset": p_no["rms_log_resid"],
                             "alpha_offset": p_off["alpha"], "c_offset": p_off["c"], "E_offset": p_off["E"],
                             "rms_offset": p_off["rms_log_resid"],
-                            "R1": "power law holds" if gain < sigma_seed else "not a clean power law (curvature)"})
+                            "noise_of_mean": slice_noise(sub, sigma_seed),
+                            "R1": "power law holds" if gain < slice_noise(sub, sigma_seed)
+                            else "not a clean power law (curvature)"})
 
     # seed noise table (pilot)
-    noise_rows = []
-    if pilot:
-        for c in pilot["noise"]["cells"]:
-            noise_rows.append({"C": c["C"], "size": f"{c['size'][0]}x{c['size'][1]}",
-                               "losses": ";".join(f"{v:.5f}" for v in c["losses"]), "rel_sd": c["rel_sd"]})
+    noise_rows = [{"C": r.C, "size": f"{r.L}x{r.d}", "losses": r.losses, "rel_sd": r.rel_sd, "n_seeds": r.n_seeds}
+                  for r in g.itertuples() if r.n_seeds > 1]
 
     tables = {
-        "grid_runs": g, "surface_params": pd.DataFrame(surf_rows), "exponents": expo,
+        "grid_runs": runs_grid, "grid_cells": g, "budget_noise": nb, "surface_params": pd.DataFrame(surf_rows), "exponents": expo,
         "convention_deltas": pd.DataFrame(conv_rows), "isoflop_vertices": pd.DataFrame(iso_rows),
         "frontier": pd.DataFrame(front_rows), "powerlaws": pd.DataFrame(pl_rows),
         "seed_noise": pd.DataFrame(noise_rows), "rq5_offset": pd.DataFrame([rq5]),
@@ -298,10 +352,13 @@ def analyze(cfg: Config | None = None, results: Path = RESULTS, B: int | None = 
     np.save(tables_dir / "bootstrap_noise_draws.npy", bn["draws"])
     np.save(tables_dir / "bootstrap_case_draws.npy", bc["draws"])
 
-    summary = {"n_grid_runs": int(len(g)), "n_reruns_used": int(g.rerun_of.notna().sum()),
-               "budgets_core": core, "sigma_seed": sigma_seed, "sigma_seed_upper95": sigma_up,
-               "sigma_bootstrap": sigma_boot, "rms_log_resid_headline": rms_head,
-               "R5_pass": bool(pilot and pilot["noise"]["R5_pass"]),
+    summary = {"n_grid_runs": int(len(runs_grid)), "n_grid_cells": int(len(g)),
+               "n_reruns_used": int(runs_grid.rerun_of.notna().sum()),
+               "budgets_core": core, "sigma_seed": sigma_seed, "sigma_seed_upper95": sigma_up, "sigma_df": df_all,
+               "sigma_cell_mean_max": sigma_mean_max, "rms_log_resid_headline": rms_head,
+               "R5_pass": bool(math.isfinite(sigma_up) and sigma_up <= 0.01),
+               "R5_pass_on_cell_means": bool(sigma_mean_max <= 0.01),
+               "pilot_sigma": pilot["noise"]["pooled_rel_sd"] if pilot else None,
                "R3": r3, "isoflop_accepted_budgets": iso["n_accepted"],
                "noise_degenerate_frac": bn["degenerate_frac"], "case_degenerate_frac": bc["degenerate_frac"],
                "B": B, "at_bound": {c: fits0[c]["at_bound"] for c in CONVENTIONS}}
@@ -339,11 +396,15 @@ def write_facts(results: Path, tables: dict, summary: dict) -> None:
             facts.append(_fact(f"{r['slice']}_{k}", float(r[k]), ".3f", "results/tables/powerlaws.csv",
                                f"slice={r['slice']}, column={k}"))
         facts.append(_fact(f"{r['slice']}_R1", r.R1, "s", "results/tables/powerlaws.csv", f"slice={r['slice']}"))
+    for _, r in tables["budget_noise"].iterrows():
+        facts.append(_fact(f"noise_sd_{r.C:.0e}", float(r.pooled_rel_sd), ".4f", "results/tables/budget_noise.csv",
+                           f"C={r.C:.0e}, column=pooled_rel_sd"))
     for _, r in tables["isoflop_vertices"].iterrows():
         facts.append(_fact(f"isoflop_interior_{r.C:.0e}", bool(r.interior), "s",
                            "results/tables/isoflop_vertices.csv", f"C={r.C:.0e}"))
-    for k in ("n_grid_runs", "n_reruns_used", "sigma_seed", "sigma_seed_upper95", "sigma_bootstrap",
-              "rms_log_resid_headline", "R5_pass", "isoflop_accepted_budgets", "case_degenerate_frac"):
+    for k in ("n_grid_runs", "n_grid_cells", "n_reruns_used", "sigma_seed", "sigma_seed_upper95", "sigma_df",
+              "sigma_cell_mean_max", "rms_log_resid_headline", "R5_pass", "R5_pass_on_cell_means",
+              "isoflop_accepted_budgets", "case_degenerate_frac"):
         v = summary[k]
         facts.append(_fact(k, v, ".4f" if isinstance(v, float) else "s", "results/tables/summary.json", k))
     for q, v in summary["R3"].items():

@@ -12,7 +12,7 @@ corpus:
 context: 128
 
 model:
-  sizes: [[2, 32], [2, 48], [3, 64], [4, 80], [4, 112], [6, 128], [8, 160]]   # (n_layer, d_model)
+  sizes: [[2, 32], [2, 48], [3, 64], [3, 80], [4, 80], [4, 112], [6, 128], [8, 160]]   # (n_layer, d_model); (3,80) ADDED for 1e14 bracketing
   head_dim: 16
   mlp_ratio: 4
   init_std: 0.02
@@ -50,6 +50,8 @@ seeds:
   grid_offset: 1000             # ADDED: grid seeds differ from sweep seeds (winner's curse)
   extra_seeds: 2
   noise_cells: [[3.0e+12, [3, 64]], [1.0e+13, [4, 80]], [3.0e+13, [4, 112]]]
+  grid_seeds: [[1.0e+12, 6], [3.0e+12, 6], [1.0e+13, 4], [3.0e+13, 2], [1.0e+14, 1]]   # ADDED: replicates per cell
+  slice_seeds: 2                # ADDED
 
 eval:
   fit_slice: [0, 2000000]       # val chars used for final loss and fits

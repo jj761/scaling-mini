@@ -13,6 +13,8 @@ PLAN = {
     (3e13, (2, 48)): 72.59, (3e13, (3, 64)): 28.78, (3e13, (4, 80)): 14.27, (3e13, (4, 112)): 7.55,
     (3e13, (6, 128)): 3.90, (3e13, (8, 160)): 1.90,
     (1e14, (4, 80)): 47.58, (1e14, (4, 112)): 25.16, (1e14, (6, 128)): 13.01, (1e14, (8, 160)): 6.35,
+    # (3,80) ADDED before the freeze for 1e14 bracketing (CHANGELOG 2026-10-22); not in the build plan
+    (3e12, (3, 80)): 1.895, (1e13, (3, 80)): 6.317, (3e13, (3, 80)): 18.95, (1e14, (3, 80)): 63.17,
 }
 
 
@@ -37,8 +39,9 @@ def test_design_grid_with_lr_model(tmp_path):
     table = {"beta2": 0.99, "lr_model": {"c0": 1.0, "c1": -0.4, "c2": -0.1}}
     specs = design_grid(cfg, 27, table)
     grid = [s for s in specs if s.kind == "grid"]
-    assert len(grid) == 22 and sum(s.tier == 1 for s in grid) == 16
-    assert len([s for s in specs if s.kind == "slice"]) == 10   # 5 sizes at 15M + (4,80) at 5 D
+    # cells x seeds: 1e12 2x6, 3e12 5x6, 1e13 7x4, 3e13 7x2, 1e14 5x1
+    assert len(grid) == 12 + 30 + 28 + 14 + 5 and sum(s.tier == 1 for s in grid) == 30 + 28 + 14
+    assert len([s for s in specs if s.kind == "slice"]) == 20   # (5 sizes at 15M + (4,80) at 5 D) x 2 seeds
     assert len({s.run_id for s in specs}) == len(specs)
     s = grid[0]
     N = n_params(s.L, s.d, 128, 27)["N_nonemb"]

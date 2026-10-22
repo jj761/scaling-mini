@@ -1,0 +1,16 @@
+{
+ "kind": "sweep",
+ "tier": 1,
+ "C": 3000000000000.0,
+ "L": 2,
+ "d": 48,
+ "D_used": 7233536,
+ "tps": 1024,
+ "steps": 7064,
+ "warmup": 71,
+ "peak_lr": 0.012,
+ "beta2": 0.99,
+ "seed_init": 2026,
+ "seed_data": 2026,
+ "run_id": "sweep_L2d48_C3e12_2abae4c0fc"
+}
