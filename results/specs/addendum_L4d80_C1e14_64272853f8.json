@@ -1,0 +1,16 @@
+{
+ "kind": "addendum",
+ "tier": 2,
+ "C": 100000000000000.0,
+ "L": 4,
+ "d": 80,
+ "D_used": 47477760,
+ "tps": 1024,
+ "steps": 46365,
+ "warmup": 464,
+ "peak_lr": 0.0022266490537936204,
+ "beta2": 0.99,
+ "seed_init": 4026,
+ "seed_data": 4026,
+ "run_id": "addendum_L4d80_C1e14_64272853f8"
+}

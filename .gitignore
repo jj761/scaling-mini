@@ -11,3 +11,5 @@ results_batch.log
 results_pilot2.log
 results_grid.log
 docs/papers/*.pdf
+slides/node_modules/
+slides/package-lock.json
