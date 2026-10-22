@@ -1,0 +1,1076 @@
+{
+ "git_commit": "63f91397204ab2e44c96855da29615863e393004",
+ "facts": {
+  "a_nonemb_exact": {
+   "key": "a_nonemb_exact",
+   "value": 0.8317970437018772,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_nonemb_exact, column=point"
+  },
+  "a_nonemb_exact_lo": {
+   "key": "a_nonemb_exact_lo",
+   "value": 0.6356367654246119,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_nonemb_exact, column=headline_lo"
+  },
+  "a_nonemb_exact_hi": {
+   "key": "a_nonemb_exact_hi",
+   "value": 0.9584927971845513,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_nonemb_exact, column=headline_hi"
+  },
+  "b_nonemb_exact": {
+   "key": "b_nonemb_exact",
+   "value": 0.21338933652989522,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_nonemb_exact, column=point"
+  },
+  "b_nonemb_exact_lo": {
+   "key": "b_nonemb_exact_lo",
+   "value": 0.09852863486045682,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_nonemb_exact, column=headline_lo"
+  },
+  "b_nonemb_exact_hi": {
+   "key": "b_nonemb_exact_hi",
+   "value": 0.3980667596008644,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_nonemb_exact, column=headline_hi"
+  },
+  "a_nonemb_6N": {
+   "key": "a_nonemb_6N",
+   "value": 0.8236686962131673,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_nonemb_6N, column=point"
+  },
+  "a_nonemb_6N_lo": {
+   "key": "a_nonemb_6N_lo",
+   "value": 0.6195153248648678,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_nonemb_6N, column=headline_lo"
+  },
+  "a_nonemb_6N_hi": {
+   "key": "a_nonemb_6N_hi",
+   "value": 0.9378581322068452,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_nonemb_6N, column=headline_hi"
+  },
+  "b_nonemb_6N": {
+   "key": "b_nonemb_6N",
+   "value": 0.17633130378683148,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_nonemb_6N, column=point"
+  },
+  "b_nonemb_6N_lo": {
+   "key": "b_nonemb_6N_lo",
+   "value": 0.06214186779315168,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_nonemb_6N, column=headline_lo"
+  },
+  "b_nonemb_6N_hi": {
+   "key": "b_nonemb_6N_hi",
+   "value": 0.3804846751351281,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_nonemb_6N, column=headline_hi"
+  },
+  "a_total_exact": {
+   "key": "a_total_exact",
+   "value": 0.8005582066628871,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_total_exact, column=point"
+  },
+  "a_total_exact_lo": {
+   "key": "a_total_exact_lo",
+   "value": 0.5956117338810379,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_total_exact, column=headline_lo"
+  },
+  "a_total_exact_hi": {
+   "key": "a_total_exact_hi",
+   "value": 0.9326401876529663,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_total_exact, column=headline_hi"
+  },
+  "b_total_exact": {
+   "key": "b_total_exact",
+   "value": 0.21032711166828097,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_total_exact, column=point"
+  },
+  "b_total_exact_lo": {
+   "key": "b_total_exact_lo",
+   "value": 0.08309052791738068,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_total_exact, column=headline_lo"
+  },
+  "b_total_exact_hi": {
+   "key": "b_total_exact_hi",
+   "value": 0.4113499013172278,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_total_exact, column=headline_hi"
+  },
+  "a_total_6N": {
+   "key": "a_total_6N",
+   "value": 0.8049361766631725,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_total_6N, column=point"
+  },
+  "a_total_6N_lo": {
+   "key": "a_total_6N_lo",
+   "value": 0.5881664628179559,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_total_6N, column=headline_lo"
+  },
+  "a_total_6N_hi": {
+   "key": "a_total_6N_hi",
+   "value": 0.9348855721729868,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_total_6N, column=headline_hi"
+  },
+  "b_total_6N": {
+   "key": "b_total_6N",
+   "value": 0.19506382333682593,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_total_6N, column=point"
+  },
+  "b_total_6N_lo": {
+   "key": "b_total_6N_lo",
+   "value": 0.06511442782701166,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_total_6N, column=headline_lo"
+  },
+  "b_total_6N_hi": {
+   "key": "b_total_6N_hi",
+   "value": 0.41183353718204146,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_total_6N, column=headline_hi"
+  },
+  "alpha": {
+   "key": "alpha",
+   "value": 0.18858805368031423,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=alpha, column=point"
+  },
+  "alpha_lo": {
+   "key": "alpha_lo",
+   "value": 0.05577053258859012,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=alpha, column=headline_lo"
+  },
+  "alpha_hi": {
+   "key": "alpha_hi",
+   "value": 0.49991860490288964,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=alpha, column=headline_hi"
+  },
+  "beta": {
+   "key": "beta",
+   "value": 0.8805617627405248,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=beta, column=point"
+  },
+  "beta_lo": {
+   "key": "beta_lo",
+   "value": 0.6850388520773651,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=beta, column=headline_lo"
+  },
+  "beta_hi": {
+   "key": "beta_hi",
+   "value": 1.039761977004437,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=beta, column=headline_hi"
+  },
+  "E": {
+   "key": "E",
+   "value": 0.9247472885191383,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=E, column=point"
+  },
+  "E_lo": {
+   "key": "E_lo",
+   "value": 0.006737946999085467,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=E, column=headline_lo"
+  },
+  "E_hi": {
+   "key": "E_hi",
+   "value": 1.1464776248257431,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=E, column=headline_hi"
+  },
+  "a_isoflop": {
+   "key": "a_isoflop",
+   "value": 0.6592760539221677,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_isoflop, column=point"
+  },
+  "a_isoflop_lo": {
+   "key": "a_isoflop_lo",
+   "value": 0.5015346120197547,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_isoflop, column=headline_lo"
+  },
+  "a_isoflop_hi": {
+   "key": "a_isoflop_hi",
+   "value": 0.86867733767207,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=a_isoflop, column=headline_hi"
+  },
+  "b_isoflop": {
+   "key": "b_isoflop",
+   "value": 0.3761794607123747,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_isoflop, column=point"
+  },
+  "b_isoflop_lo": {
+   "key": "b_isoflop_lo",
+   "value": 0.17352612844147294,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_isoflop, column=headline_lo"
+  },
+  "b_isoflop_hi": {
+   "key": "b_isoflop_hi",
+   "value": 0.525298692799941,
+   "fmt": ".3f",
+   "source_file": "results/tables/exponents.csv",
+   "locator": "quantity=b_isoflop, column=headline_hi"
+  },
+  "surface_nonemb_exact_E": {
+   "key": "surface_nonemb_exact_E",
+   "value": 0.9247472885191383,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_exact, column=E"
+  },
+  "surface_nonemb_exact_A": {
+   "key": "surface_nonemb_exact_A",
+   "value": 3.9778797033260207,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_exact, column=A"
+  },
+  "surface_nonemb_exact_B": {
+   "key": "surface_nonemb_exact_B",
+   "value": 174205.39900500196,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_exact, column=B"
+  },
+  "surface_nonemb_exact_alpha": {
+   "key": "surface_nonemb_exact_alpha",
+   "value": 0.18858805368031423,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_exact, column=alpha"
+  },
+  "surface_nonemb_exact_beta": {
+   "key": "surface_nonemb_exact_beta",
+   "value": 0.8805617627405248,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_exact, column=beta"
+  },
+  "surface_nonemb_exact_rms_log_resid": {
+   "key": "surface_nonemb_exact_rms_log_resid",
+   "value": 0.018332588547849193,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_exact, column=rms_log_resid"
+  },
+  "surface_nonemb_6N_E": {
+   "key": "surface_nonemb_6N_E",
+   "value": 0.9247472885191383,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_6N, column=E"
+  },
+  "surface_nonemb_6N_A": {
+   "key": "surface_nonemb_6N_A",
+   "value": 3.9778797033260207,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_6N, column=A"
+  },
+  "surface_nonemb_6N_B": {
+   "key": "surface_nonemb_6N_B",
+   "value": 174205.39900500196,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_6N, column=B"
+  },
+  "surface_nonemb_6N_alpha": {
+   "key": "surface_nonemb_6N_alpha",
+   "value": 0.18858805368031423,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_6N, column=alpha"
+  },
+  "surface_nonemb_6N_beta": {
+   "key": "surface_nonemb_6N_beta",
+   "value": 0.8805617627405248,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_6N, column=beta"
+  },
+  "surface_nonemb_6N_rms_log_resid": {
+   "key": "surface_nonemb_6N_rms_log_resid",
+   "value": 0.018332588547849193,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=nonemb_6N, column=rms_log_resid"
+  },
+  "surface_total_exact_E": {
+   "key": "surface_total_exact_E",
+   "value": 0.9541800040794748,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_exact, column=E"
+  },
+  "surface_total_exact_A": {
+   "key": "surface_total_exact_A",
+   "value": 5.012101589306209,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_exact, column=A"
+  },
+  "surface_total_exact_B": {
+   "key": "surface_total_exact_B",
+   "value": 171980.82255663702,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_exact, column=B"
+  },
+  "surface_total_exact_alpha": {
+   "key": "surface_total_exact_alpha",
+   "value": 0.21286429574229757,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_exact, column=alpha"
+  },
+  "surface_total_exact_beta": {
+   "key": "surface_total_exact_beta",
+   "value": 0.8795771781717083,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_exact, column=beta"
+  },
+  "surface_total_exact_rms_log_resid": {
+   "key": "surface_total_exact_rms_log_resid",
+   "value": 0.01838226192074388,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_exact, column=rms_log_resid"
+  },
+  "surface_total_6N_E": {
+   "key": "surface_total_6N_E",
+   "value": 0.9541800040794748,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_6N, column=E"
+  },
+  "surface_total_6N_A": {
+   "key": "surface_total_6N_A",
+   "value": 5.012101589306209,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_6N, column=A"
+  },
+  "surface_total_6N_B": {
+   "key": "surface_total_6N_B",
+   "value": 171980.82255663702,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_6N, column=B"
+  },
+  "surface_total_6N_alpha": {
+   "key": "surface_total_6N_alpha",
+   "value": 0.21286429574229757,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_6N, column=alpha"
+  },
+  "surface_total_6N_beta": {
+   "key": "surface_total_6N_beta",
+   "value": 0.8795771781717083,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_6N, column=beta"
+  },
+  "surface_total_6N_rms_log_resid": {
+   "key": "surface_total_6N_rms_log_resid",
+   "value": 0.01838226192074388,
+   "fmt": ".3g",
+   "source_file": "results/tables/surface_params.csv",
+   "locator": "convention=total_6N, column=rms_log_resid"
+  },
+  "delta_a_point_nonemb_6N": {
+   "key": "delta_a_point_nonemb_6N",
+   "value": -0.008128347488709942,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=nonemb_6N, column=delta_a_point"
+  },
+  "delta_lo_nonemb_6N": {
+   "key": "delta_lo_nonemb_6N",
+   "value": -0.022428983671420356,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=nonemb_6N, column=delta_lo"
+  },
+  "delta_hi_nonemb_6N": {
+   "key": "delta_hi_nonemb_6N",
+   "value": -0.0015671500674272476,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=nonemb_6N, column=delta_hi"
+  },
+  "R4_nonemb_6N": {
+   "key": "R4_nonemb_6N",
+   "value": "convention effect detected",
+   "fmt": "s",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=nonemb_6N, column=R4"
+  },
+  "delta_a_point_total_exact": {
+   "key": "delta_a_point_total_exact",
+   "value": -0.031238837038990108,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_exact, column=delta_a_point"
+  },
+  "delta_lo_total_exact": {
+   "key": "delta_lo_total_exact",
+   "value": -0.04492339586812745,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_exact, column=delta_lo"
+  },
+  "delta_hi_total_exact": {
+   "key": "delta_hi_total_exact",
+   "value": -0.020072500991135556,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_exact, column=delta_hi"
+  },
+  "R4_total_exact": {
+   "key": "R4_total_exact",
+   "value": "convention effect detected",
+   "fmt": "s",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_exact, column=R4"
+  },
+  "delta_a_point_total_6N": {
+   "key": "delta_a_point_total_6N",
+   "value": -0.026860867038704717,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_6N, column=delta_a_point"
+  },
+  "delta_lo_total_6N": {
+   "key": "delta_lo_total_6N",
+   "value": -0.04353084889416132,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_6N, column=delta_lo"
+  },
+  "delta_hi_total_6N": {
+   "key": "delta_hi_total_6N",
+   "value": -0.01945642363756538,
+   "fmt": ".3f",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_6N, column=delta_hi"
+  },
+  "R4_total_6N": {
+   "key": "R4_total_6N",
+   "value": "convention effect detected",
+   "fmt": "s",
+   "source_file": "results/tables/convention_deltas.csv",
+   "locator": "convention=total_6N, column=R4"
+  },
+  "L_vs_N_alpha_no_offset": {
+   "key": "L_vs_N_alpha_no_offset",
+   "value": 0.06754696143023683,
+   "fmt": ".3f",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_N, column=alpha_no_offset"
+  },
+  "L_vs_N_alpha_offset": {
+   "key": "L_vs_N_alpha_offset",
+   "value": 0.43099676897519923,
+   "fmt": ".3f",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_N, column=alpha_offset"
+  },
+  "L_vs_N_decades": {
+   "key": "L_vs_N_decades",
+   "value": 1.3870742580659512,
+   "fmt": ".3f",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_N, column=decades"
+  },
+  "L_vs_N_R1": {
+   "key": "L_vs_N_R1",
+   "value": "power law holds",
+   "fmt": "s",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_N"
+  },
+  "L_vs_D_alpha_no_offset": {
+   "key": "L_vs_D_alpha_no_offset",
+   "value": 0.1431526796661257,
+   "fmt": ".3f",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_D, column=alpha_no_offset"
+  },
+  "L_vs_D_alpha_offset": {
+   "key": "L_vs_D_alpha_offset",
+   "value": 0.7585998209983396,
+   "fmt": ".3f",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_D, column=alpha_offset"
+  },
+  "L_vs_D_decades": {
+   "key": "L_vs_D_decades",
+   "value": 1.2043609433016462,
+   "fmt": ".3f",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_D, column=decades"
+  },
+  "L_vs_D_R1": {
+   "key": "L_vs_D_R1",
+   "value": "not a clean power law (curvature)",
+   "fmt": "s",
+   "source_file": "results/tables/powerlaws.csv",
+   "locator": "slice=L_vs_D"
+  },
+  "noise_sd_1e+12": {
+   "key": "noise_sd_1e+12",
+   "value": 0.010862424793239967,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "C=1e+12, column=pooled_rel_sd"
+  },
+  "noise_sd_3e+12": {
+   "key": "noise_sd_3e+12",
+   "value": 0.020878398696565444,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "C=3e+12, column=pooled_rel_sd"
+  },
+  "noise_sd_1e+13": {
+   "key": "noise_sd_1e+13",
+   "value": 0.015271261868128083,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "C=1e+13, column=pooled_rel_sd"
+  },
+  "noise_sd_3e+13": {
+   "key": "noise_sd_3e+13",
+   "value": 0.007949882553493633,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "C=3e+13, column=pooled_rel_sd"
+  },
+  "noise_sd_1e+14": {
+   "key": "noise_sd_1e+14",
+   "value": 0.007949882553493633,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "C=1e+14, column=pooled_rel_sd"
+  },
+  "isoflop_interior_1e+12": {
+   "key": "isoflop_interior_1e+12",
+   "value": false,
+   "fmt": "s",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "C=1e+12"
+  },
+  "isoflop_interior_3e+12": {
+   "key": "isoflop_interior_3e+12",
+   "value": true,
+   "fmt": "s",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "C=3e+12"
+  },
+  "isoflop_interior_1e+13": {
+   "key": "isoflop_interior_1e+13",
+   "value": true,
+   "fmt": "s",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "C=1e+13"
+  },
+  "isoflop_interior_3e+13": {
+   "key": "isoflop_interior_3e+13",
+   "value": true,
+   "fmt": "s",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "C=3e+13"
+  },
+  "isoflop_interior_1e+14": {
+   "key": "isoflop_interior_1e+14",
+   "value": true,
+   "fmt": "s",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "C=1e+14"
+  },
+  "n_grid_runs": {
+   "key": "n_grid_runs",
+   "value": 89,
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "n_grid_runs"
+  },
+  "n_grid_cells": {
+   "key": "n_grid_cells",
+   "value": 26,
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "n_grid_cells"
+  },
+  "n_reruns_used": {
+   "key": "n_reruns_used",
+   "value": 0,
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "n_reruns_used"
+  },
+  "sigma_seed": {
+   "key": "sigma_seed",
+   "value": 0.016627313385029485,
+   "fmt": ".4f",
+   "source_file": "results/tables/summary.json",
+   "locator": "sigma_seed"
+  },
+  "sigma_seed_upper95": {
+   "key": "sigma_seed_upper95",
+   "value": 0.020137677580924624,
+   "fmt": ".4f",
+   "source_file": "results/tables/summary.json",
+   "locator": "sigma_seed_upper95"
+  },
+  "sigma_df": {
+   "key": "sigma_df",
+   "value": 63,
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "sigma_df"
+  },
+  "sigma_cell_mean_max": {
+   "key": "sigma_cell_mean_max",
+   "value": 0.00852357057549579,
+   "fmt": ".4f",
+   "source_file": "results/tables/summary.json",
+   "locator": "sigma_cell_mean_max"
+  },
+  "rms_log_resid_headline": {
+   "key": "rms_log_resid_headline",
+   "value": 0.018332588547849193,
+   "fmt": ".4f",
+   "source_file": "results/tables/summary.json",
+   "locator": "rms_log_resid_headline"
+  },
+  "R5_pass": {
+   "key": "R5_pass",
+   "value": false,
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "R5_pass"
+  },
+  "R5_pass_on_cell_means": {
+   "key": "R5_pass_on_cell_means",
+   "value": true,
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "R5_pass_on_cell_means"
+  },
+  "isoflop_accepted_budgets": {
+   "key": "isoflop_accepted_budgets",
+   "value": 4,
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "isoflop_accepted_budgets"
+  },
+  "case_degenerate_frac": {
+   "key": "case_degenerate_frac",
+   "value": 0.13449999999999995,
+   "fmt": ".4f",
+   "source_file": "results/tables/summary.json",
+   "locator": "case_degenerate_frac"
+  },
+  "R3_a_nonemb_exact": {
+   "key": "R3_a_nonemb_exact",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "R3.a_nonemb_exact"
+  },
+  "R3_a_isoflop": {
+   "key": "R3_a_isoflop",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/summary.json",
+   "locator": "R3.a_isoflop"
+  },
+  "rq5_rms_with_E": {
+   "key": "rq5_rms_with_E",
+   "value": 0.018332588547849193,
+   "fmt": ".4f",
+   "source_file": "results/tables/rq5_offset.csv",
+   "locator": "rms_with_E"
+  },
+  "rq5_rms_without_E": {
+   "key": "rq5_rms_without_E",
+   "value": 0.020326345906464257,
+   "fmt": ".4f",
+   "source_file": "results/tables/rq5_offset.csv",
+   "locator": "rms_without_E"
+  },
+  "rq5_alpha_without_E": {
+   "key": "rq5_alpha_without_E",
+   "value": 0.05626105454455687,
+   "fmt": ".4f",
+   "source_file": "results/tables/rq5_offset.csv",
+   "locator": "alpha_without_E"
+  },
+  "rq5_beta_without_E": {
+   "key": "rq5_beta_without_E",
+   "value": 0.8443407816580067,
+   "fmt": ".4f",
+   "source_file": "results/tables/rq5_offset.csv",
+   "locator": "beta_without_E"
+  },
+  "rq5_huber_with_E": {
+   "key": "rq5_huber_with_E",
+   "value": 0.00032403363110011714,
+   "fmt": ".4f",
+   "source_file": "results/tables/rq5_offset.csv",
+   "locator": "huber_with_E"
+  },
+  "rq5_huber_without_E": {
+   "key": "rq5_huber_without_E",
+   "value": 0.00033470701262856015,
+   "fmt": ".4f",
+   "source_file": "results/tables/rq5_offset.csv",
+   "locator": "huber_without_E"
+  },
+  "sens_S0_a_surface": {
+   "key": "sens_S0_a_surface",
+   "value": 0.8317970437018772,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_surface, column=point"
+  },
+  "sens_S0_a_surface_lo": {
+   "key": "sens_S0_a_surface_lo",
+   "value": 0.6926264571135353,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_surface, column=lo"
+  },
+  "sens_S0_a_surface_hi": {
+   "key": "sens_S0_a_surface_hi",
+   "value": 0.9618256339576877,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_surface, column=hi"
+  },
+  "sens_S0_a_surface_R3": {
+   "key": "sens_S0_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_surface, column=R3"
+  },
+  "sens_S0_a_isoflop": {
+   "key": "sens_S0_a_isoflop",
+   "value": 0.659276053922165,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop, column=point"
+  },
+  "sens_S0_a_isoflop_lo": {
+   "key": "sens_S0_a_isoflop_lo",
+   "value": 0.6069178550617611,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop, column=lo"
+  },
+  "sens_S0_a_isoflop_hi": {
+   "key": "sens_S0_a_isoflop_hi",
+   "value": 0.9695928506633391,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop, column=hi"
+  },
+  "sens_S0_a_isoflop_R3": {
+   "key": "sens_S0_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop, column=R3"
+  },
+  "sens_S0_a_isoflop_local": {
+   "key": "sens_S0_a_isoflop_local",
+   "value": 0.771704208363669,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop_local, column=point"
+  },
+  "sens_S0_a_isoflop_local_lo": {
+   "key": "sens_S0_a_isoflop_local_lo",
+   "value": 0.4296953987649227,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop_local, column=lo"
+  },
+  "sens_S0_a_isoflop_local_hi": {
+   "key": "sens_S0_a_isoflop_local_hi",
+   "value": 1.1256234703190215,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop_local, column=hi"
+  },
+  "sens_S0_a_isoflop_local_R3": {
+   "key": "sens_S0_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S0 all cells (headline data), quantity=a_isoflop_local, column=R3"
+  },
+  "sens_S1_a_surface": {
+   "key": "sens_S1_a_surface",
+   "value": 0.771113688317611,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_surface, column=point"
+  },
+  "sens_S1_a_surface_lo": {
+   "key": "sens_S1_a_surface_lo",
+   "value": 0.6551617058925054,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_surface, column=lo"
+  },
+  "sens_S1_a_surface_hi": {
+   "key": "sens_S1_a_surface_hi",
+   "value": 0.8916864991820852,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_surface, column=hi"
+  },
+  "sens_S1_a_surface_R3": {
+   "key": "sens_S1_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_surface, column=R3"
+  },
+  "sens_S1_a_isoflop": {
+   "key": "sens_S1_a_isoflop",
+   "value": 0.6540142749959527,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop, column=point"
+  },
+  "sens_S1_a_isoflop_lo": {
+   "key": "sens_S1_a_isoflop_lo",
+   "value": 0.6126229928897688,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop, column=lo"
+  },
+  "sens_S1_a_isoflop_hi": {
+   "key": "sens_S1_a_isoflop_hi",
+   "value": 0.9105197946809499,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop, column=hi"
+  },
+  "sens_S1_a_isoflop_R3": {
+   "key": "sens_S1_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop, column=R3"
+  },
+  "sens_S1_a_isoflop_local": {
+   "key": "sens_S1_a_isoflop_local",
+   "value": 0.771704208363669,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop_local, column=point"
+  },
+  "sens_S1_a_isoflop_local_lo": {
+   "key": "sens_S1_a_isoflop_local_lo",
+   "value": 0.5113684300670898,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop_local, column=lo"
+  },
+  "sens_S1_a_isoflop_local_hi": {
+   "key": "sens_S1_a_isoflop_local_hi",
+   "value": 0.9594271890896988,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop_local, column=hi"
+  },
+  "sens_S1_a_isoflop_local_R3": {
+   "key": "sens_S1_a_isoflop_local_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S1 drop cells < 2500 steps, quantity=a_isoflop_local, column=R3"
+  },
+  "sens_S3_a_surface": {
+   "key": "sens_S3_a_surface",
+   "value": 0.8537812103318042,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_surface, column=point"
+  },
+  "sens_S3_a_surface_lo": {
+   "key": "sens_S3_a_surface_lo",
+   "value": 0.652823641869643,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_surface, column=lo"
+  },
+  "sens_S3_a_surface_hi": {
+   "key": "sens_S3_a_surface_hi",
+   "value": 0.9780654119197725,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_surface, column=hi"
+  },
+  "sens_S3_a_surface_R3": {
+   "key": "sens_S3_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_surface, column=R3"
+  },
+  "sens_S3_a_isoflop": {
+   "key": "sens_S3_a_isoflop",
+   "value": 0.5955259144885489,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop, column=point"
+  },
+  "sens_S3_a_isoflop_lo": {
+   "key": "sens_S3_a_isoflop_lo",
+   "value": 0.537593926927273,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop, column=lo"
+  },
+  "sens_S3_a_isoflop_hi": {
+   "key": "sens_S3_a_isoflop_hi",
+   "value": 0.9290482429157442,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop, column=hi"
+  },
+  "sens_S3_a_isoflop_R3": {
+   "key": "sens_S3_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop, column=R3"
+  },
+  "sens_S3_a_isoflop_local": {
+   "key": "sens_S3_a_isoflop_local",
+   "value": 0.6086807702077918,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop_local, column=point"
+  },
+  "sens_S3_a_isoflop_local_lo": {
+   "key": "sens_S3_a_isoflop_local_lo",
+   "value": 0.41906888985594787,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop_local, column=lo"
+  },
+  "sens_S3_a_isoflop_local_hi": {
+   "key": "sens_S3_a_isoflop_local_hi",
+   "value": 1.0755756017697755,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop_local, column=hi"
+  },
+  "sens_S3_a_isoflop_local_R3": {
+   "key": "sens_S3_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S3 drop 1e14 (single seed), quantity=a_isoflop_local, column=R3"
+  },
+  "sens_S4_a_surface": {
+   "key": "sens_S4_a_surface",
+   "value": 0.7491275267404768,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S4 drop 1e12 (supplementary), quantity=a_surface, column=point"
+  },
+  "sens_S4_a_surface_lo": {
+   "key": "sens_S4_a_surface_lo",
+   "value": 0.6712121822411539,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S4 drop 1e12 (supplementary), quantity=a_surface, column=lo"
+  },
+  "sens_S4_a_surface_hi": {
+   "key": "sens_S4_a_surface_hi",
+   "value": 0.8640054956628438,
+   "fmt": ".3f",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S4 drop 1e12 (supplementary), quantity=a_surface, column=hi"
+  },
+  "sens_S4_a_surface_R3": {
+   "key": "sens_S4_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/sensitivity.csv",
+   "locator": "variant=S4 drop 1e12 (supplementary), quantity=a_surface, column=R3"
+  }
+ }
+}

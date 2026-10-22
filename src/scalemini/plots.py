@@ -14,6 +14,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
+from matplotlib.ticker import FuncFormatter, NullFormatter  # noqa: E402
 
 from .analysis import CONVENTIONS, HEADLINE, HOFFMANN_A, KAPLAN_A, RESULTS  # noqa: E402
 from .fits import predict  # noqa: E402
@@ -21,6 +22,16 @@ from .fits import predict  # noqa: E402
 OKABE = ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"]
 MARKERS = ["o", "s", "^", "D", "v", "P", "X"]
 LOSS = "validation loss (nats/char)"
+
+
+def _tidy(ax, logx: bool = True, logy: bool = False):
+    """Plain tick labels: no minor labels on log x; decimal labels on log y."""
+    if logx:
+        ax.xaxis.set_minor_formatter(NullFormatter())
+    if logy:
+        f = FuncFormatter(lambda v, _: f"{v:.2f}")
+        ax.yaxis.set_major_formatter(f)
+        ax.yaxis.set_minor_formatter(f)
 
 
 def _save(fig, out: Path, name: str, captions: dict, caption: str):
@@ -64,7 +75,7 @@ def make_all(results: Path = RESULTS) -> list[str]:
             if s.N_nonemb.min() / 10 < n < s.N_nonemb.max() * 10:
                 ax.axvline(n, color=color[c], ls="-" if ok else ":", lw=0.8)
     ax.set_xscale("log"); ax.set_xlabel("non-embedding parameters N (log scale)"); ax.set_ylabel(LOSS)
-    ax.legend(fontsize=8); ax.set_title("IsoFLOP curves")
+    _tidy(ax); ax.legend(fontsize=8); ax.set_title("IsoFLOP curves")
     _save(fig, out, "fig3_isoflop", caps, "Final validation loss against N at each compute budget (geometric "
           "mean over seed replicates: 6 seeds at 1e12 and 3e12, 4 at 1e13, 2 at 3e13, 1 at 1e14); lines are "
           "parabolas in log N; vertical lines mark parabola minima (solid: strictly inside the tested sizes, "
@@ -120,7 +131,7 @@ def make_all(results: Path = RESULTS) -> list[str]:
         else:
             ax.text(0.5, 0.5, "Tier 2 slice not run", ha="center", transform=ax.transAxes)
         ax.set_xscale("log"); ax.set_yscale("log"); ax.set_xlabel(xl); ax.set_ylabel(LOSS + " (log scale)")
-        ax.legend(fontsize=8)
+        _tidy(ax, logy=True); ax.legend(fontsize=8)
         _save(fig, out, fname, caps, f"Final validation loss against {xcol} on the Tier 2 slice with a pure power-law "
               "fit (no offset), for comparison with Kaplan's form; title states rule R1.")
 
@@ -131,7 +142,7 @@ def make_all(results: Path = RESULTS) -> list[str]:
         for i, c in enumerate(budgets):
             m = g.C == c
             axi.plot(g[col][m], 100 * res[m], MARKERS[i % 7], color=color[c], label=f"{c:.0e}")
-        axi.axhline(0, color="k", lw=0.6); axi.set_xscale("log"); axi.set_xlabel(lab)
+        axi.axhline(0, color="k", lw=0.6); axi.set_xscale("log"); axi.set_xlabel(lab); _tidy(axi)
         axi.set_ylabel("residual, log(obs/fit) x 100 (%)")
     axs[0].legend(fontsize=7, title="budget")
     _save(fig, out, "fig5_residuals", caps, "Relative residuals of the parametric surface (headline convention). "
@@ -184,7 +195,7 @@ def make_all(results: Path = RESULTS) -> list[str]:
         if len(vc):
             ax.plot(vc[:, 0] * rec["tps"], vc[:, 1], "o", color=OKABE[i % 8], ms=3,
                     label=f"({rec['L']},{rec['d']}) N={rec['N_nonemb']:.3g}")
-    ax.set_xscale("log"); ax.set_xlabel("characters seen (log scale)"); ax.set_ylabel("loss (nats/char)")
+    ax.set_xscale("log"); _tidy(ax); ax.set_xlabel("characters seen (log scale)"); ax.set_ylabel("loss (nats/char)")
     ax.set_ylim(top=3.4); ax.legend(fontsize=7); ax.set_title(f"Training (lines) and validation (dots), C = {c8:.0e}")
     _save(fig, out, "fig8_curves", caps, "Training loss (lines) and intermediate validation loss on the 256k-char "
           "sub-slice (dots) for every size at one budget (first seed of each cell).")

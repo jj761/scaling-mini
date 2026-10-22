@@ -1,0 +1,33 @@
+{
+  "n_grid_runs": 89,
+  "n_grid_cells": 26,
+  "n_reruns_used": 0,
+  "budgets_core": [
+    3000000000000.0,
+    10000000000000.0,
+    30000000000000.0,
+    100000000000000.0
+  ],
+  "sigma_seed": 0.016627313385029485,
+  "sigma_seed_upper95": 0.020137677580924624,
+  "sigma_df": 63,
+  "sigma_cell_mean_max": 0.00852357057549579,
+  "rms_log_resid_headline": 0.018332588547849193,
+  "R5_pass": false,
+  "R5_pass_on_cell_means": true,
+  "pilot_sigma": 0.02092205607949267,
+  "R3": {
+    "a_nonemb_exact": "consistent with Kaplan",
+    "a_isoflop": "consistent with Kaplan"
+  },
+  "isoflop_accepted_budgets": 4,
+  "noise_degenerate_frac": 0.0020000000000000018,
+  "case_degenerate_frac": 0.13449999999999995,
+  "B": 2000,
+  "at_bound": {
+    "nonemb_exact": [],
+    "nonemb_6N": [],
+    "total_exact": [],
+    "total_6N": []
+  }
+}

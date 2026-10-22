@@ -1,0 +1,9 @@
+- **fig10_comparison**: Our frontier exponent a (95% interval) beside the published values. Not directly comparable: tiny scale, character-level data, one corpus.
+- **fig1_loss_vs_N**: Final validation loss against N_nonemb on the Tier 2 slice with a pure power-law fit (no offset), for comparison with Kaplan's form; title states rule R1.
+- **fig2_loss_vs_D**: Final validation loss against D_used on the Tier 2 slice with a pure power-law fit (no offset), for comparison with Kaplan's form; title states rule R1.
+- **fig3_isoflop**: Final validation loss against N at each compute budget (geometric mean over seed replicates: 6 seeds at 1e12 and 3e12, 4 at 1e13, 2 at 3e13, 1 at 1e14); lines are parabolas in log N; vertical lines mark parabola minima (solid: strictly inside the tested sizes, accepted under R6; dotted: not accepted).
+- **fig4_allocation**: Compute-optimal N and D against C from the fitted surface (exact FLOPs, non-embedding N), with 95% bootstrap intervals for the slopes in the legend, accepted IsoFLOP minima, and reference slopes anchored at our smallest budget (Kaplan 0.73/0.27, Hoffmann 0.5; values to be verified against the papers).
+- **fig5_residuals**: Relative residuals of the parametric surface (headline convention). Systematic patterns show where the form fails.
+- **fig6_conventions**: Frontier exponent a under each parameter/compute counting convention with 95% bootstrap intervals (see exponents.csv for which interval type is used).
+- **fig7_seed_noise**: Left: each seed's final loss relative to its cell's geometric mean, for every replicated grid cell (different init and data-order seeds). Right: pooled seed sd per budget with its chi-square 95% upper bound; shorter runs (smaller budgets) are noisier, which is why they have more replicates.
+- **fig8_curves**: Training loss (lines) and intermediate validation loss on the 256k-char sub-slice (dots) for every size at one budget (first seed of each cell).

@@ -1,0 +1,16 @@
+{
+ "kind": "slice",
+ "tier": 2,
+ "C": 0.0,
+ "L": 4,
+ "d": 80,
+ "D_used": 5999616,
+ "tps": 1024,
+ "steps": 5859,
+ "warmup": 313,
+ "peak_lr": 0.003988406306309124,
+ "beta2": 0.99,
+ "seed_init": 3026,
+ "seed_data": 3026,
+ "run_id": "slice_L4d80_C0e00_4890ed0126"
+}

@@ -1,0 +1,16 @@
+{
+ "kind": "grid",
+ "tier": 2,
+ "C": 1000000000000.0,
+ "L": 2,
+ "d": 32,
+ "D_used": 4931584,
+ "tps": 1024,
+ "steps": 4816,
+ "warmup": 49,
+ "peak_lr": 0.010093520357116297,
+ "beta2": 0.99,
+ "seed_init": 3027,
+ "seed_data": 3027,
+ "run_id": "grid_L2d32_C1e12_d3c90ddab6"
+}

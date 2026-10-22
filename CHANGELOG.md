@@ -12,3 +12,9 @@ Every change made after the `protocol-v1` tag needs a dated entry here. Pre-free
 - 2026-10-22: **Pilot v2 (1024 tokens/step).** LR swept per size at its two smallest budgets (13 cells, all optima interior after ladder extension); LR model log LR* = 3.250 - 0.346 log N - 0.282 log D (R^2 0.42) sets every run's LR; verified at an unswept cell (3e13, (3,64)); beta2 0.99 kept. Bracketing passed at 3e12 and 1e13 (interior vertices). Seed noise was 3.25% / 1.49% / 0.58% at 3e12 / 1e13 / 3e13: slow seeds escape the early plateau late and short runs cannot catch up (curves inspected; not loss spikes). R5 failed (pooled 2.09%, upper 4.61%).
 - 2026-10-22: **Replicate seeds per grid cell** (response to R5): 6 seeds at 1e12 and 3e12, 4 at 1e13, 2 at 3e13, 1 at 1e14; slices 2 seeds. Fits use cell geometric means; noise is measured per budget from the replicates themselves (1e14 borrows 3e13's value) and the noise bootstrap uses each cell's own sd. Cost ~1.7e15 FLOPs (~30 h), within the allowance.
 - 2026-10-22: **Added size (3,80)** (N_nonemb 230,960): the pilot's extrapolated 1e14 optimum (4.9e5) sat at the small edge of 1e14's sizes and (3,64) is infeasible there (needs 95.9M chars). Build plan rule: add one size at that edge before the freeze. (3,80) is feasible at 3e12-1e14 and joins the ladder at every budget.
+
+## Post-freeze (after protocol-v1)
+
+- 2026-10-22: Main grid complete (109/109 runs, 0 diverged, 0 reruns, all at commit 63f9139). Protocol analysis run unchanged.
+- 2026-10-22: **Post-hoc sensitivity analysis added** (scripts/sensitivity.py, docs/SENSITIVITY.md), written after seeing the results because surface residuals were +2.5 to +4% at runs with fewer than 2500 steps. Exploratory only; it does not change any headline number.
+- 2026-10-22: Figures: tick-label formatting only (no data or fit change).
