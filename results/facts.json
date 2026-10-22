@@ -1071,6 +1071,41 @@
    "fmt": "s",
    "source_file": "results/tables/sensitivity.csv",
    "locator": "variant=S4 drop 1e12 (supplementary), quantity=a_surface, column=R3"
+  },
+  "test_n_models": {
+   "key": "test_n_models",
+   "value": 89,
+   "fmt": "s",
+   "source_file": "results/tables/test_loss.csv",
+   "locator": "all rows"
+  },
+  "test_over_val_geomean": {
+   "key": "test_over_val_geomean",
+   "value": 1.025662545171198,
+   "fmt": ".4f",
+   "source_file": "results/tables/test_loss.csv",
+   "locator": "all rows"
+  },
+  "test_val_log_corr": {
+   "key": "test_val_log_corr",
+   "value": 0.9999430517786451,
+   "fmt": ".4f",
+   "source_file": "results/tables/test_loss.csv",
+   "locator": "all rows"
+  },
+  "test_loss_min": {
+   "key": "test_loss_min",
+   "value": 1.3504657606321462,
+   "fmt": ".4f",
+   "source_file": "results/tables/test_loss.csv",
+   "locator": "all rows"
+  },
+  "val_loss_min": {
+   "key": "val_loss_min",
+   "value": 1.299620285256362,
+   "fmt": ".4f",
+   "source_file": "results/tables/test_loss.csv",
+   "locator": "all rows"
   }
  }
 }

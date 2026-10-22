@@ -39,7 +39,10 @@ def main():
     ap.add_argument("report", type=Path)
     ap.add_argument("--facts", type=Path, default=ROOT / "results" / "facts.json")
     ap.add_argument("--allow", type=Path, default=ROOT / "docs" / "number_allowlist.txt")
+    ap.add_argument("--papers", type=Path, default=ROOT / "docs" / "PAPER_EXTRACTION.csv",
+                    help="paper values and their locations count as traced (to this sheet)")
     a = ap.parse_args()
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     facts = json.loads(a.facts.read_text(encoding="utf-8"))["facts"]
     ok = set()
     for f in facts.values():
@@ -50,6 +53,11 @@ def main():
             line = line.split("#", 1)[0].strip()
             if line:
                 allow.add(line)
+    if a.papers.exists():
+        import csv
+        for row in csv.DictReader(a.papers.open(encoding="utf-8")):
+            for col in ("value_as_printed", "location"):
+                allow |= {m.group(0) for m in NUM.finditer(row.get(col) or "")}
     bad = []
     for i, line in enumerate(a.report.read_text(encoding="utf-8").splitlines(), 1):
         for m in NUM.finditer(line):

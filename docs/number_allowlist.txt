@@ -1,0 +1,31 @@
+# Numbers allowed in reports without a facts.json key: design constants and labels only, never results.
+# Each line: a token exactly as printed, then the reason.
+1e+12   # budget label (config.yaml grid.budgets_supplementary)
+3e+12   # budget label (config.yaml grid.budgets_core)
+1e+13   # budget label
+3e+13   # budget label
+1e+14   # budget label
+1e12    # budget label
+3e12    # budget label
+1e13    # budget label
+3e13    # budget label
+1e14    # budget label
+1       # counting word / RQ label
+2       # "approach 2", "RQ2" labels
+3       # "approach 3", "RQ3" label
+4       # "RQ4" label, "4 core budgets" (design), size (4,80)
+5       # "RQ5" label
+6       # number of short-run cells dropped in S1 (design of the sensitivity variant)
+15      # Tier 2 L-vs-N slice at D = 15M characters (grid.py SLICE_D)
+27      # vocabulary size (text8)
+80      # model width in size label (4,80)
+95      # "95%" interval level
+2500    # sensitivity S1 threshold in optimizer steps (scripts/sensitivity.py MIN_STEPS)
+2.5e4   # range of non-embedding parameters tested (smallest size, rounded)
+2.5e6   # range of non-embedding parameters tested (largest size, rounded)
+2.6%    # output-head share of exact FLOPs at V=27, smallest size (flops.py; test_flops)
+24%     # attention share of exact FLOPs, smallest size (flops.py)
+1024    # tokens per step (config.yaml)
+128     # context length (config.yaml)
+0.5     # Hoffmann reference value used by rule R3 (docs/PAPER_EXTRACTION.csv, UNVERIFIED)
+0.73    # Kaplan reference value used by rule R3 (docs/PAPER_EXTRACTION.csv, UNVERIFIED)

@@ -43,7 +43,7 @@ def main(facts_path: Path = ROOT / "results" / "facts.json", out: Path = ROOT / 
               "They come from the team's build plan and must be checked by two members, with page/table/equation, "
               "before this text is used in the report or slides.", ""]
     L += ["## Before any comparison", "",
-          "Our exponents can differ from the papers' for legitimate reasons: about 25 thousand to 2.5 million "
+          "Our exponents can differ from the papers' for legitimate reasons: about 2.5e4 to 2.5e6 non-embedding "
           "parameters (theirs: millions to billions), character-level text8 (theirs: BPE tokens on web text), one "
           "corpus, one architecture, a single pass at a fixed 1024 tokens per step, and run-to-run noise of "
           f"{100 * v('sigma_seed'):.2f}% (95% upper bound {100 * v('sigma_seed_upper95'):.2f}%). "
@@ -55,6 +55,12 @@ def main(facts_path: Path = ROOT / "results" / "facts.json", out: Path = ROOT / 
           f"Our IsoFLOP a = {iv('a_isoflop')} from {v('isoflop_accepted_budgets')} budget(s) with an interior "
           f"minimum (rule R6); under rule R3: **{v('R3_a_isoflop')}**.", "",
           f"Our b (D_opt ~ C^b) = {iv('b_nonemb_exact')} (surface), {iv('b_isoflop')} (IsoFLOP).", "",
+          "The IsoFLOP interval is the stratified case bootstrap: the noise bootstrap perturbs around the fitted "
+          "surface, which pulls IsoFLOP resamples toward the surface's own allocation, so it is not used for IsoFLOP "
+          "when the case interval is wider.", "",
+          "Post-hoc robustness (exploratory, docs/SENSITIVITY.md): without the 6 cells trained for fewer than 2500 "
+          f"steps, surface a = {iv('sens_S1_a_surface')} ({v('sens_S1_a_surface_R3')}); without 1e14, "
+          f"{iv('sens_S3_a_surface')}; without 1e12, {iv('sens_S4_a_surface')}.", "",
           f"Porian et al. report a ≈ {por_a} ({por_loc}) after correcting for last-layer FLOPs, warmup and "
           "optimizer tuning, close to Hoffmann. At our vocabulary of 27 the output head is at most 2.6% of training "
           "FLOPs, so their last-layer correction has almost no counterpart here; attention is the large term "
@@ -64,7 +70,11 @@ def main(facts_path: Path = ROOT / "results" / "facts.json", out: Path = ROOT / 
     for c in ("nonemb_6N", "total_exact", "total_6N"):
         L.append(f"| {c} | {iv('a_' + c)} | {v('delta_a_point_' + c):+.3f} [{v('delta_lo_' + c):+.3f}, "
                  f"{v('delta_hi_' + c):+.3f}] | {v('R4_' + c)} |")
-    L += ["", "## RQ1, RQ2: pure power laws (Tier 2 slices; rule R1)", ""]
+    L += ["", "Rule R5 fails on single runs, so exponent differences below 0.1 are not interpreted: the detected "
+          "shifts are reported, but no practical convention effect is claimed at this scale. (Porian et al. and "
+          "Pearce and Song find large convention effects at their scale, where embeddings and the output head are a "
+          "larger share; with 27 symbols they are small here.)", "",
+          "## RQ1, RQ2: pure power laws (Tier 2 slices; rule R1)", ""]
     for name, q, ref in (("L_vs_N", "alpha_N", paper("P1", "alpha_N")), ("L_vs_D", "alpha_D", paper("P1", "alpha_D"))):
         if v(f"{name}_alpha_no_offset") is not None:
             L.append(f"- {q}: ours {v(f'{name}_alpha_no_offset'):.3f} (no offset, over "
@@ -73,8 +83,10 @@ def main(facts_path: Path = ROOT / "results" / "facts.json", out: Path = ROOT / 
         else:
             L.append(f"- {q}: not measured (Tier 2 slice not run); only the surface exponents are reported.")
     L += ["", "## RQ5: does the offset E matter?", "",
-          f"Surface RMS log-residual with E {v('rq5_rms_with_E'):.4f}, without E {v('rq5_rms_without_E'):.4f}; "
-          f"measured seed noise {v('sigma_seed'):.4f}. E is a fit parameter in this range, not the entropy of text.", "",
+          f"Surface RMS log-residual with E {v('rq5_rms_with_E'):.4f}, without E {v('rq5_rms_without_E'):.4f}; the "
+          f"difference is below the largest sd of a cell mean ({v('sigma_cell_mean_max'):.4f}), but alpha moves from "
+          f"{v('alpha'):.3f} to {v('rq5_alpha_without_E'):.3f}. E is weakly identified here. Hoffmann include E, "
+          "Kaplan do not; at this scale the data cannot settle it. E is a fit parameter, not the entropy of text.", "",
           "## Candidate reasons for any difference", "",
           "For each difference above, the evidence available here can separate only conventions (RQ4 table) and "
           "noise (intervals). Scale, tokenization (characters vs BPE) and data are not varied in this project, so "
