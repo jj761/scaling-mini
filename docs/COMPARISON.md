@@ -20,7 +20,7 @@ Our b (D_opt ~ C^b) = 0.213 [0.099, 0.398] (surface), 0.376 [0.174, 0.525] (IsoF
 
 The IsoFLOP interval is the stratified case bootstrap: the noise bootstrap perturbs around the fitted surface, which pulls IsoFLOP resamples toward the surface's own allocation, so it is not used for IsoFLOP when the case interval is wider.
 
-Across every estimate in the final range table (docs/RESULTS.md), a spans 0.596 to 0.911. Large models trained on few characters (fewer than 2500 steps) are optimisation-limited, and the estimates depend on which budgets enter the fit.
+Across every estimate in the final range table (docs/RESULTS.md), a spans 0.596 to 0.911. The estimates depend on which budgets enter the fit, and the fitted surface misfits the smallest budgets (docs/RESULTS.md).
 
 Post-hoc robustness (exploratory, docs/SENSITIVITY.md): without the 6 cells trained for fewer than 2500 steps, surface a = 0.771 [0.655, 0.892] (consistent with Kaplan); without 1e14, 0.854 [0.653, 0.978]; without 1e12, 0.749 [0.671, 0.864].
 

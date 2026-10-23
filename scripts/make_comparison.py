@@ -65,8 +65,8 @@ def main(facts_path: Path = ROOT / "results" / "facts.json", out: Path = ROOT / 
          "when the case interval is wider.", ""]
     if v("range_a_min") is not None:
         L += [f"Across every estimate in the final range table (docs/RESULTS.md), a spans {v('range_a_min'):.3f} to "
-              f"{v('range_a_max'):.3f}. Large models trained on few characters (fewer than 2500 steps) are "
-              "optimisation-limited, and the estimates depend on which budgets enter the fit.", ""]
+              f"{v('range_a_max'):.3f}. The estimates depend on which budgets enter the fit, and the fitted surface "
+              "misfits the smallest budgets (docs/RESULTS.md).", ""]
     L += ["Post-hoc robustness (exploratory, docs/SENSITIVITY.md): without the 6 cells trained for fewer than 2500 "
           f"steps, surface a = {iv('sens_S1_a_surface')} ({v('sens_S1_a_surface_R3')}); without 1e14, "
           f"{iv('sens_S3_a_surface')}; without 1e12, {iv('sens_S4_a_surface')}.", "",

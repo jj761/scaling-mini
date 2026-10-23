@@ -115,16 +115,19 @@ def content() -> dict:
               "image": str(FIG / "fig3_isoflop.png"), "caption": "Loss vs model size per budget (cell means); lines are IsoFLOP parabolas, verticals their minima."})
     S.append({"layout": "TABLE", "section": "Results", "title": f"Model-heavy here: a = {rng} across every estimate",
               "rows": rows, "fontSize": 8.5, "rowH": 0.205, "note": f"Headline (pre-registered): surface {iv('a_nonemb_exact')}, {F['R3_a_nonemb_exact']}; IsoFLOP {iv('a_isoflop')}, {F['R3_a_isoflop']}. R3 references 0.73 and 0.5; 0.88 is Kaplan's same-definition (fixed-batch) value."})
-    S.append({"layout": "TWOIMG", "section": "Results", "title": "Short runs are optimisation-limited; IsoFLOP depends on budgets",
+    S.append({"layout": "TWOIMG", "section": "Results", "title": "The surface misfits small budgets; IsoFLOP depends on budgets",
               "images": [str(FIG / "figC3_step_audit.png"), str(FIG / "figC2_leave_one_out.png")],
-              "caption": ("Surface variants all exclude 0.5. " if rob_s else "Not every surface variant excludes 0.5. ")
+              "caption": (f"Mean residual {pc('audit_resid_mean_1e12')} at 1e12, {pc('audit_resid_mean_3e12')} at 3e12, "
+                          f"{pc('audit_resid_mean_1e13')} at 1e13; only {F['audit_n_short_under2']} of {F['audit_n_short']} short-run cells "
+                          "under-predicted. " if "audit_n_short" in F else "")
+                         + ("Surface variants all exclude 0.5. " if rob_s else "Not every surface variant excludes 0.5. ")
                          + ("IsoFLOP variants all exclude 0.5." if rob_i else "Not every IsoFLOP variant excludes 0.5.")})
     S.append({"layout": "CHART", "section": "Results", "title": "Counting conventions shift a by at most 0.03: not interpretable",
               "chart": {"type": "bar", "labels": [c[0] for c in conv], "series": [["Δa vs headline", [round(F["delta_a_point_" + c[1]], 3) for c in conv]]],
                         "title": "paired change in a vs non-embedding N, exact FLOPs", "fmt": "+0.000;-0.000", "axisFmt": "0.000"},
               "side": ["Paired bootstrap: each shift's interval excludes 0 (R4)", "Rule R5: differences below 0.1 are not interpreted",
                        "So no convention effect is claimed", f"Pearce & Song: non-embedding counting matters at small scale ({loc('S1')})"]})
-    S.append({"layout": "IMAGE", "section": "Results", "title": "The Chinchilla surface misses the shortest runs",
+    S.append({"layout": "IMAGE", "section": "Results", "title": "The surface misfit exceeds the seed noise",
               "image": str(FIG / "fig5_residuals.png"),
               "caption": f"Surface RMS residual {pc('c4_original_rms')} vs largest cell-mean sd {pc('c4_original_sigma_cell_max')}: surface intervals assume a correct model and are likely too narrow."})
     S.append({"layout": "TWO", "section": "Results", "title": "Same compute, better allocation, more real words",
@@ -134,7 +137,7 @@ def content() -> dict:
               "left_head": "Supported", "left": [f"a from {rng} at this scale", f"Surface headline {F['R3_a_nonemb_exact']} (R3)",
                                                  f"LR check at 1e14: {F['add_lr_verdict']}", "Test split agrees with validation"],
               "right_head": "Not supported / limits", "right": ["Anything about large models", "Any convention effect (R5)",
-                                                                f"LR model R² {F['pilot2_lr_r2']:.2f}; 1e14 LR extrapolated", "Short runs optimisation-limited; one corpus"]})
+                                                                f"LR model R² {F['pilot2_lr_r2']:.2f}; 1e14 LR extrapolated", "Surface misfits the smallest budgets; one corpus"]})
     # backups
     S.append({"layout": "TWO", "section": "Backup", "title": "Backup: learning-rate model and its check at 1e14",
               "left_head": "LR model (pilot v2)", "left": [f"ln LR = {F['pilot2_lr_c0']:.3f} − {abs(F['pilot2_lr_c1']):.3f} ln N − {abs(F['pilot2_lr_c2']):.3f} ln D",

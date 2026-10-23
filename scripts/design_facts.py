@@ -102,6 +102,31 @@ def main() -> None:
     for c in p2["noise"]["cells"]:
         put(f"pilot2_noise_{c['C']:.0e}".replace("+", ""), c["rel_sd"], "docs/pilot/lr_table.json")
 
+    # summaries of the addendum tables (audit, F3): where the surface misfits, and leave-one-out spreads
+    T = ROOT / "results" / "tables"
+    if (T / "step_audit.csv").exists():
+        a = pd.read_csv(T / "step_audit.csv")
+        a = a[a.data == "original"]
+        short, long_ = a[a.short], a[~a.short]
+        put("audit_n_short", int(len(short)), "results/tables/step_audit.csv")
+        put("audit_n_short_under2", int((short.residual_pct > 2).sum()), "results/tables/step_audit.csv")
+        put("audit_rms_short", float((short.residual_pct ** 2).mean() ** 0.5) / 100, "results/tables/step_audit.csv")
+        put("audit_rms_long", float((long_.residual_pct ** 2).mean() ** 0.5) / 100, "results/tables/step_audit.csv")
+        for C, g in a.groupby("C"):
+            put(f"audit_resid_mean_{C:.0e}".replace("+", ""), float(g.residual_pct.mean()) / 100, "results/tables/step_audit.csv")
+        top = a.sort_values("residual_pct", ascending=False).head(3)
+        for i, r in enumerate(top.itertuples(), 1):
+            put(f"audit_top{i}_resid", float(r.residual_pct) / 100, "results/tables/step_audit.csv")
+            put(f"audit_top{i}_steps", int(r.steps), "results/tables/step_audit.csv")
+        put("audit_short_resid_min", float(short.residual_pct.min()) / 100, "results/tables/step_audit.csv")
+        put("audit_short_resid_max", float(short.residual_pct.max()) / 100, "results/tables/step_audit.csv")
+    if (T / "leave_one_out.csv").exists():
+        lo = pd.read_csv(T / "leave_one_out.csv")
+        for (dname, m), g in lo.groupby(["data", "method"]):
+            g = g[g.point.notna()]
+            put(f"loo_{dname}_{m}_min", float(g.point.min()), "results/tables/leave_one_out.csv", ".3f")
+            put(f"loo_{dname}_{m}_max", float(g.point.max()), "results/tables/leave_one_out.csv", ".3f")
+
     cal = json.loads(next((ROOT / "docs/calib").glob("*_calibration.json")).read_text())
     put("calib_k", cal["chosen"]["k"], "docs/calib/*_calibration.json")
     put("calib_t", cal["chosen"]["t"], "docs/calib/*_calibration.json")

@@ -293,8 +293,7 @@ def build(d):
                            f"7 post-freeze addendum runs; {len(d['runs'])} training runs in total including pilots"],
             ["Headline result", f"Across every estimator and robustness variant, a (N_opt ~ C^a) ranges from {RNG}. "
                                 f"Pre-registered surface estimate {iv('a_nonemb_exact')}, rule R3: "
-                                f"'{F['R3_a_nonemb_exact']}'. Large models trained on few characters are "
-                                "optimisation-limited."],
+                                f"'{F['R3_a_nonemb_exact']}'. The fitted surface misfits the smallest budgets."],
             ["Status", "All computation complete and reproduced. Human items remain: see Chapter 16"]]
     A(table(head, widths=[1, 3.2]))
     A(sp(20))
@@ -929,17 +928,17 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
           f"surface estimate is {iv('a_nonemb_exact')}, R3 '{F['R3_a_nonemb_exact']}'; the IsoFLOP estimate is "
           f"{iv('a_isoflop')}, R3 '{F['R3_a_isoflop']}', whose lower edge {f3(ex.loc['a_isoflop'].headline_lo)} essentially "
           f"touches 0.5, so that verdict is marginal; with the addendum's second 10<super>14</super> seeds it becomes '{F['rt_addendum_all_cells_a_isoflop_R3']}'. Allocation is model-heavy at this scale, but the value depends on "
-          f"the estimator and on which budgets enter, and large models trained on few characters are "
-          f"optimisation-limited.", title="Main finding (a range, not a single number)"))
+          f"the estimator and on which budgets enter, and the fitted surface misfits the smallest budgets (Section "
+          f"12.6).", title="Main finding (a range, not a single number)"))
     A(H2("11.5 The fitted surface"))
     sp_ = d["surface_params"].set_index("convention").loc["nonemb_exact"]
     A(P(f"E = {sp_.E:.3f}, A = {sp_.A:.3g}, B = {sp_.B:.3g}, α = {iv('alpha')}, β = {iv('beta')}. The RMS log residual "
         f"is {sp_.rms_log_resid:.4f} (about {100 * sp_.rms_log_resid:.1f}%), larger than the noise of the cell means: the "
         "Chinchilla-form surface does not describe every cell. The residual plot shows where it fails: the large "
-        "positive residuals are the short runs at the small budgets. α is poorly determined (wide interval); "
+        "residuals sit at the three smallest budgets, both short runs of large models and long runs of the smallest models. α is poorly determined (wide interval); "
         "E, A and B are fit parameters that cannot be compared with the papers (different data, units and scale)."))
     A(fig("fig5_residuals", "Figure 5. Surface residuals (observed/fitted − 1, in %) against N and D, coloured by "
-          "budget. Points far above zero are cells the formula under-predicts: mostly short runs of large models."))
+          "budget. Points far above zero are cells the formula under-predicts; they sit at the small budgets."))
     A(H2("11.6 RQ4: counting conventions"))
     cd = d["convention_deltas"]
     rows = [["Convention", "a", "Δa vs headline (paired 95% interval)", "R4 verdict"]]
@@ -1003,15 +1002,17 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
     for r in sens.itertuples():
         rows.append([esc(r.variant), r.n_cells, qn[r.quantity], f"{r.point:.3f}", f"[{r.lo:.3f}, {r.hi:.3f}]", r.R3])
     A(table(rows, widths=[2, 0.5, 1.3, 0.6, 1.2, 1.5], font=7.8))
-    A(P("Across all variants the surface estimate stays between 0.75 and 0.85 and its interval always excludes 0.5. "
-        "Dropping the short runs improves the surface fit (RMS residual from about 1.8% to 1.5%), confirming that those "
-        "runs were limited by optimisation, not only by data. The local-parabola IsoFLOP is noisier (wider intervals). "
+    A(P("Across these variants the surface estimate stays between about 0.75 and 0.85 and its interval always excludes 0.5. "
+        "Dropping the short runs improves the surface fit (RMS residual from about 1.8% to 1.5%), but dropping the 10<super>12</super> "
+        "budget improves it more (to about 1.4%): those runs fit the form less well, but the fuller audit in Section 12.6 shows that only 2 of the 6 short cells are "
+        "under-predicted, so this is not the whole story. The local-parabola IsoFLOP is noisier (wider intervals). "
         "The fuller leave-one-budget-out and step-count analysis is in Section 12.6."))
     A(H2("12.2 Why might a be larger than Chinchilla's here?"))
     A(P("The project can only identify reasons it varied; others remain candidates:"))
     A(bullets([
-        "<b>Optimisation-limited short runs.</b> Big models on little data had few steps and did worse than the formula "
-        "expects; this steepens the large-N side of the valleys. S1 shows the effect on a is modest.",
+        "<b>A loss form that misfits the smallest budgets.</b> The surface under-predicts several cells at "
+        "3·10<super>12</super> and 10<super>13</super> (both short runs of large models and long runs of the smallest "
+        "models) and over-predicts 10<super>12</super>. Optimisation-limited short runs are one candidate mechanism.",
         "<b>Learning-rate model.</b> The LR comes from a fitted model (R² = 0.42), not a per-cell sweep. If small or large "
         "models are systematically under- or over-tuned, the optimum shifts. Porian found exactly this kind of tuning "
         "effect important.",
@@ -1092,8 +1093,8 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
           "grid + addendum).", 0.8))
     A(fig("figC2_leave_one_out", "Figure C2. a with one budget left out, with 95% intervals (wider of noise and "
           "stratified-case bootstrap, 1000 resamples). Dashed 0.73, dash-dot 0.88, dotted 0.5."))
-    A(fig("figC3_step_audit", "Figure C3. Surface residual of every cell against its optimizer steps; cells left of "
-          "2,500 steps are under-predicted.", 0.75))
+    A(fig("figC3_step_audit", "Figure C3. Surface residual of every cell against its optimizer steps; the dotted line "
+          "marks 2,500 steps. Short runs are not uniformly under-predicted.", 0.75))
     if d["misspec"] is not None:
         mtxt = "; ".join(f"κ = {r.kappa:g}: bias {r.bias:+.3f}, coverage {r.coverage:.2f}" for r in d["misspec"].itertuples())
         A(P(f"<b>Misspecification check.</b> Synthetic data from our fitted surface times a short-run penalty "
@@ -1130,7 +1131,7 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
         "Seed noise is large for short runs (up to about 2% per run); single runs fail R5. Averaging fixes this for the "
         "fits; 1e14 has two seeds per cell only in the addendum.",
         f"The surface fit's RMS residual ({pct(F['c4_original_rms'])}) exceeds the cell-mean noise "
-        f"({pct(F['c4_original_sigma_cell_max'])}): the surface is misspecified for the shortest runs, so surface bootstrap "
+        f"({pct(F['c4_original_sigma_cell_max'])}): the surface is misspecified at the smallest budgets, so surface bootstrap "
         "intervals assume a correct model and are likely too narrow (Section 12.6, misspecification check).",
         "The IsoFLOP estimate depends on the 10<super>14</super> budget and on which budgets are included (local "
         "exponents and leave-one-out, Section 12.6); IsoFLOP valleys are lopsided, so a parabola is an approximation.",
@@ -1226,8 +1227,8 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
          "form and rough size of exponents, never the fitted constants, and say so before any comparison."),
         ("What is your headline result?", f"A range: a = {RNG} across every estimator and variant. The pre-registered "
          f"surface estimate is {iv('a_nonemb_exact')} ('{F['R3_a_nonemb_exact']}' under R3); IsoFLOP is "
-         f"{iv('a_isoflop')}. Large models trained on few characters are optimisation-limited, so these numbers describe "
-         "this regime only."),
+         f"{iv('a_isoflop')}. The fitted surface misfits the smallest budgets, so these numbers describe this regime "
+         "only."),
         ("Your a is closer to Kaplan. Does that mean Chinchilla was wrong?", "No. Our result is for "
          "character-level models with 10<super>4</super> to 10<super>6</super> parameters. Candidate reasons (scale, "
          "tokenization, optimisation-limited short runs, learning-rate tuning) are listed; only noise and conventions are "
@@ -1235,12 +1236,13 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
         ("How big is the noise and what can you resolve?", f"Per run {pct(F['sigma_seed'])} (upper bound "
          f"{pct(F['sigma_seed_upper95'])}); for the averaged cells at most {pct(F['sigma_cell_mean_max'])}. Intervals on a "
          "are about ±0.15, enough to separate 0.5 from 0.73 for the surface method, not small differences."),
-        ("Is your a an optimisation artefact?", f"Partly possible, and we say so. Cells with fewer than 2,500 steps sit "
-         f"above the fitted surface (residual RMS {pct(F['c4_original_rms'])} vs noise {pct(F['c4_original_sigma_cell_max'])}). "
-         "Removing them leaves a model-heavy surface estimate (Table in 12.6), and a synthetic test shows how a short-run "
-         "penalty of that size biases a and shrinks interval coverage. We cannot rule out an optimisation contribution."),
+        ("Is your a an optimisation artefact?", f"We cannot rule it out, and we say so. The surface misfits the smallest "
+         f"budgets (RMS {pct(F['c4_original_rms'])} vs cell-mean noise {pct(F['c4_original_sigma_cell_max'])}), but only "
+         f"{F['audit_n_short_under2']} of {F['audit_n_short']} short-run cells are under-predicted, so short runs are not "
+         "the whole story. Removing them leaves a model-heavy surface point estimate with a wide interval, and a synthetic "
+         "short-run penalty biases a by only a few hundredths."),
         ("Why does IsoFLOP depend on 1e14?", "1e14 is the end point of the slope: local exponents get steeper towards it, "
-         "and removing it lowers the IsoFLOP estimate. The addendum's second seed at 1e14 measured its noise; the "
+         "and removing it lowers the IsoFLOP estimate; with two seeds its minimum is only weakly bracketed. The addendum's second seed at 1e14 measured its noise; the "
          "estimates with and without it are reported side by side."),
         ("Did you verify the paper numbers, and how?", "Yes. We downloaded the four arXiv PDFs (versions and sha256 in "
          "docs/papers/MANIFEST.csv), recorded every value with page and table or equation, and cross-checked each with a "

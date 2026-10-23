@@ -59,7 +59,7 @@ Every number below is a key in results/facts.json (see results/facts_sheet.md fo
 
 ## Range of estimates (headline)
 
-Across 35 estimates (surface, IsoFLOP, local IsoFLOP; all cells, each budget left out, cells with at least 2500 steps; original grid and grid + addendum), a ranges from 0.596 to 0.911, with interval edges 0.230 to 1.196. Large models trained on few characters are optimisation-limited (surface RMS residual 1.83% vs largest cell-mean sd 0.85%).
+Across 35 estimates (surface, IsoFLOP, local IsoFLOP; all cells, each budget left out, cells with at least 2500 steps; original grid and grid + addendum), a ranges from 0.596 to 0.911, with interval edges 0.230 to 1.196. The fitted surface misfits the smallest budgets (RMS residual 1.83% vs largest cell-mean sd 0.85%; mean residual -1.87% at 1e12, 2.30% at 3e12, 1.14% at 1e13). Only 2 of 6 short-run cells are under-predicted by more than 2%, so optimisation-limited short runs are a candidate explanation, not an established finding.
 
 | data | variant | method | a | 95% interval | R3 | 0.88 inside? |
 |---|---|---|---|---|---|---|
@@ -105,5 +105,5 @@ Robustness stated per method (pre-declared): every surface variant excludes 0.5;
 ## What this does and does not show
 
 - At 2.5e4 to 2.5e6 non-embedding parameters on character-level text8, the compute-optimal model size grows faster with compute than Hoffmann's a of about 0.5; the estimate depends on the estimator and on which budgets enter, so it is reported as a range.
-- It does not show that Kaplan's allocation is right for large models. Scale, tokenization and data differ, and the shortest runs here are optimization-limited.
+- It does not show that Kaplan's allocation is right for large models. Scale, tokenization and data differ, and the fitted surface misfits the smallest budgets.
 - Paper values were read from the PDFs and cross-checked (docs/PAPER_EXTRACTION.csv, docs/PAPER_VERIFICATION.md). Kaplan's same-definition (fixed-batch) value is 0.88; rule R3 uses 0.73 as frozen.

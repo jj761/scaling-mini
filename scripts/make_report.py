@@ -117,16 +117,16 @@ def build() -> Doc:
     d.blocks.append(("title",))
     d.h1("Abstract")
     d.p(f"How should a fixed compute budget be split between model size and training data? Kaplan et al. (2020) "
-        f"reported that compute-optimal model size grows as N<sub>opt</sub> ~ C<super>a</super> with a = 0.73 "
-        f"(0.88 against fixed-batch compute); Hoffmann et al. (2022) reported a ≈ 0.5. We repeat the experiment at "
+        f"reported that compute-optimal model size grows as N<sub>opt</sub> ~ C<super>a</super> with a = 0.73 against "
+        f"batch-adjusted compute (0.88 against fixed-batch compute); Hoffmann et al. (2022) reported a ≈ 0.5. We repeat the experiment at "
         f"laptop-CPU scale: GPT-style character-level models with {F['design_N_min']:,} to {F['design_N_max']:,} "
-        f"non-embedding parameters trained once over text8, in {F['design_cells']} compute-budget × model-size cells "
+        f"non-embedding parameters, each trained with a single pass over its share of text8, in {F['design_cells']} compute-budget × model-size cells "
         f"({F['design_grid_runs']} runs with replicate seeds) plus {F['design_slice_runs']} slice runs, under a "
         f"protocol frozen before the main experiment. Across every estimator and robustness variant, a ranges from "
         f"{rng}; the pre-registered headline (parametric surface) is {iv('a_nonemb_exact')} and the IsoFLOP estimate "
-        f"is {iv('a_isoflop')} (95% intervals). Allocation is model-heavy at this scale, but the estimate depends on "
-        f"the estimator and on which budgets are included, and the shortest runs of the largest models are "
-        f"limited by optimisation rather than data.")
+        f"is {iv('a_isoflop')} (95% intervals). Every point estimate exceeds 0.5, so allocation leans model-heavy at "
+        f"this scale, but several intervals include 0.5, the estimate depends on the estimator and on which budgets are "
+        f"included, and the fitted surface misfits the smallest budgets.")
 
     # ---------------- 1 introduction
     d.h1("1. Introduction")
@@ -161,7 +161,7 @@ def build() -> Doc:
     d.p(f"text8: {F['design_corpus_chars']:,} characters of cleaned English Wikipedia, {F['design_vocab']} symbols, "
         f"split contiguously into {F['design_train_chars']:,} training, {F['design_val_chars']:,} validation and "
         f"{F['design_test_chars']:,} test characters. Every run makes a single pass over its training windows (no "
-        f"character is seen twice). The model is a pre-LayerNorm GPT with learned positions, tied embeddings, "
+        f"training window is used twice). The model is a pre-LayerNorm GPT with learned positions, tied embeddings, "
         f"head dimension 16, context {F['design_ctx']}, no biases or dropout, in {F['design_n_sizes']} sizes from "
         f"{F['design_N_min']:,} to {F['design_N_max']:,} non-embedding parameters.")
     d.h2("3.2 Exact FLOP accounting")
@@ -182,7 +182,7 @@ def build() -> Doc:
     d.h2("3.4 Pilot studies")
     d.p(f"The build plan tied batch size to data size. In the first pilot this made runs take only "
         f"{F['pilot1_steps_min']} to {F['pilot1_steps_max']:,} optimiser steps, and at one cell the batch size alone "
-        f"moved the loss by {F['pilot1_batch_effect']:.2f} nats, {F['pilot1_batch_ratio_to_2sd']:.1f} times twice the "
+        f"moved the loss by {F['pilot1_batch_effect']:.2f} nats, {F['pilot1_batch_ratio_to_2sd']:.1f} times the 2-sd "
         f"seed noise ({F['pilot1_loss_tps4096']:.3f}, {F['pilot1_loss_tps8192']:.3f} and "
         f"{F['pilot1_loss_tps16384']:.3f} nats at 4,096, 8,192 and 16,384 characters per step). The loss was "
         f"tracking optimiser steps, not N and D. This artefact was caught before the main experiment. A batch-size × "
@@ -200,7 +200,7 @@ def build() -> Doc:
         f"its compute-optimal frontier, and fit IsoFLOP parabolas whose minimum counts only if it lies inside the "
         f"tested sizes. Intervals are the wider of a noise bootstrap (each cell perturbed at its measured noise, never "
         f"below the surface misfit) and a budget-stratified case bootstrap. On correctly specified synthetic data the "
-        f"intervals covered the truth 94% of the time. Verdicts use pre-registered rules: R3 says a value is "
+        f"noise-bootstrap intervals covered the truth 94% of the time. Verdicts use pre-registered rules: R3 says a value is "
         f"'consistent with' a paper when only that paper's reference lies inside the interval, 'cannot distinguish' "
         f"when both do, and 'between the two' or 'outside both' otherwise; R5 forbids interpreting exponent differences "
         f"below 0.1 when seed noise exceeds 1%.")
@@ -224,7 +224,8 @@ def build() -> Doc:
           "(original grid).")
     d.h2("4.2 Compute-optimal allocation (RQ3)")
     d.p(f"Pre-registered headline (original grid): surface-frontier a = {iv('a_nonemb_exact')}, R3: "
-        f"<b>{F['R3_a_nonemb_exact']}</b>; IsoFLOP a = {iv('a_isoflop')}, R3: <b>{F['R3_a_isoflop']}</b>; "
+        f"<b>{F['R3_a_nonemb_exact']}</b>; IsoFLOP a = {iv('a_isoflop')}, R3: <b>{F['R3_a_isoflop']}</b> (marginal: its "
+        f"lower edge {F['a_isoflop_lo']:.3f} nearly touches 0.5); "
         f"b = {iv('b_nonemb_exact')} (surface). With the addendum's second 10<super>14</super> seeds, the surface gives "
         f"{F['rt_addendum_all_cells_a_surface']:.3f} [{F['rt_addendum_all_cells_a_surface_lo']:.3f}, "
         f"{F['rt_addendum_all_cells_a_surface_hi']:.3f}] ({F['rt_addendum_all_cells_a_surface_R3']}) and IsoFLOP "
@@ -250,8 +251,10 @@ def build() -> Doc:
           "0.73/0.27 against batch-adjusted compute; Hoffmann 0.5.")
     d.h2("4.3 Which budgets drive the slope?")
     lr = "; ".join(f"{r.data}: {r.C_from:.0e}→{r.C_to:.0e} {r.local_a:.3f}" for r in local.itertuples())
-    d.p(f"Local exponents between consecutive IsoFLOP minima: {lr}. Leaving one budget out (Figure 3) moves the "
-        f"IsoFLOP estimate more than the surface estimate. "
+    d.p(f"Local exponents between consecutive IsoFLOP minima: {lr}. Leaving one budget out (Figure 3), the surface "
+        f"estimate ranges from {F['loo_original_a_surface_min']:.3f} to {F['loo_original_a_surface_max']:.3f} and the "
+        f"IsoFLOP estimate from {F['loo_original_a_isoflop_min']:.3f} to {F['loo_original_a_isoflop_max']:.3f} (original "
+        f"grid). "
         + ("Every surface variant excludes 0.5. " if rob["a_surface"] else
            "Not every surface variant excludes 0.5. ")
         + ("Every IsoFLOP variant excludes 0.5." if rob["a_isoflop"] else
@@ -261,20 +264,29 @@ def build() -> Doc:
           "weakly bracketed, and the local three-point parabola cannot locate it.")
     d.fig("figC2_leave_one_out", "Figure 3. a with one budget left out (95% intervals), original grid and grid + "
           "addendum. Dashed 0.73, dash-dot 0.88, dotted 0.5.")
-    d.h2("4.4 Short runs are optimisation-limited")
+    d.h2("4.4 Where the surface fails")
     d.p(f"The surface's RMS log residual is {pc('c4_original_rms')}, larger than the largest sd of a cell mean "
-        f"({pc('c4_original_sigma_cell_max')}). The excess sits at cells trained for fewer than 2,500 steps (large "
-        f"models on little data), which the formula under-predicts (Figure 4).")
+        f"({pc('c4_original_sigma_cell_max')}). The misfit is organised by budget: the mean residual is "
+        f"{100 * F['audit_resid_mean_1e12']:+.2f}% at 10<super>12</super> (over-predicted), "
+        f"{100 * F['audit_resid_mean_3e12']:+.2f}% at 3·10<super>12</super> and {100 * F['audit_resid_mean_1e13']:+.2f}% "
+        f"at 10<super>13</super> (under-predicted), and near zero above. It is not confined to short runs: of the "
+        f"{F['audit_n_short']} cells with fewer than 2,500 steps only {F['audit_n_short_under2']} are under-predicted by "
+        f"more than 2%, and the largest residuals include small models trained for {F['audit_top1_steps']:,} and "
+        f"{F['audit_top3_steps']:,} steps ({100 * F['audit_top1_resid']:+.1f}%, {100 * F['audit_top3_resid']:+.1f}%; "
+        f"RMS {pc('audit_rms_short')} for short cells vs {pc('audit_rms_long')} for the rest; Figure 4). "
+        f"Optimisation-limited short runs therefore explain only part of the misfit.")
     if misspec is not None:
         mtxt = "; ".join(f"κ = {r.kappa:g}: bias {r.bias:+.3f}, coverage {r.coverage:.2f}" for r in misspec.itertuples())
         d.p(f"In synthetic data built from our fitted surface plus a short-run penalty (1 + κ·max(0, ln(2500/steps))), "
             f"the recovered a and the coverage of its 95% interval were: {mtxt}. With κ = 0 the data are correctly "
-            "specified; larger κ shows how much a penalty of the observed size can bias a and shrink coverage.")
+            "specified; a short-run penalty of this form biases a upward by at most a few hundredths and leaves "
+            "coverage near 95%, but the real misfit is not only a short-run effect, so this check bounds just one "
+            "candidate mechanism.")
     d.fig("figC3_step_audit", "Figure 4. Surface residual of every cell against its optimizer steps; the dotted "
           "line marks 2,500 steps.", 0.75)
     d.h2("4.5 Learning-rate check at 10<super>14</super>")
     orig = lrchk[lrchk.factor == 1.0].iloc[0]
-    alts = "; ".join(f"×{r.factor:g}: {r.val_loss:.4f} ({100 * r.rel_gain_vs_original:+.2f}% vs original)"
+    alts = "; ".join(f"×{r.factor:g}: {r.val_loss:.4f} ({-100 * r.rel_gain_vs_original:.2f}% worse)"
                      for r in lrchk[lrchk.factor != 1.0].itertuples())
     d.p(f"At 10<super>14</super>, (6,128), with the original seed: original LR {orig.val_loss:.4f} nats; {alts}. "
         f"The 10<super>14</super> seed sd is {pc('add_sd_1e14')}. Verdict: <b>{F['add_lr_verdict']}</b>.")
@@ -304,7 +316,7 @@ def build() -> Doc:
     d.h1("5. Discussion")
     d.p(f"<b>Supported.</b> At {F['design_N_min']:,}–{F['design_N_max']:,} non-embedding parameters on character-level "
         f"text, the surface frontier gives model-heavy allocation (a = {F['a_nonemb_exact']:.3f}, R3 "
-        f"'{F['R3_a_nonemb_exact']}'), and every estimate lies between {rng}. "
+        f"'{F['R3_a_nonemb_exact']}'), and every point estimate lies from {rng}, all above 0.5. "
         + ("For the surface method this does not depend on any single budget or on the short runs. " if rob["a_surface"]
            else "")
         + "Because our compute is fixed-batch, the same-definition Kaplan reference is 0.88 (Kaplan et al. Figure 14), "
@@ -312,7 +324,8 @@ def build() -> Doc:
     d.p("<b>Not supported.</b> That Kaplan's allocation holds for large models; that Chinchilla is wrong at its scale; "
         "or any convention effect (R5). The IsoFLOP estimate is less certain and depends more on which budgets enter: "
         f"with the addendum seeds its verdict is '{F['rt_addendum_all_cells_a_isoflop_R3']}'.")
-    d.p("<b>Candidate explanations (not tested here).</b> Optimisation-limited short runs of large models; the "
+    d.p("<b>Candidate explanations (not tested here).</b> A loss form that does not fit the smallest budgets "
+        "(partly optimisation-limited short runs of large models, partly long runs of the smallest models); the "
         "learning-rate model's limited fit; the much smaller scale; character-level tokenisation; and non-embedding "
         "counting at small scale, which Pearce and Song and Porian identify as sources of large a.")
 
@@ -337,11 +350,11 @@ def build() -> Doc:
     # ---------------- 7 conclusion
     d.h1("7. Conclusion")
     d.p(f"Under a pre-registered protocol, the compute-optimal model size of small character-level transformers grows "
-        f"with compute with an exponent between {rng} across all estimators and variants. The pre-registered "
+        f"with compute with point estimates from {rng} across all estimators and variants. The pre-registered "
         f"surface estimate {iv('a_nonemb_exact')} is {F['R3_a_nonemb_exact']} under rule R3, and the IsoFLOP estimate "
         f"{iv('a_isoflop')} is {F['R3_a_isoflop']} (with the addendum seeds: "
-        f"{F['rt_addendum_all_cells_a_isoflop_R3']}). Large models trained on few characters are optimisation-limited, "
-        f"so these exponents describe this regime only.")
+        f"{F['rt_addendum_all_cells_a_isoflop_R3']}). The fitted surface misfits the smallest budgets, so these "
+        f"exponents carry model-form uncertainty beyond their intervals and describe this regime only.")
 
     # ---------------- 8 reproduction
     d.h1("8. Reproduction")

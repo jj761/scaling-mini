@@ -124,9 +124,12 @@ def main():
         L += ["", "## Range of estimates (headline)", "",
               f"Across {f('range_n_rows')} estimates (surface, IsoFLOP, local IsoFLOP; all cells, each budget left out, "
               f"cells with at least 2500 steps; original grid and grid + addendum), a ranges from {f('range_a_min')} to "
-              f"{f('range_a_max')}, with interval edges {f('range_lo_min')} to {f('range_hi_max')}. Large models "
-              "trained on few characters are optimisation-limited (surface RMS residual "
-              f"{pct('c4_original_rms')} vs largest cell-mean sd {pct('c4_original_sigma_cell_max')}).", "",
+              f"{f('range_a_max')}, with interval edges {f('range_lo_min')} to {f('range_hi_max')}. The fitted "
+              f"surface misfits the smallest budgets (RMS residual {pct('c4_original_rms')} vs largest cell-mean sd "
+              f"{pct('c4_original_sigma_cell_max')}; mean residual {pct('audit_resid_mean_1e12')} at 1e12, "
+              f"{pct('audit_resid_mean_3e12')} at 3e12, {pct('audit_resid_mean_1e13')} at 1e13). Only "
+              f"{f('audit_n_short_under2')} of {f('audit_n_short')} short-run cells are under-predicted by more than 2%, "
+              "so optimisation-limited short runs are a candidate explanation, not an established finding.", "",
               "| data | variant | method | a | 95% interval | R3 | 0.88 inside? |", "|---|---|---|---|---|---|---|"]
         for _, r in rt.iterrows():
             if pd.notna(r["point"]):
@@ -147,7 +150,7 @@ def main():
           "grows faster with compute than Hoffmann's a of about 0.5; the estimate depends on the estimator and on "
           "which budgets enter, so it is reported as a range.",
           "- It does not show that Kaplan's allocation is right for large models. Scale, tokenization and data differ, "
-          "and the shortest runs here are optimization-limited.",
+          "and the fitted surface misfits the smallest budgets.",
           "- Paper values were read from the PDFs and cross-checked (docs/PAPER_EXTRACTION.csv, "
           "docs/PAPER_VERIFICATION.md). Kaplan's same-definition (fixed-batch) value is 0.88; rule R3 uses 0.73 as frozen."]
     (ROOT / "docs" / "RESULTS.md").write_text("\n".join(L) + "\n", encoding="utf-8")

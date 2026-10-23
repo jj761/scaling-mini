@@ -371,9 +371,11 @@ def make_figures(local: pd.DataFrame, loo: pd.DataFrame, audit: pd.DataFrame, rt
         ax.scatter(t.steps, t.residual_pct, s=18, color=col[name], label=name, alpha=0.8)
     ax.axvline(MIN_STEPS, color="gray", ls=":", lw=0.8); ax.axhline(0, color="k", lw=0.5)
     ax.set_xscale("log"); ax.set_xlabel("optimizer steps (log scale)")
+    ax.xaxis.set_minor_formatter(plt.NullFormatter())
     ax.set_ylabel("surface residual, log(obs/fit) x 100 (%)"); ax.legend(fontsize=8)
     save(fig, "figC3_step_audit", "Surface-fit residual of every cell against its number of optimizer steps. "
-         "Cells left of the dotted line (fewer than 2500 steps) are under-predicted by the Chinchilla form.")
+         "Dotted line: 2500 steps. Short runs (left) are not uniformly under-predicted; the misfit is organised by budget "
+         "and includes long runs of the smallest models.")
     # C5 range
     fig, ax = plt.subplots(figsize=(8.6, max(4, 0.26 * len(rt))))
     rr = rt[np.isfinite(rt.point)].reset_index(drop=True)

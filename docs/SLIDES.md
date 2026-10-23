@@ -75,8 +75,8 @@ Headline (pre-registered): surface 0.832 [0.636, 0.958], consistent with Kaplan;
 | original | without 3e+12 | isoflop | 0.71 [0.40, 1.02] | cannot distinguish |
 | original | without 3e+13 | isoflop | 0.67 [0.58, 0.95] | consistent with Kaplan |
 
-## 10. Short runs are optimisation-limited; IsoFLOP depends on budgets
-Not every surface variant excludes 0.5. Not every IsoFLOP variant excludes 0.5.
+## 10. The surface misfits small budgets; IsoFLOP depends on budgets
+Mean residual -1.87% at 1e12, 2.30% at 3e12, 1.14% at 1e13; only 2 of 6 short-run cells under-predicted. Not every surface variant excludes 0.5. Not every IsoFLOP variant excludes 0.5.
 
 ## 11. Counting conventions shift a by at most 0.03: not interpretable
 - Paired bootstrap: each shift's interval excludes 0 (R4)
@@ -86,7 +86,7 @@ Not every surface variant excludes 0.5. Not every IsoFLOP variant excludes 0.5.
 Chart: paired change in a vs non-embedding N, exact FLOPs (non-emb., 6N, total, exact, total, 6N)
 - Δa vs headline: -0.008, -0.031, -0.027
 
-## 12. The Chinchilla surface misses the shortest runs
+## 12. The surface misfit exceeds the seed noise
 Surface RMS residual 1.83% vs largest cell-mean sd 0.85%: surface intervals assume a correct model and are likely too narrow.
 
 ## 13. Same compute, better allocation, more real words
@@ -106,7 +106,7 @@ Not supported / limits
 - Anything about large models
 - Any convention effect (R5)
 - LR model R² 0.42; 1e14 LR extrapolated
-- Short runs optimisation-limited; one corpus
+- Surface misfits the smallest budgets; one corpus
 
 ## 15. Backup: learning-rate model and its check at 1e14
 LR model (pilot v2)

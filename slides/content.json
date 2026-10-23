@@ -331,12 +331,12 @@
   {
    "layout": "TWOIMG",
    "section": "Results",
-   "title": "Short runs are optimisation-limited; IsoFLOP depends on budgets",
+   "title": "The surface misfits small budgets; IsoFLOP depends on budgets",
    "images": [
     "C:\\Users\\LENOVO\\Documents\\GPT proj\\scaling-mini\\results\\figures\\figC3_step_audit.png",
     "C:\\Users\\LENOVO\\Documents\\GPT proj\\scaling-mini\\results\\figures\\figC2_leave_one_out.png"
    ],
-   "caption": "Not every surface variant excludes 0.5. Not every IsoFLOP variant excludes 0.5."
+   "caption": "Mean residual -1.87% at 1e12, 2.30% at 3e12, 1.14% at 1e13; only 2 of 6 short-run cells under-predicted. Not every surface variant excludes 0.5. Not every IsoFLOP variant excludes 0.5."
   },
   {
    "layout": "CHART",
@@ -373,7 +373,7 @@
   {
    "layout": "IMAGE",
    "section": "Results",
-   "title": "The Chinchilla surface misses the shortest runs",
+   "title": "The surface misfit exceeds the seed noise",
    "image": "C:\\Users\\LENOVO\\Documents\\GPT proj\\scaling-mini\\results\\figures\\fig5_residuals.png",
    "caption": "Surface RMS residual 1.83% vs largest cell-mean sd 0.85%: surface intervals assume a correct model and are likely too narrow."
   },
@@ -408,7 +408,7 @@
     "Anything about large models",
     "Any convention effect (R5)",
     "LR model R² 0.42; 1e14 LR extrapolated",
-    "Short runs optimisation-limited; one corpus"
+    "Surface misfits the smallest budgets; one corpus"
    ]
   },
   {

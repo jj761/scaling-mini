@@ -127,8 +127,9 @@ def main():
         md.append(f"| {r.variant} | {r.n_cells} | {r.quantity} | {r.point:.3f} | [{r.lo:.3f}, {r.hi:.3f}] | "
                   f"{r.rms_log_resid:.4f} | {r.R3} |")
     md += ["", f"S1 removes cells whose runs had fewer than {MIN_STEPS} optimizer steps (large models on little data); "
-           "their surface residuals were +2.5 to +4% (fig5), consistent with optimization-limited training that the "
-           "Chinchilla form does not describe. S1 IsoFLOP accepts budgets with 3 or more sizes (one budget keeps only 3). "
+           "two of them have surface residuals of +2.7% and +3.9% (fig5); the others are near zero or negative (the full "
+           "audit is results/tables/step_audit.csv), so optimisation limits are at most a partial explanation. "
+           "S1 IsoFLOP accepts budgets with 3 or more sizes (one budget keeps only 3). "
            "S2 (a_isoflop_local) fits each budget's parabola only through its lowest cell and two neighbours, so the steep "
            "large-N flank does not pull the vertex."]
     (ROOT / "docs" / "SENSITIVITY.md").write_text("\n".join(md) + "\n", encoding="utf-8")

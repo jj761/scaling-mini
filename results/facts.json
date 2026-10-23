@@ -2961,6 +2961,209 @@
    "fmt": ".4f",
    "source_file": "src/scalemini/flops.py",
    "locator": "scripts/design_facts.py"
+  },
+  "audit_n_short": {
+   "key": "audit_n_short",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_n_short_under2": {
+   "key": "audit_n_short_under2",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_rms_short": {
+   "key": "audit_rms_short",
+   "value": 0.022785177999621237,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_rms_long": {
+   "key": "audit_rms_long",
+   "value": 0.01676781568308239,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_resid_mean_1e12": {
+   "key": "audit_resid_mean_1e12",
+   "value": -0.018693331971609717,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_resid_mean_3e12": {
+   "key": "audit_resid_mean_3e12",
+   "value": 0.023042277207399618,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_resid_mean_1e13": {
+   "key": "audit_resid_mean_1e13",
+   "value": 0.011412093439512487,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_resid_mean_3e13": {
+   "key": "audit_resid_mean_3e13",
+   "value": -0.0039770778570898955,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_resid_mean_1e14": {
+   "key": "audit_resid_mean_1e14",
+   "value": -0.00508475180513156,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_top1_resid": {
+   "key": "audit_top1_resid",
+   "value": 0.04034500874640884,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_top1_steps": {
+   "key": "audit_top1_steps",
+   "value": 14449,
+   "fmt": ".0f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_top2_resid": {
+   "key": "audit_top2_resid",
+   "value": 0.03863881337672504,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_top2_steps": {
+   "key": "audit_top2_steps",
+   "value": 1850,
+   "fmt": ".0f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_top3_resid": {
+   "key": "audit_top3_resid",
+   "value": 0.0325187284879252,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_top3_steps": {
+   "key": "audit_top3_steps",
+   "value": 23547,
+   "fmt": ".0f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_short_resid_min": {
+   "key": "audit_short_resid_min",
+   "value": -0.028191785265151093,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "audit_short_resid_max": {
+   "key": "audit_short_resid_max",
+   "value": 0.03863881337672504,
+   "fmt": ".4f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_addendum_a_isoflop_min": {
+   "key": "loo_addendum_a_isoflop_min",
+   "value": 0.5955259144885491,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_addendum_a_isoflop_max": {
+   "key": "loo_addendum_a_isoflop_max",
+   "value": 0.6648540513295335,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_addendum_a_isoflop_local_min": {
+   "key": "loo_addendum_a_isoflop_local_min",
+   "value": 0.6086807702077905,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_addendum_a_isoflop_local_max": {
+   "key": "loo_addendum_a_isoflop_local_max",
+   "value": 0.6086807702077905,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_addendum_a_surface_min": {
+   "key": "loo_addendum_a_surface_min",
+   "value": 0.7601206075290416,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_addendum_a_surface_max": {
+   "key": "loo_addendum_a_surface_max",
+   "value": 0.901825650611111,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_original_a_isoflop_min": {
+   "key": "loo_original_a_isoflop_min",
+   "value": 0.5955259144885491,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_original_a_isoflop_max": {
+   "key": "loo_original_a_isoflop_max",
+   "value": 0.7135493369458122,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_original_a_isoflop_local_min": {
+   "key": "loo_original_a_isoflop_local_min",
+   "value": 0.6086807702077905,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_original_a_isoflop_local_max": {
+   "key": "loo_original_a_isoflop_local_max",
+   "value": 0.8357863846909432,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_original_a_surface_min": {
+   "key": "loo_original_a_surface_min",
+   "value": 0.7491275267404768,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "loo_original_a_surface_max": {
+   "key": "loo_original_a_surface_max",
+   "value": 0.9109098806196811,
+   "fmt": ".3f",
+   "source_file": "results/tables/leave_one_out.csv",
+   "locator": "scripts/design_facts.py"
   }
  }
 }

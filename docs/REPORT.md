@@ -1,6 +1,6 @@
 # Abstract
 
-How should a fixed compute budget be split between model size and training data? Kaplan et al. (2020) reported that compute-optimal model size grows as N_opt ~ C^a with a = 0.73 (0.88 against fixed-batch compute); Hoffmann et al. (2022) reported a ≈ 0.5. We repeat the experiment at laptop-CPU scale: GPT-style character-level models with 24,736 to 2,460,320 non-embedding parameters trained once over text8, in 26 compute-budget × model-size cells (89 runs with replicate seeds) plus 20 slice runs, under a protocol frozen before the main experiment. Across every estimator and robustness variant, a ranges from 0.596 to 0.911; the pre-registered headline (parametric surface) is 0.832 [0.636, 0.958] and the IsoFLOP estimate is 0.659 [0.502, 0.869] (95% intervals). Allocation is model-heavy at this scale, but the estimate depends on the estimator and on which budgets are included, and the shortest runs of the largest models are limited by optimisation rather than data.
+How should a fixed compute budget be split between model size and training data? Kaplan et al. (2020) reported that compute-optimal model size grows as N_opt ~ C^a with a = 0.73 against batch-adjusted compute (0.88 against fixed-batch compute); Hoffmann et al. (2022) reported a ≈ 0.5. We repeat the experiment at laptop-CPU scale: GPT-style character-level models with 24,736 to 2,460,320 non-embedding parameters, each trained with a single pass over its share of text8, in 26 compute-budget × model-size cells (89 runs with replicate seeds) plus 20 slice runs, under a protocol frozen before the main experiment. Across every estimator and robustness variant, a ranges from 0.596 to 0.911; the pre-registered headline (parametric surface) is 0.832 [0.636, 0.958] and the IsoFLOP estimate is 0.659 [0.502, 0.869] (95% intervals). Every point estimate exceeds 0.5, so allocation leans model-heavy at this scale, but several intervals include 0.5, the estimate depends on the estimator and on which budgets are included, and the fitted surface misfits the smallest budgets.
 
 # 1. Introduction
 
@@ -20,7 +20,7 @@ We ask the same question at a scale a laptop CPU can afford, with careful accoun
 
 ## 3.1 Data and model
 
-text8: 100,000,000 characters of cleaned English Wikipedia, 27 symbols, split contiguously into 90,000,000 training, 5,000,000 validation and 5,000,000 test characters. Every run makes a single pass over its training windows (no character is seen twice). The model is a pre-LayerNorm GPT with learned positions, tied embeddings, head dimension 16, context 128, no biases or dropout, in 8 sizes from 24,736 to 2,460,320 non-embedding parameters.
+text8: 100,000,000 characters of cleaned English Wikipedia, 27 symbols, split contiguously into 90,000,000 training, 5,000,000 validation and 5,000,000 test characters. Every run makes a single pass over its training windows (no training window is used twice). The model is a pre-LayerNorm GPT with learned positions, tied embeddings, head dimension 16, context 128, no biases or dropout, in 8 sizes from 24,736 to 2,460,320 non-embedding parameters.
 
 ## 3.2 Exact FLOP accounting
 
@@ -32,11 +32,11 @@ AdamW (β = 0.9, 0.99), weight decay 0.1 on block matrices, gradient clipping 1.
 
 ## 3.4 Pilot studies
 
-The build plan tied batch size to data size. In the first pilot this made runs take only 289 to 3,010 optimiser steps, and at one cell the batch size alone moved the loss by 0.22 nats, 7.3 times twice the seed noise (1.637, 1.774 and 1.996 nats at 4,096, 8,192 and 16,384 characters per step). The loss was tracking optimiser steps, not N and D. This artefact was caught before the main experiment. A batch-size × learning-rate study then chose 1024 characters per step by minimax regret (worst-case shortfall 1.19%). A second pilot fitted the learning-rate model and measured seed noise of 2.09% per run (95% upper bound 4.61%), largest for short runs. In response each cell was repeated with several seeds, and one model size was added so that the largest budget brackets its optimum.
+The build plan tied batch size to data size. In the first pilot this made runs take only 289 to 3,010 optimiser steps, and at one cell the batch size alone moved the loss by 0.22 nats, 7.3 times the 2-sd seed noise (1.637, 1.774 and 1.996 nats at 4,096, 8,192 and 16,384 characters per step). The loss was tracking optimiser steps, not N and D. This artefact was caught before the main experiment. A batch-size × learning-rate study then chose 1024 characters per step by minimax regret (worst-case shortfall 1.19%). A second pilot fitted the learning-rate model and measured seed noise of 2.09% per run (95% upper bound 4.61%), largest for short runs. In response each cell was repeated with several seeds, and one model size was added so that the largest budget brackets its optimum.
 
 ## 3.5 Main grid, protocol and analysis
 
-26 cells were trained with 6, 4, 2 and 1 seeds at 10^12/3·10^12, 10^13, 3·10^13 and 10^14 FLOPs (89 runs), plus 20 slice runs, after the design and decision rules were frozen (git tag protocol-v1). The team did not record predictions before the freeze. Each cell's loss is the geometric mean over its seeds. We fit Hoffmann's parametric surface (Huber δ = 10^−3 on log loss, 60 random starts) and take its compute-optimal frontier, and fit IsoFLOP parabolas whose minimum counts only if it lies inside the tested sizes. Intervals are the wider of a noise bootstrap (each cell perturbed at its measured noise, never below the surface misfit) and a budget-stratified case bootstrap. On correctly specified synthetic data the intervals covered the truth 94% of the time. Verdicts use pre-registered rules: R3 says a value is 'consistent with' a paper when only that paper's reference lies inside the interval, 'cannot distinguish' when both do, and 'between the two' or 'outside both' otherwise; R5 forbids interpreting exponent differences below 0.1 when seed noise exceeds 1%.
+26 cells were trained with 6, 4, 2 and 1 seeds at 10^12/3·10^12, 10^13, 3·10^13 and 10^14 FLOPs (89 runs), plus 20 slice runs, after the design and decision rules were frozen (git tag protocol-v1). The team did not record predictions before the freeze. Each cell's loss is the geometric mean over its seeds. We fit Hoffmann's parametric surface (Huber δ = 10^−3 on log loss, 60 random starts) and take its compute-optimal frontier, and fit IsoFLOP parabolas whose minimum counts only if it lies inside the tested sizes. Intervals are the wider of a noise bootstrap (each cell perturbed at its measured noise, never below the surface misfit) and a budget-stratified case bootstrap. On correctly specified synthetic data the noise-bootstrap intervals covered the truth 94% of the time. Verdicts use pre-registered rules: R3 says a value is 'consistent with' a paper when only that paper's reference lies inside the interval, 'cannot distinguish' when both do, and 'between the two' or 'outside both' otherwise; R5 forbids interpreting exponent differences below 0.1 when seed noise exceeds 1%.
 
 ## 3.6 Post-freeze addendum
 
@@ -54,7 +54,7 @@ Per-run seed noise pooled over the original grid is 1.66% (95% upper bound 2.01%
 
 ## 4.2 Compute-optimal allocation (RQ3)
 
-Pre-registered headline (original grid): surface-frontier a = 0.832 [0.636, 0.958], R3: **consistent with Kaplan**; IsoFLOP a = 0.659 [0.502, 0.869], R3: **consistent with Kaplan**; b = 0.213 [0.099, 0.398] (surface). With the addendum's second 10^14 seeds, the surface gives 0.816 [0.632, 0.959] (consistent with Kaplan) and IsoFLOP 0.631 [0.440, 0.838] (**cannot distinguish**). Across all estimators, leave-one-budget-out and step-count variants, for the original grid and grid + addendum (Table 1), a ranges from 0.596 to 0.911, with intervals from 0.230 to 1.196.
+Pre-registered headline (original grid): surface-frontier a = 0.832 [0.636, 0.958], R3: **consistent with Kaplan**; IsoFLOP a = 0.659 [0.502, 0.869], R3: **consistent with Kaplan** (marginal: its lower edge 0.502 nearly touches 0.5); b = 0.213 [0.099, 0.398] (surface). With the addendum's second 10^14 seeds, the surface gives 0.816 [0.632, 0.959] (consistent with Kaplan) and IsoFLOP 0.631 [0.440, 0.838] (**cannot distinguish**). Across all estimators, leave-one-budget-out and step-count variants, for the original grid and grid + addendum (Table 1), a ranges from 0.596 to 0.911, with intervals from 0.230 to 1.196.
 
 | Data | Variant | Method | a | 95% interval | R3 (refs 0.73, 0.5) | 0.88 inside? |
 |---|---|---|---|---|---|---|
@@ -102,17 +102,17 @@ Table 1. Every estimate of a. 'original, all cells' surface and IsoFLOP rows are
 
 ## 4.3 Which budgets drive the slope?
 
-Local exponents between consecutive IsoFLOP minima: original: 3e+12→1e+13 0.567; original: 1e+13→3e+13 0.628; original: 3e+13→1e+14 0.789; addendum: 3e+12→1e+13 0.567; addendum: 1e+13→3e+13 0.628; addendum: 3e+13→1e+14 0.697. Leaving one budget out (Figure 3) moves the IsoFLOP estimate more than the surface estimate. Not every surface variant excludes 0.5. Not every IsoFLOP variant excludes 0.5, so the IsoFLOP result depends on which budgets are included. With two seeds at 10^14, the lowest 10^14 cell mean is the smallest size tested there, (3,80): the parabola's vertex is still inside the tested range (rule R6 holds) but the minimum is only weakly bracketed, and the local three-point parabola cannot locate it.
+Local exponents between consecutive IsoFLOP minima: original: 3e+12→1e+13 0.567; original: 1e+13→3e+13 0.628; original: 3e+13→1e+14 0.789; addendum: 3e+12→1e+13 0.567; addendum: 1e+13→3e+13 0.628; addendum: 3e+13→1e+14 0.697. Leaving one budget out (Figure 3), the surface estimate ranges from 0.749 to 0.911 and the IsoFLOP estimate from 0.596 to 0.714 (original grid). Not every surface variant excludes 0.5. Not every IsoFLOP variant excludes 0.5, so the IsoFLOP result depends on which budgets are included. With two seeds at 10^14, the lowest 10^14 cell mean is the smallest size tested there, (3,80): the parabola's vertex is still inside the tested range (rule R6 holds) but the minimum is only weakly bracketed, and the local three-point parabola cannot locate it.
 
 ![figC2_leave_one_out](../results/figures/figC2_leave_one_out.png)
 
 *Figure 3. a with one budget left out (95% intervals), original grid and grid + addendum. Dashed 0.73, dash-dot 0.88, dotted 0.5.*
 
-## 4.4 Short runs are optimisation-limited
+## 4.4 Where the surface fails
 
-The surface's RMS log residual is 1.83%, larger than the largest sd of a cell mean (0.85%). The excess sits at cells trained for fewer than 2,500 steps (large models on little data), which the formula under-predicts (Figure 4).
+The surface's RMS log residual is 1.83%, larger than the largest sd of a cell mean (0.85%). The misfit is organised by budget: the mean residual is -1.87% at 10^12 (over-predicted), +2.30% at 3·10^12 and +1.14% at 10^13 (under-predicted), and near zero above. It is not confined to short runs: of the 6 cells with fewer than 2,500 steps only 2 are under-predicted by more than 2%, and the largest residuals include small models trained for 14,449 and 23,547 steps (+4.0%, +3.3%; RMS 2.28% for short cells vs 1.68% for the rest; Figure 4). Optimisation-limited short runs therefore explain only part of the misfit.
 
-In synthetic data built from our fitted surface plus a short-run penalty (1 + κ·max(0, ln(2500/steps))), the recovered a and the coverage of its 95% interval were: κ = 0: bias +0.007, coverage 0.94; κ = 0.03: bias +0.014, coverage 0.95; κ = 0.06: bias +0.019, coverage 0.93; κ = 0.09: bias +0.024, coverage 0.93. With κ = 0 the data are correctly specified; larger κ shows how much a penalty of the observed size can bias a and shrink coverage.
+In synthetic data built from our fitted surface plus a short-run penalty (1 + κ·max(0, ln(2500/steps))), the recovered a and the coverage of its 95% interval were: κ = 0: bias +0.007, coverage 0.94; κ = 0.03: bias +0.014, coverage 0.95; κ = 0.06: bias +0.019, coverage 0.93; κ = 0.09: bias +0.024, coverage 0.93. With κ = 0 the data are correctly specified; a short-run penalty of this form biases a upward by at most a few hundredths and leaves coverage near 95%, but the real misfit is not only a short-run effect, so this check bounds just one candidate mechanism.
 
 ![figC3_step_audit](../results/figures/figC3_step_audit.png)
 
@@ -120,7 +120,7 @@ In synthetic data built from our fitted surface plus a short-run penalty (1 + κ
 
 ## 4.5 Learning-rate check at 10^14
 
-At 10^14, (6,128), with the original seed: original LR 1.2996 nats; ×0.5: 1.3255 (-1.99% vs original); ×2: 1.3114 (-0.91% vs original). The 10^14 seed sd is 0.51%. Verdict: **no evidence the LR is off at 1e14 (one cell tested)**.
+At 10^14, (6,128), with the original seed: original LR 1.2996 nats; ×0.5: 1.3255 (1.99% worse); ×2: 1.3114 (0.91% worse). The 10^14 seed sd is 0.51%. Verdict: **no evidence the LR is off at 1e14 (one cell tested)**.
 
 ## 4.6 Counting conventions (RQ4)
 
@@ -142,11 +142,11 @@ Evaluated once after the analysis: test loss is on average 2.6% above validation
 
 # 5. Discussion
 
-**Supported.** At 24,736–2,460,320 non-embedding parameters on character-level text, the surface frontier gives model-heavy allocation (a = 0.832, R3 'consistent with Kaplan'), and every estimate lies between 0.596 to 0.911. Because our compute is fixed-batch, the same-definition Kaplan reference is 0.88 (Kaplan et al. Figure 14), not only the usually quoted 0.73.
+**Supported.** At 24,736–2,460,320 non-embedding parameters on character-level text, the surface frontier gives model-heavy allocation (a = 0.832, R3 'consistent with Kaplan'), and every point estimate lies from 0.596 to 0.911, all above 0.5. Because our compute is fixed-batch, the same-definition Kaplan reference is 0.88 (Kaplan et al. Figure 14), not only the usually quoted 0.73.
 
 **Not supported.** That Kaplan's allocation holds for large models; that Chinchilla is wrong at its scale; or any convention effect (R5). The IsoFLOP estimate is less certain and depends more on which budgets enter: with the addendum seeds its verdict is 'cannot distinguish'.
 
-**Candidate explanations (not tested here).** Optimisation-limited short runs of large models; the learning-rate model's limited fit; the much smaller scale; character-level tokenisation; and non-embedding counting at small scale, which Pearce and Song and Porian identify as sources of large a.
+**Candidate explanations (not tested here).** A loss form that does not fit the smallest budgets (partly optimisation-limited short runs of large models, partly long runs of the smallest models); the learning-rate model's limited fit; the much smaller scale; character-level tokenisation; and non-embedding counting at small scale, which Pearce and Song and Porian identify as sources of large a.
 
 # 6. Limitations
 
@@ -161,7 +161,7 @@ Evaluated once after the analysis: test loss is on average 2.6% above validation
 
 # 7. Conclusion
 
-Under a pre-registered protocol, the compute-optimal model size of small character-level transformers grows with compute with an exponent between 0.596 to 0.911 across all estimators and variants. The pre-registered surface estimate 0.832 [0.636, 0.958] is consistent with Kaplan under rule R3, and the IsoFLOP estimate 0.659 [0.502, 0.869] is consistent with Kaplan (with the addendum seeds: cannot distinguish). Large models trained on few characters are optimisation-limited, so these exponents describe this regime only.
+Under a pre-registered protocol, the compute-optimal model size of small character-level transformers grows with compute with point estimates from 0.596 to 0.911 across all estimators and variants. The pre-registered surface estimate 0.832 [0.636, 0.958] is consistent with Kaplan under rule R3, and the IsoFLOP estimate 0.659 [0.502, 0.869] is consistent with Kaplan (with the addendum seeds: cannot distinguish). The fitted surface misfits the smallest budgets, so these exponents carry model-form uncertainty beyond their intervals and describe this regime only.
 
 # 8. Reproduction
 
