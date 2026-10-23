@@ -1,11 +1,12 @@
 // Builds docs/SLIDES.pptx from slides/content.json (written by scripts/make_slides.py, which reads every number
 // from results/facts.json). Run through `python scripts/make_slides.py`.
+// Optional arguments: node build.js <content.json> <out.pptx> (used by scripts/make_approval_deck.py).
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 
-const C = JSON.parse(fs.readFileSync(path.join(__dirname, "content.json"), "utf8"));
-const OUT = path.join(__dirname, "..", "docs", "SLIDES.pptx");
+const C = JSON.parse(fs.readFileSync(process.argv[2] || path.join(__dirname, "content.json"), "utf8"));
+const OUT = process.argv[3] || path.join(__dirname, "..", "docs", "SLIDES.pptx");
 const INK = "1B2A34", TEAL = "127C7C", AMBER = "D9902B", GREY = "5B6770", TINT = "EEF3F4", WHITE = "FFFFFF";
 const HEAD = "Cambria", BODY = "Calibri";
 
@@ -110,6 +111,28 @@ for (const s of C.slides) {
     sl.addImage({ path: s.images[0], x: 0.5, y: 1.2, w: 3.6, h: 3.3, sizing: { type: "contain", w: 3.6, h: 3.3 } });
     sl.addImage({ path: s.images[1], x: 4.3, y: 1.2, w: 5.2, h: 3.3, sizing: { type: "contain", w: 5.2, h: 3.3 } });
     note(sl, s.caption, 4.65);
+  } else if (s.layout === "STEPS") {
+    const n = s.steps.length, gap = 0.12, w = (9.0 - gap * (n - 1)) / n;
+    s.steps.forEach((st, i) => {
+      const x = 0.5 + i * (w + gap);
+      sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 1.3, w, h: 3.15, fill: { color: TINT }, line: { color: TINT }, rectRadius: 0.08, objectName: `step${i}` });
+      sl.addShape(pres.shapes.OVAL, { x: x + 0.15, y: 1.45, w: 0.48, h: 0.48, fill: { color: i === n - 1 ? AMBER : TEAL }, line: { color: i === n - 1 ? AMBER : TEAL }, objectName: `num${i}` });
+      sl.addText(String(i + 1), { x: x + 0.15, y: 1.45, w: 0.48, h: 0.48, fontFace: HEAD, fontSize: 16, bold: true, color: WHITE, align: "center", valign: "middle", isTextBox: true, margin: 0 });
+      sl.addText(st.head, { x: x + 0.12, y: 2.02, w: w - 0.24, h: 0.62, fontFace: HEAD, fontSize: 12.5, bold: true, color: INK, isTextBox: true, margin: 0, valign: "top" });
+      sl.addText(st.text, { x: x + 0.12, y: 2.68, w: w - 0.24, h: 1.7, fontFace: BODY, fontSize: 11.5, color: INK, isTextBox: true, margin: 0, valign: "top" });
+    });
+    note(sl, s.note, 4.62);
+  } else if (s.layout === "FEATURES") {
+    const cols = s.cols || 4, rowsN = Math.ceil(s.cards.length / cols), gap = 0.15;
+    const w = (9.0 - gap * (cols - 1)) / cols, h = (3.7 - gap * (rowsN - 1)) / rowsN;
+    s.cards.forEach((cd, i) => {
+      const x = 0.5 + (i % cols) * (w + gap), y = 1.25 + Math.floor(i / cols) * (h + gap);
+      sl.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: TINT }, line: { color: TINT }, rectRadius: 0.08, objectName: `feat${i}` });
+      sl.addShape(pres.shapes.RECTANGLE, { x, y: y + 0.12, w: 0.06, h: 0.42, fill: { color: TEAL }, line: { color: TEAL }, objectName: `featbar${i}` });
+      sl.addText(cd.head, { x: x + 0.18, y: y + 0.08, w: w - 0.3, h: 0.5, fontFace: HEAD, fontSize: 12.5, bold: true, color: TEAL, isTextBox: true, margin: 0, valign: "middle" });
+      sl.addText(cd.text, { x: x + 0.18, y: y + 0.6, w: w - 0.3, h: h - 0.68, fontFace: BODY, fontSize: 11.5, color: INK, isTextBox: true, margin: 0, valign: "top" });
+    });
+    note(sl, s.note, 4.7);
   } else if (s.layout === "TABLE") {
     const rows = s.rows.map((r, i) => r.map((c) => ({ text: String(c), options: i === 0
       ? { bold: true, color: WHITE, fill: { color: TEAL }, fontSize: 10, fontFace: BODY }

@@ -1,0 +1,307 @@
+{
+ "slides": [
+  {
+   "layout": "TITLE",
+   "title": "Scaling Laws in Miniature",
+   "subtitle": "Project overview for approval: how should a fixed compute budget be split between model size and training data?",
+   "footer": "[Team member names] · B.Tech CSE Semester V minor project · BIT Mesra"
+  },
+  {
+   "layout": "STATS",
+   "section": "Problem",
+   "title": "The problem: two landmark papers disagree on how to spend compute",
+   "stats": [
+    {
+     "big": "0.73",
+     "label": "Kaplan: model should grow much faster than data (Kaplan 2020, Eq. 6.1; Figure 14 left; Table 6 (p_N))"
+    },
+    {
+     "big": "0.88",
+     "label": "Kaplan, measured against fixed-batch compute (Kaplan 2020, Figure 14 left (legend))"
+    },
+    {
+     "big": "0.50",
+     "label": "Hoffmann (Chinchilla): grow model and data equally (Hoffmann 2022, Table 2)"
+    },
+    {
+     "big": "0.518",
+     "label": "Porian after correcting Kaplan's setup, OWT2 (Porian 2024, Table 1)"
+    }
+   ],
+   "note": "The allocation exponent a says how fast the best model size grows with compute: N_opt ~ C^a. Every paper value was read from the PDF, with its page and table."
+  },
+  {
+   "layout": "TWO",
+   "section": "Problem",
+   "title": "Our aim: measure that exponent ourselves, cheaply and rigorously",
+   "left_head": "Objectives",
+   "left": [
+    "Train small GPT models from scratch on a laptop CPU",
+    "Fit the same scaling laws the papers fit",
+    "Compare fairly, saying what is and is not comparable",
+    "Make every number traceable and reproducible"
+   ],
+   "right_head": "Research questions",
+   "right": [
+    "RQ1/RQ2: does loss follow a power law in model size N and in data D?",
+    "RQ3 (main): how do the best N and D grow with compute?",
+    "RQ4: do counting conventions change the answer?",
+    "RQ5: does an irreducible-loss offset E matter?"
+   ]
+  },
+  {
+   "layout": "STEPS",
+   "section": "Approach",
+   "title": "Approach: six stages from code to a verified result",
+   "steps": [
+    {
+     "head": "Build and test",
+     "text": "Own GPT model, data pipeline, FLOP counter and fitting code, each covered by automated tests"
+    },
+    {
+     "head": "Pilot",
+     "text": "Measure speed, noise and learning rates; the pilot caught a batch-size flaw, which was fixed"
+    },
+    {
+     "head": "Freeze the design",
+     "text": "Design and decision rules frozen in writing (tag protocol-v1) before the main runs"
+    },
+    {
+     "head": "Train",
+     "text": "89 grid runs in 26 cells plus 20 slice runs, on one laptop"
+    },
+    {
+     "head": "Analyse",
+     "text": "IsoFLOP curves and a fitted loss surface; 95% intervals by bootstrap; verdicts by rules R1–R6"
+    },
+    {
+     "head": "Verify",
+     "text": "Paper values checked against the PDFs; hostile audit; rebuild from a fresh clone"
+    }
+   ]
+  },
+  {
+   "layout": "FEATURES",
+   "section": "Approach",
+   "title": "Key features of the project",
+   "cards": [
+    {
+     "head": "From-scratch GPT",
+     "text": "8 model sizes, 24,736 to 2,460,320 parameters; causal mask, counts and resume are tested"
+    },
+    {
+     "head": "Exact compute count",
+     "text": "FLOPs include attention and the output head, not only 6N; attention adds 33% for the smallest model"
+    },
+    {
+     "head": "Pre-registered",
+     "text": "Design, analysis and decision rules fixed before the experiment; later changes logged as post-freeze"
+    },
+    {
+     "head": "Honest uncertainty",
+     "text": "Replicate seeds per cell; two bootstrap methods, the wider interval is reported"
+    },
+    {
+     "head": "Full traceability",
+     "text": "Every reported number is a key in facts.json; a checker rejects any untraced number"
+    },
+    {
+     "head": "Verified literature",
+     "text": "35 paper values from 4 PDFs with page and table; 35 verified"
+    },
+    {
+     "head": "Robust runner",
+     "text": "Parallel, resumable runs with checkpoints and locks; the whole grid ran unattended without a failed run"
+    },
+    {
+     "head": "Reproducible",
+     "text": "A fresh clone with a new environment re-ran everything: all tests pass, every fit table byte-identical"
+    }
+   ]
+  },
+  {
+   "layout": "STATS",
+   "section": "Approach",
+   "title": "Design: 26 cells, 89 runs with replicate seeds",
+   "stats": [
+    {
+     "big": "8",
+     "label": "model sizes, 24,736 to 2,460,320 non-embedding parameters"
+    },
+    {
+     "big": "4",
+     "label": "core compute budgets, 3e12 to 1e14 FLOPs"
+    },
+    {
+     "big": "20",
+     "label": "slice runs for RQ1 and RQ2"
+    },
+    {
+     "big": "7",
+     "label": "addendum runs, declared in writing before they ran"
+    }
+   ],
+   "note": "Data: text8, 100,000,000 characters of Wikipedia, 27 symbols; each model reads its data once; 1024 characters per optimiser step."
+  },
+  {
+   "layout": "CHART",
+   "section": "Approach",
+   "title": "Rigour in practice: the pilot caught a hidden batch-size effect",
+   "chart": {
+    "type": "bar",
+    "labels": [
+     "4,096",
+     "8,192",
+     "16,384"
+    ],
+    "series": [
+     [
+      "val. loss (nats/char)",
+      [
+       1.637,
+       1.774,
+       1.996
+      ]
+     ]
+    ],
+    "title": "same model and data, different characters per step",
+    "fmt": "0.000"
+   },
+   "side": [
+    "Batch size alone moved the loss 0.22 nats",
+    "7.3× the 2-sd seed noise",
+    "Fixed before the freeze: 1024 characters per step, chosen by a batch study"
+   ]
+  },
+  {
+   "layout": "IMAGE",
+   "section": "Results",
+   "title": "Each budget has a best model size, and it grows with compute",
+   "image": "C:\\Users\\LENOVO\\Documents\\GPT proj\\scaling-mini\\results\\figures\\fig3_isoflop.png",
+   "caption": "Validation loss against model size at each compute budget (cell means). Each curve's minimum is that budget's best model; the minima move right as compute grows."
+  },
+  {
+   "layout": "STATS",
+   "section": "Results",
+   "title": "Main result: a = 0.596 to 0.911, above Chinchilla's 0.5 at this scale",
+   "stats": [
+    {
+     "big": "35",
+     "label": "estimates of a (every method and variant), from 0.596 to 0.911"
+    },
+    {
+     "big": "0.832",
+     "label": "pre-registered surface estimate [0.636, 0.958]: consistent with Kaplan"
+    },
+    {
+     "big": "0.659",
+     "label": "IsoFLOP estimate [0.502, 0.869]: consistent with Kaplan, marginally"
+    },
+    {
+     "big": "0.5",
+     "label": "Chinchilla reference: outside the headline interval"
+    }
+   ],
+   "note": "The best model size grows faster than Chinchilla's rule here; Kaplan's same-definition value 0.88 lies inside the headline interval. The value depends on the method, so the range is the headline."
+  },
+  {
+   "layout": "TABLE",
+   "section": "Results",
+   "title": "The other research questions",
+   "rows": [
+    [
+     "Question",
+     "Finding",
+     "Verdict"
+    ],
+    [
+     "RQ1: power law in N",
+     "exponent 0.068 (no offset)",
+     "power law holds"
+    ],
+    [
+     "RQ2: power law in D",
+     "exponent 0.143, visibly curved",
+     "not a clean power law (curvature)"
+    ],
+    [
+     "RQ4: counting conventions",
+     "a shifts by -0.031 to -0.008",
+     "detectable, but below the 0.1 our rule lets us interpret"
+    ],
+    [
+     "RQ5: offset E",
+     "RMS residual 0.0183 with E, 0.0203 without",
+     "weakly identified; cannot be settled"
+    ],
+    [
+     "Held-out test split",
+     "test/validation ratio 1.0257, correlation 0.9999",
+     "agrees with validation"
+    ]
+   ],
+   "colW": [
+    2.2,
+    3.6,
+    3.2
+   ],
+   "rowH": 0.42,
+   "fontSize": 11,
+   "note": "Seed noise per run 1.66%; at most 0.85% for the averaged cells that the fits use."
+  },
+  {
+   "layout": "TWO",
+   "section": "Results",
+   "title": "Limitations are stated up front, with safeguards",
+   "left_head": "Limitations",
+   "left": [
+    "Tiny models, characters not words, one corpus",
+    "Wide intervals; the value depends on the method",
+    "The fitted surface misfits the smallest budgets",
+    "Learning rate from a fitted model (R² 0.42)"
+   ],
+   "right_head": "Safeguards",
+   "right": [
+    "Design frozen before the main runs",
+    "Extra runs declared in writing before they ran",
+    "Hostile audit withdrew one unsupported claim",
+    "Test split opened once, after the analysis"
+   ]
+  },
+  {
+   "layout": "TWO",
+   "section": "Results",
+   "title": "Status: computation complete, team items remain",
+   "left_head": "Delivered",
+   "left": [
+    "Report (PDF) and presentation deck",
+    "Results, comparison and audit documents",
+    "End-to-end walkthrough for the team",
+    "Tested, reproducible code repository"
+   ],
+   "right_head": "Remaining (team)",
+   "right": [
+    "Supervisor approval and deadline",
+    "Two members spot-check the paper values",
+    "text8 licence line; AI-use statement; names",
+    "Comprehension check and a rehearsal"
+   ]
+  },
+  {
+   "layout": "TWO",
+   "section": "Conclusion",
+   "title": "Request: approve the scope, features and findings",
+   "left_head": "For approval",
+   "left": [
+    "Research question and laptop scale",
+    "The feature set: tested model, exact FLOPs, frozen protocol, traceability, verification",
+    "Reporting the result as a range with intervals",
+    "The submission package"
+   ],
+   "right_head": "The finding in one sentence",
+   "right": [
+    "At this small, character-level scale the best model size grows with compute with a from 0.596 to 0.911, above Chinchilla's 0.5; the pre-registered estimate is consistent with Kaplan, and we make no claim about large models."
+   ]
+  }
+ ]
+}

@@ -63,6 +63,12 @@ def main() -> None:
     put("design_steps_max", int(grid[grid.kind == "grid"].steps.max()), "docs/GRID.csv")
     runs = pd.read_csv(ROOT / "results" / "tables" / "runs.csv")
     put("design_runs_total", int(len(runs)), "results/tables/runs.csv")
+    put("design_addendum_runs", int(len(pd.read_csv(ROOT / "docs" / "ADDENDUM_GRID.csv"))), "docs/ADDENDUM_GRID.csv")
+    sheet = pd.read_csv(ROOT / "docs" / "PAPER_EXTRACTION.csv")
+    put("papers_n_rows", int(len(sheet)), "docs/PAPER_EXTRACTION.csv")
+    for st in ("VERIFIED", "CORRECTED", "NOT_FOUND"):
+        put(f"papers_n_{st.lower()}", int((sheet.status == st).sum()), "docs/PAPER_EXTRACTION.csv")
+    put("papers_n_pdfs", int(sheet.paper_id.nunique()), "docs/PAPER_EXTRACTION.csv")
 
     p1 = json.loads((ROOT / "docs/pilot/lr_table_v1.json").read_text())
     b = p1["batch"]

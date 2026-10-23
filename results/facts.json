@@ -3164,6 +3164,48 @@
    "fmt": ".3f",
    "source_file": "results/tables/leave_one_out.csv",
    "locator": "scripts/design_facts.py"
+  },
+  "design_addendum_runs": {
+   "key": "design_addendum_runs",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "docs/ADDENDUM_GRID.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "papers_n_rows": {
+   "key": "papers_n_rows",
+   "value": 35,
+   "fmt": ".0f",
+   "source_file": "docs/PAPER_EXTRACTION.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "papers_n_verified": {
+   "key": "papers_n_verified",
+   "value": 35,
+   "fmt": ".0f",
+   "source_file": "docs/PAPER_EXTRACTION.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "papers_n_corrected": {
+   "key": "papers_n_corrected",
+   "value": 0,
+   "fmt": ".0f",
+   "source_file": "docs/PAPER_EXTRACTION.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "papers_n_not_found": {
+   "key": "papers_n_not_found",
+   "value": 0,
+   "fmt": ".0f",
+   "source_file": "docs/PAPER_EXTRACTION.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "papers_n_pdfs": {
+   "key": "papers_n_pdfs",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "docs/PAPER_EXTRACTION.csv",
+   "locator": "scripts/design_facts.py"
   }
  }
 }
