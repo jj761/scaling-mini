@@ -2565,7 +2565,7 @@
   },
   "design_runs_total": {
    "key": "design_runs_total",
-   "value": 250,
+   "value": 257,
    "fmt": ".0f",
    "source_file": "results/tables/runs.csv",
    "locator": "scripts/design_facts.py"
