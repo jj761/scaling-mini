@@ -1,0 +1,27 @@
+data,variant,method,n_cells,point,lo,hi,interval,surface_rms,R3,contains_0.73,contains_0.88,contains_0.5
+original,without 3e+12,a_surface,21,0.8600529471582969,0.5365904770609601,0.9696414743371603,case,0.01582027670854111,consistent with Kaplan,True,True,False
+original,without 3e+12,a_isoflop,21,0.7135493369458122,0.4041277698640603,1.0173693175379956,case,0.01582027670854111,cannot distinguish,True,True,True
+original,without 3e+12,a_isoflop_local,21,0.8357863846909432,0.338721858281893,1.1962885650448025,noise,0.01582027670854111,cannot distinguish,True,True,True
+original,without 1e+13,a_surface,19,0.9109098806196811,0.58214563477823,0.9701430010722264,case,0.01846230939774626,consistent with Kaplan,True,True,False
+original,without 1e+13,a_isoflop,19,0.6535309892112232,0.6247928695937067,0.9583844825533264,noise,0.01846230939774626,consistent with Kaplan,True,True,False
+original,without 1e+13,a_isoflop_local,19,0.7775095297529322,0.6036017864898163,0.9549591145993309,noise,0.01846230939774626,consistent with Kaplan,True,True,False
+original,without 3e+13,a_surface,19,0.7715400587032227,0.6263381094746843,0.9618098855462287,case,0.019188751389109734,consistent with Kaplan,True,True,False
+original,without 3e+13,a_isoflop,19,0.668980745847075,0.5842658238075921,0.9501543720096367,noise,0.019188751389109734,consistent with Kaplan,True,True,False
+original,without 3e+13,a_isoflop_local,19,0.8072385987915012,0.5116982692951506,0.9436271584091266,noise,0.019188751389109734,consistent with Kaplan,True,True,False
+original,without 1e+14,a_surface,21,0.8537812103318042,0.5430302638202534,0.9720680971664885,case,0.02018787661721552,consistent with Kaplan,True,True,False
+original,without 1e+14,a_isoflop,21,0.5955259144885491,0.5185809277443261,0.9305234864907833,noise,0.02018787661721552,consistent with Kaplan,True,True,False
+original,without 1e+14,a_isoflop_local,21,0.6086807702077905,0.4097957641249255,1.0639889158004718,noise,0.02018787661721552,cannot distinguish,True,True,True
+original,without 1e+12,a_surface,24,0.7491275267404768,0.6376121517008282,0.9555202371506947,case,0.013928721547142493,consistent with Kaplan,True,True,False
+addendum,without 3e+12,a_surface,21,0.863051604534941,0.520425990964922,0.9665856456952648,case,0.016452948348058844,consistent with Kaplan,True,True,False
+addendum,without 3e+12,a_isoflop,21,0.6648540513295335,0.3464993838784265,0.9209352071122323,case,0.016452948348058844,cannot distinguish,True,True,True
+addendum,without 3e+12,a_isoflop_local,21,,0.3289127352741814,1.2179554864686792,noise,0.016452948348058844,cannot distinguish,True,True,True
+addendum,without 1e+13,a_surface,19,0.901825650611111,0.5852994561253946,0.9682349843707051,case,0.018311952015930746,consistent with Kaplan,True,True,False
+addendum,without 1e+13,a_isoflop,19,0.626199346033909,0.6225102622695062,0.9566336714782935,noise,0.018311952015930746,consistent with Kaplan,True,True,False
+addendum,without 1e+13,a_isoflop_local,19,,0.6017867172645893,0.9583580091289099,noise,0.018311952015930746,consistent with Kaplan,True,True,False
+addendum,without 3e+13,a_surface,19,0.7607470739338201,0.6281905917626359,0.9624571529565566,case,0.019827709625147318,consistent with Kaplan,True,True,False
+addendum,without 3e+13,a_isoflop,19,0.6352746873509967,0.5652061662128229,0.9349958470608207,noise,0.019827709625147318,consistent with Kaplan,True,True,False
+addendum,without 3e+13,a_isoflop_local,19,,0.5073436324234704,0.9402021566233559,noise,0.019827709625147318,consistent with Kaplan,True,True,False
+addendum,without 1e+14,a_surface,21,0.8537812103318042,0.5430302638202534,0.9720680971664885,case,0.02018787661721552,consistent with Kaplan,True,True,False
+addendum,without 1e+14,a_isoflop,21,0.5955259144885491,0.5185809277443261,0.9305234864907833,noise,0.02018787661721552,consistent with Kaplan,True,True,False
+addendum,without 1e+14,a_isoflop_local,21,0.6086807702077905,0.4097957641249255,1.0639889158004718,noise,0.02018787661721552,cannot distinguish,True,True,True
+addendum,without 1e+12,a_surface,24,0.7601206075290416,0.6313143181102102,0.9484039027926734,case,0.014396567957570123,consistent with Kaplan,True,True,False

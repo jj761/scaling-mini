@@ -20,6 +20,8 @@ Our b (D_opt ~ C^b) = 0.213 [0.099, 0.398] (surface), 0.376 [0.174, 0.525] (IsoF
 
 The IsoFLOP interval is the stratified case bootstrap: the noise bootstrap perturbs around the fitted surface, which pulls IsoFLOP resamples toward the surface's own allocation, so it is not used for IsoFLOP when the case interval is wider.
 
+Across every estimate in the final range table (docs/RESULTS.md), a spans 0.596 to 0.911. Large models trained on few characters (fewer than 2500 steps) are optimisation-limited, and the estimates depend on which budgets enter the fit.
+
 Post-hoc robustness (exploratory, docs/SENSITIVITY.md): without the 6 cells trained for fewer than 2500 steps, surface a = 0.771 [0.655, 0.892] (consistent with Kaplan); without 1e14, 0.854 [0.653, 0.978]; without 1e12, 0.749 [0.671, 0.864].
 
 Porian et al. reproduce Kaplan's fixed-batch procedure at OpenWebText2 0.864 (0.82, 0.90); RefinedWeb 0.835 (0.82, 0.85) (Porian 2024, p. 5, Table 1) and, after correcting last-layer FLOPs, warmup and optimizer settings, reach OpenWebText2 0.518 (0.49, 0.54); RefinedWeb 0.497 (0.49, 0.50) (Porian 2024, p. 5, Table 1). Counting the head lowered their a by more than 0.1 (OpenWebText2 0.699 (0.66, 0.72); RefinedWeb 0.706 (0.69, 0.72) (Porian 2024, p. 5, Table 1)). At our vocabulary of 27 the output head is at most 2.6% of the exact FLOP count, so that correction has almost no counterpart here; the large extra term is attention, which is up to 24% of the exact count and adds about 33% on top of 6N for the smallest model (49,152 of 202,752 FLOPs per character for (2,32)).

@@ -49,8 +49,61 @@ Every number below is a key in results/facts.json (see results/facts_sheet.md fo
 
 - 89 models. Test/validation loss ratio (geometric mean) 1.0257; correlation of log test and log validation loss 0.9999. Lowest test loss 1.3505 nats/char (lowest validation 1.2996).
 
+## Post-freeze addendum (docs/ADDENDUM.md, declared before the runs)
+
+- 1e14 seed noise, now measured with a second seed per cell: 0.51% (5 df).
+- Learning-rate check at 1e14 (6,128), same seed: verdict: no evidence the LR is off at 1e14 (one cell tested).
+  - LR x0.5: relative gain vs original -1.99% (loss 1.3255; original 1.2996).
+  - LR x2: relative gain vs original -0.91% (loss 1.3114; original 1.2996).
+- Local IsoFLOP exponents between consecutive budgets: addendum 1e+13→3e+13: 0.628; addendum 3e+12→1e+13: 0.567; addendum 3e+13→1e+14: 0.697; original 1e+13→3e+13: 0.628; original 3e+12→1e+13: 0.567; original 3e+13→1e+14: 0.789.
+
+## Range of estimates (headline)
+
+Across 35 estimates (surface, IsoFLOP, local IsoFLOP; all cells, each budget left out, cells with at least 2500 steps; original grid and grid + addendum), a ranges from 0.596 to 0.911, with interval edges 0.230 to 1.196. Large models trained on few characters are optimisation-limited (surface RMS residual 1.83% vs largest cell-mean sd 0.85%).
+
+| data | variant | method | a | 95% interval | R3 | 0.88 inside? |
+|---|---|---|---|---|---|---|
+| original | all cells | a_surface | 0.832 | [0.636, 0.958] | consistent with Kaplan | yes |
+| original | all cells | a_isoflop | 0.659 | [0.502, 0.869] | consistent with Kaplan | no |
+| original | all cells | a_isoflop_local | 0.772 | [0.428, 1.098] | cannot distinguish | yes |
+| original | without 3e+12 | a_surface | 0.860 | [0.537, 0.970] | consistent with Kaplan | yes |
+| original | without 3e+12 | a_isoflop | 0.714 | [0.404, 1.017] | cannot distinguish | yes |
+| original | without 3e+12 | a_isoflop_local | 0.836 | [0.339, 1.196] | cannot distinguish | yes |
+| original | without 1e+13 | a_surface | 0.911 | [0.582, 0.970] | consistent with Kaplan | yes |
+| original | without 1e+13 | a_isoflop | 0.654 | [0.625, 0.958] | consistent with Kaplan | yes |
+| original | without 1e+13 | a_isoflop_local | 0.778 | [0.604, 0.955] | consistent with Kaplan | yes |
+| original | without 3e+13 | a_surface | 0.772 | [0.626, 0.962] | consistent with Kaplan | yes |
+| original | without 3e+13 | a_isoflop | 0.669 | [0.584, 0.950] | consistent with Kaplan | yes |
+| original | without 3e+13 | a_isoflop_local | 0.807 | [0.512, 0.944] | consistent with Kaplan | yes |
+| original | without 1e+14 | a_surface | 0.854 | [0.543, 0.972] | consistent with Kaplan | yes |
+| original | without 1e+14 | a_isoflop | 0.596 | [0.519, 0.931] | consistent with Kaplan | yes |
+| original | without 1e+14 | a_isoflop_local | 0.609 | [0.410, 1.064] | cannot distinguish | yes |
+| original | without 1e+12 | a_surface | 0.749 | [0.638, 0.956] | consistent with Kaplan | yes |
+| original | steps >= 2500 | a_surface | 0.771 | [0.230, 0.952] | cannot distinguish | yes |
+| original | steps >= 2500 | a_isoflop | 0.690 | [0.412, 0.983] | cannot distinguish | yes |
+| original | steps >= 2500 | a_isoflop_local | 0.772 | [0.526, 0.957] | consistent with Kaplan | yes |
+| addendum | all cells | a_surface | 0.816 | [0.632, 0.959] | consistent with Kaplan | yes |
+| addendum | all cells | a_isoflop | 0.631 | [0.440, 0.838] | cannot distinguish | no |
+| addendum | all cells | a_isoflop_local | 0.609 | [0.420, 1.085] | cannot distinguish | yes |
+| addendum | without 3e+12 | a_surface | 0.863 | [0.520, 0.967] | consistent with Kaplan | yes |
+| addendum | without 3e+12 | a_isoflop | 0.665 | [0.346, 0.921] | cannot distinguish | yes |
+| addendum | without 1e+13 | a_surface | 0.902 | [0.585, 0.968] | consistent with Kaplan | yes |
+| addendum | without 1e+13 | a_isoflop | 0.626 | [0.623, 0.957] | consistent with Kaplan | yes |
+| addendum | without 3e+13 | a_surface | 0.761 | [0.628, 0.962] | consistent with Kaplan | yes |
+| addendum | without 3e+13 | a_isoflop | 0.635 | [0.565, 0.935] | consistent with Kaplan | yes |
+| addendum | without 1e+14 | a_surface | 0.854 | [0.543, 0.972] | consistent with Kaplan | yes |
+| addendum | without 1e+14 | a_isoflop | 0.596 | [0.519, 0.931] | consistent with Kaplan | yes |
+| addendum | without 1e+14 | a_isoflop_local | 0.609 | [0.410, 1.064] | cannot distinguish | yes |
+| addendum | without 1e+12 | a_surface | 0.760 | [0.631, 0.948] | consistent with Kaplan | yes |
+| addendum | steps >= 2500 | a_surface | 0.757 | [0.258, 0.946] | cannot distinguish | yes |
+| addendum | steps >= 2500 | a_isoflop | 0.642 | [0.359, 0.899] | cannot distinguish | yes |
+| addendum | steps >= 2500 | a_isoflop_local | 0.609 | [0.505, 0.949] | consistent with Kaplan | yes |
+
+Robustness stated per method (pre-declared): every surface variant excludes 0.5; every IsoFLOP variant excludes 0.5.
+- Misspecification check (synthetic, short-run penalty kappa): kappa 0: bias +0.007, coverage 0.94; kappa 0.03: bias +0.014, coverage 0.95; kappa 0.06: bias +0.019, coverage 0.93; kappa 0.09: bias +0.024, coverage 0.93.
+
 ## What this does and does not show
 
-- At 2.5e4 to 2.5e6 non-embedding parameters on character-level text8, the compute-optimal model size grows faster with compute than Hoffmann's a of about 0.5, in the range Kaplan reported. This holds in every sensitivity variant for the surface fit.
+- At 2.5e4 to 2.5e6 non-embedding parameters on character-level text8, the compute-optimal model size grows faster with compute than Hoffmann's a of about 0.5; the estimate depends on the estimator and on which budgets enter, so it is reported as a range.
 - It does not show that Kaplan's allocation is right for large models. Scale, tokenization and data differ, and the shortest runs here are optimization-limited.
-- Paper values used for comparison are unverified until checked against the PDFs (docs/PAPER_EXTRACTION.csv).
+- Paper values were read from the PDFs and cross-checked (docs/PAPER_EXTRACTION.csv, docs/PAPER_VERIFICATION.md). Kaplan's same-definition (fixed-batch) value is 0.88; rule R3 uses 0.73 as frozen.

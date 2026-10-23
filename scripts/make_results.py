@@ -109,13 +109,47 @@ def main():
               f"- {f('test_n_models')} models. Test/validation loss ratio (geometric mean) {f('test_over_val_geomean', 4)}; "
               f"correlation of log test and log validation loss {f('test_val_log_corr', 4)}. Lowest test loss "
               f"{f('test_loss_min', 4)} nats/char (lowest validation {f('val_loss_min', 4)})."]
+    if "range_a_min" in F:
+        rt = pd.read_csv(T / "range_table.csv")
+        L += ["", "## Post-freeze addendum (docs/ADDENDUM.md, declared before the runs)", "",
+              f"- 1e14 seed noise, now measured with a second seed per cell: {pct('add_sd_1e14')} "
+              f"({f('add_df_1e14')} df).",
+              f"- Learning-rate check at 1e14 (6,128), same seed: verdict: {v('add_lr_verdict')}."]
+        for k in sorted(x for x in F if x.startswith("add_lr_x") and x.endswith("_gain")):
+            fac = k[len("add_lr_x"):-len("_gain")]
+            L.append(f"  - LR x{fac}: relative gain vs original {100 * v(k):+.2f}% (loss {f(f'add_lr_x{fac}_loss', 4)}; "
+                     f"original {f('add_lr_original_loss', 4)}).")
+        L.append("- Local IsoFLOP exponents between consecutive budgets: " + "; ".join(
+            f"{k.split('_')[1]} {k.split('_')[2]}→{k.split('_')[3]}: {f(k)}" for k in sorted(F) if k.startswith("c1_")) + ".")
+        L += ["", "## Range of estimates (headline)", "",
+              f"Across {f('range_n_rows')} estimates (surface, IsoFLOP, local IsoFLOP; all cells, each budget left out, "
+              f"cells with at least 2500 steps; original grid and grid + addendum), a ranges from {f('range_a_min')} to "
+              f"{f('range_a_max')}, with interval edges {f('range_lo_min')} to {f('range_hi_max')}. Large models "
+              "trained on few characters are optimisation-limited (surface RMS residual "
+              f"{pct('c4_original_rms')} vs largest cell-mean sd {pct('c4_original_sigma_cell_max')}).", "",
+              "| data | variant | method | a | 95% interval | R3 | 0.88 inside? |", "|---|---|---|---|---|---|---|"]
+        for _, r in rt.iterrows():
+            if pd.notna(r["point"]):
+                L.append(f"| {r['data']} | {r['variant']} | {r['method']} | {r['point']:.3f} | "
+                         + (f"[{r['lo']:.3f}, {r['hi']:.3f}]" if pd.notna(r["lo"]) else "n/a")
+                         + f" | {r['R3']} | {'yes' if r['contains_0.88'] else 'no'} |")
+        rob = {q: F.get(f"robust_excludes_0.5_{q}") for q in ("a_surface", "a_isoflop")}
+        L += ["", "Robustness stated per method (pre-declared): "
+              + ("every surface variant excludes 0.5; " if rob["a_surface"] else "not every surface variant excludes 0.5; ")
+              + ("every IsoFLOP variant excludes 0.5." if rob["a_isoflop"] else
+                 "not every IsoFLOP variant excludes 0.5, so the IsoFLOP result depends on which budgets enter.")]
+        ms = T / "misspec.csv"
+        if ms.exists():
+            L.append("- Misspecification check (synthetic, short-run penalty kappa): " + "; ".join(
+                f"kappa {r.kappa:g}: bias {r.bias:+.3f}, coverage {r.coverage:.2f}" for r in pd.read_csv(ms).itertuples()) + ".")
     L += ["", "## What this does and does not show", "",
           "- At 2.5e4 to 2.5e6 non-embedding parameters on character-level text8, the compute-optimal model size "
-          "grows faster with compute than Hoffmann's a of about 0.5, in the range Kaplan reported. This holds in "
-          "every sensitivity variant for the surface fit.",
+          "grows faster with compute than Hoffmann's a of about 0.5; the estimate depends on the estimator and on "
+          "which budgets enter, so it is reported as a range.",
           "- It does not show that Kaplan's allocation is right for large models. Scale, tokenization and data differ, "
           "and the shortest runs here are optimization-limited.",
-          "- Paper values used for comparison are unverified until checked against the PDFs (docs/PAPER_EXTRACTION.csv)."]
+          "- Paper values were read from the PDFs and cross-checked (docs/PAPER_EXTRACTION.csv, "
+          "docs/PAPER_VERIFICATION.md). Kaplan's same-definition (fixed-batch) value is 0.88; rule R3 uses 0.73 as frozen."]
     (ROOT / "docs" / "RESULTS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote docs/RESULTS.md")
 

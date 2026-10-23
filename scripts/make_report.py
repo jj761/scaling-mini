@@ -225,7 +225,12 @@ def build() -> Doc:
     d.h2("4.2 Compute-optimal allocation (RQ3)")
     d.p(f"Pre-registered headline (original grid): surface-frontier a = {iv('a_nonemb_exact')}, R3: "
         f"<b>{F['R3_a_nonemb_exact']}</b>; IsoFLOP a = {iv('a_isoflop')}, R3: <b>{F['R3_a_isoflop']}</b>; "
-        f"b = {iv('b_nonemb_exact')} (surface). Across all estimators, leave-one-budget-out and step-count variants, "
+        f"b = {iv('b_nonemb_exact')} (surface). With the addendum's second 10<super>14</super> seeds, the surface gives "
+        f"{F['rt_addendum_all_cells_a_surface']:.3f} [{F['rt_addendum_all_cells_a_surface_lo']:.3f}, "
+        f"{F['rt_addendum_all_cells_a_surface_hi']:.3f}] ({F['rt_addendum_all_cells_a_surface_R3']}) and IsoFLOP "
+        f"{F['rt_addendum_all_cells_a_isoflop']:.3f} [{F['rt_addendum_all_cells_a_isoflop_lo']:.3f}, "
+        f"{F['rt_addendum_all_cells_a_isoflop_hi']:.3f}] (<b>{F['rt_addendum_all_cells_a_isoflop_R3']}</b>). "
+        f"Across all estimators, leave-one-budget-out and step-count variants, "
         f"for the original grid and grid + addendum (Table 1), a ranges from {rng}, with intervals from "
         f"{F['range_lo_min']:.3f} to {F['range_hi_max']:.3f}.")
     rows = [["Data", "Variant", "Method", "a", "95% interval", "R3 (refs 0.73, 0.5)", "0.88 inside?"]]
@@ -250,7 +255,10 @@ def build() -> Doc:
         + ("Every surface variant excludes 0.5. " if rob["a_surface"] else
            "Not every surface variant excludes 0.5. ")
         + ("Every IsoFLOP variant excludes 0.5." if rob["a_isoflop"] else
-           "Not every IsoFLOP variant excludes 0.5, so the IsoFLOP result depends on which budgets are included."))
+           "Not every IsoFLOP variant excludes 0.5, so the IsoFLOP result depends on which budgets are included.")
+        + " With two seeds at 10<super>14</super>, the lowest 10<super>14</super> cell mean is the smallest size tested "
+          "there, (3,80): the parabola's vertex is still inside the tested range (rule R6 holds) but the minimum is only "
+          "weakly bracketed, and the local three-point parabola cannot locate it.")
     d.fig("figC2_leave_one_out", "Figure 3. a with one budget left out (95% intervals), original grid and grid + "
           "addendum. Dashed 0.73, dash-dot 0.88, dotted 0.5.")
     d.h2("4.4 Short runs are optimisation-limited")
@@ -302,7 +310,8 @@ def build() -> Doc:
         + "Because our compute is fixed-batch, the same-definition Kaplan reference is 0.88 (Kaplan et al. Figure 14), "
           "not only the usually quoted 0.73.")
     d.p("<b>Not supported.</b> That Kaplan's allocation holds for large models; that Chinchilla is wrong at its scale; "
-        "or any convention effect (R5). The IsoFLOP estimate is less certain and depends more on which budgets enter.")
+        "or any convention effect (R5). The IsoFLOP estimate is less certain and depends more on which budgets enter: "
+        f"with the addendum seeds its verdict is '{F['rt_addendum_all_cells_a_isoflop_R3']}'.")
     d.p("<b>Candidate explanations (not tested here).</b> Optimisation-limited short runs of large models; the "
         "learning-rate model's limited fit; the much smaller scale; character-level tokenisation; and non-embedding "
         "counting at small scale, which Pearce and Song and Porian identify as sources of large a.")
@@ -313,7 +322,10 @@ def build() -> Doc:
         f"The surface's RMS residual ({pc('c4_original_rms')}) exceeds the cell-mean noise, so surface bootstrap "
         "intervals assume a correct model and are likely too narrow.",
         "The IsoFLOP estimate depends on the 10<super>14</super> budget and on which budgets are included (Figure 3, "
-        "local exponents).",
+        "local exponents); with two seeds the 10<super>14</super> minimum is only weakly bracketed.",
+        "IsoFLOP intervals from the noise bootstrap are centred on the fitted surface rather than on the IsoFLOP point, "
+        "so for some variants the point sits near the interval's lower edge; their 'consistent with Kaplan' verdicts "
+        "should be read as 'cannot distinguish' when the point lies near 0.5.",
         f"The learning-rate model has R² = {F['pilot2_lr_r2']:.2f}, and 10<super>14</super> learning rates are "
         f"extrapolated; the one-cell check found: {F['add_lr_verdict']}.",
         f"Scale ({F['design_N_min']:,}–{F['design_N_max']:,} parameters), one corpus, one architecture, context "
@@ -327,7 +339,8 @@ def build() -> Doc:
     d.p(f"Under a pre-registered protocol, the compute-optimal model size of small character-level transformers grows "
         f"with compute with an exponent between {rng} across all estimators and variants. The pre-registered "
         f"surface estimate {iv('a_nonemb_exact')} is {F['R3_a_nonemb_exact']} under rule R3, and the IsoFLOP estimate "
-        f"{iv('a_isoflop')} is {F['R3_a_isoflop']}. Large models trained on few characters are optimisation-limited, "
+        f"{iv('a_isoflop')} is {F['R3_a_isoflop']} (with the addendum seeds: "
+        f"{F['rt_addendum_all_cells_a_isoflop_R3']}). Large models trained on few characters are optimisation-limited, "
         f"so these exponents describe this regime only.")
 
     # ---------------- 8 reproduction

@@ -34,6 +34,10 @@ def main() -> None:
     for s in ("train", "val", "test"):
         put(f"design_{s}_chars", meta["splits"][s]["n"], "data/tokens/splits.json")
     put("design_ctx", cfg.context, "config.yaml")
+    put("design_n_starts", cfg.fits.n_starts, "config.yaml")
+    put("design_boot_B", cfg.fits.bootstrap_resamples, "config.yaml")
+    put("add_boot_B", 1000, "docs/ADDENDUM.md (declared resamples for the addendum analyses)")
+    put("design_D_max_M", int(cfg.grid.D_max / 1e6), "config.yaml")
     put("design_tps", cfg.batch.tps_min, "config.yaml")
     put("design_n_sizes", len(cfg.model.sizes), "config.yaml")
     ps = [n_params(L, d, cfg.context, 27)["N_nonemb"] for L, d in cfg.model.sizes]
@@ -44,6 +48,12 @@ def main() -> None:
     put("design_attn_share_2x32", 3 * 2 * 2 * cfg.context * 32 / e, "src/scalemini/flops.py")
     put("design_attn_over_6N_2x32", 3 * 2 * 2 * cfg.context * 32 / (6 * ps[0]), "src/scalemini/flops.py")
     put("design_head_share_2x32", 3 * 2 * 27 * 32 / e, "src/scalemini/flops.py")
+    for L, dd in cfg.model.sizes:          # composition of the exact FLOP count per size (slides chart)
+        ex_ = fpt(L, dd, cfg.context, 27)
+        nn = n_params(L, dd, cfg.context, 27)["N_nonemb"]
+        put(f"design_comp_{L}x{dd}_weights", 6 * nn / ex_, "src/scalemini/flops.py")
+        put(f"design_comp_{L}x{dd}_attention", 3 * 2 * L * cfg.context * dd / ex_, "src/scalemini/flops.py")
+        put(f"design_comp_{L}x{dd}_head", 3 * 2 * 27 * dd / ex_, "src/scalemini/flops.py")
     grid = pd.read_csv(ROOT / "docs" / "GRID.csv")
     put("design_grid_runs", int((grid.kind == "grid").sum()), "docs/GRID.csv")
     put("design_slice_runs", int((grid.kind == "slice").sum()), "docs/GRID.csv")

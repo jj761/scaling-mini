@@ -79,10 +79,11 @@ def main() -> None:
           "independent human re-extraction. Two team members must still spot-check the values used on slides "
           "(docs/HUMAN_TODO.md).", "",
           f"Rows: {len(report)}. Pass 2 failures: {len(fails)}.", "",
-          "| id | quantity | value as printed | stated page(s) | pass 2 | pages where each token occurs |",
-          "|---|---|---|---|---|---|"]
+          "Human spot-check (docs/HUMAN_TODO.md item 2): each checker writes initials and date in their column.", "",
+          "| id | quantity | value as printed | stated page(s) | pass 2 | pages where each token occurs | checker 1 | checker 2 |",
+          "|---|---|---|---|---|---|---|---|"]
     for x in report:
-        md.append("| " + " | ".join(str(c).replace("|", "/") for c in x) + " |")
+        md.append("| " + " | ".join(str(c).replace("|", "/") for c in x) + " |  |  |")
     (ROOT / "docs" / "PAPER_VERIFICATION.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print(f"{len(report)} rows, {len(fails)} pass-2 failures")
     for x in fails:

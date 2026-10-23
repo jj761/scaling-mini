@@ -74,7 +74,8 @@ def load():
     F = json.loads((ROOT / "results" / "facts.json").read_text(encoding="utf-8"))["facts"]
     d = {"F": {k: v["value"] for k, v in F.items()}}
     for name in ("exponents", "budget_noise", "grid_cells", "isoflop_vertices", "sensitivity", "powerlaws",
-                 "surface_params", "convention_deltas", "frontier", "test_loss", "rq5_offset", "grid_runs", "runs"):
+                 "surface_params", "convention_deltas", "frontier", "test_loss", "rq5_offset", "grid_runs", "runs",
+                 "range_table", "leave_one_out", "local_exponents", "addendum_lr_check", "addendum_noise", "step_audit"):
         d[name] = pd.read_csv(T / f"{name}.csv")
     d["summary"] = json.loads((T / "summary.json").read_text(encoding="utf-8"))
     d["pilot2"] = json.loads((ROOT / "docs/pilot/lr_table.json").read_text(encoding="utf-8"))
@@ -84,6 +85,8 @@ def load():
     d["probe"] = json.loads(next((ROOT / "docs/calib").glob("*_probe.json")).read_text(encoding="utf-8"))
     d["grid_csv"] = pd.read_csv(ROOT / "docs" / "GRID.csv")
     d["papers"] = list(csv.DictReader((ROOT / "docs" / "PAPER_EXTRACTION.csv").open(encoding="utf-8")))
+    d["sheet"] = {r["id"]: r for r in d["papers"]}
+    d["misspec"] = pd.read_csv(T / "misspec.csv") if (T / "misspec.csv").exists() else None
     d["samples"] = parse_samples((ROOT / "results/samples/samples.md").read_text(encoding="utf-8"))
     d["config"] = (ROOT / "config.yaml").read_text(encoding="utf-8")
     d["changelog"] = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
@@ -261,6 +264,14 @@ def build(d):
         r = ex.loc[q]
         return f"{f3(r.point)} [{f3(r.headline_lo)}, {f3(r.headline_hi)}]"
 
+    def cite(rid):
+        r = d["sheet"][rid]
+        name = r["paper_id"].split("(")[0].split(" ", 1)[1].strip()
+        return f"{esc(r['value_as_printed'])} ({esc(name)}, p. {r['page']}, {esc(r['table_eq_fig'])})"
+
+    RNG = f"{F['range_a_min']:.3f} to {F['range_a_max']:.3f}"
+    ROB_S, ROB_I = F.get("robust_excludes_0.5_a_surface"), F.get("robust_excludes_0.5_a_isoflop")
+
     # ---------------- title page
     A(Spacer(1, 3.2 * cm))
     A(P("Scaling Laws in Miniature", "title"))
@@ -275,12 +286,15 @@ def build(d):
     A(sp(40))
     head = [["What", "Value"],
             ["Project", "B.Tech CSE Semester V minor project (Project-I), BIT Mesra"],
-            ["Repository", "scaling-mini/ (git). Tags: protocol-v1 (design frozen), results-v1 (results)"],
+            ["Repository", "scaling-mini/ (git). Tags: protocol-v1 (design frozen), results-v1 (results), "
+                           "addendum-v1 (post-freeze runs), submission"],
             ["Hardware", f"One laptop: {esc(d['calib']['cpu_model'])}, {d['calib']['physical_cores']} cores, CPU only"],
-            ["Runs", f"{len(d['runs'])} training runs in total "
-                     f"({F['n_grid_runs']} main-grid runs, 20 slice runs, the rest pilot and calibration studies)"],
-            ["Headline result", f"Compute-optimal model size grows as C^a with a = {iv('a_nonemb_exact')} "
-                                "(95% interval): closer to Kaplan's value (0.73) than to Hoffmann's (0.5)"],
+            ["Experiment", f"{F['n_grid_cells']} cells ({F['n_grid_runs']} runs with replicate seeds) + 20 slice runs; "
+                           f"7 post-freeze addendum runs; {len(d['runs'])} training runs in total including pilots"],
+            ["Headline result", f"Across every estimator and robustness variant, a (N_opt ~ C^a) ranges from {RNG}. "
+                                f"Pre-registered surface estimate {iv('a_nonemb_exact')}, rule R3: "
+                                f"'{F['R3_a_nonemb_exact']}'. Large models trained on few characters are "
+                                "optimisation-limited."],
             ["Status", "All computation complete and reproduced. Human items remain: see Chapter 16"]]
     A(table(head, widths=[1, 3.2]))
     A(sp(20))
@@ -320,30 +334,33 @@ def build(d):
           "(because C ≈ 6·N·D). If a is large (near 0.73), extra compute should mostly buy a bigger model. If a ≈ 0.5, "
           "model size and data should grow equally.", title="The two allocation exponents"))
     A(H2("1.3 The three papers and their disagreement"))
-    A(P("<b>Kaplan et al. (2020)</b>, OpenAI, 'Scaling Laws for Neural Language Models', found a ≈ 0.73: grow the "
-        "model much faster than the data. <b>Hoffmann et al. (2022)</b>, DeepMind, 'Training Compute-Optimal Large "
+    A(P("<b>Kaplan et al. (2020)</b>, OpenAI, 'Scaling Laws for Neural Language Models', found a ≈ 0.73 against "
+        "batch-adjusted compute (0.88 against ordinary fixed-batch compute): grow the model much faster than the data. <b>Hoffmann et al. (2022)</b>, DeepMind, 'Training Compute-Optimal Large "
         "Language Models' (the 'Chinchilla' paper), found a ≈ 0.5: grow both equally. Chinchilla showed that many "
         "existing large models were too big for the data they were trained on. <b>Porian et al. (2024)</b>, "
         "'Resolving Discrepancies in Compute-Optimal Scaling of Language Models', explained most of the gap: "
         "how the last layer's compute is counted, how long the learning-rate warmup is, and whether optimizer "
         "settings are tuned separately for each model size. A fourth paper, <b>Pearce and Song (2024)</b>, argued that "
         "counting parameters with or without the embedding layer also explains part of the gap."))
-    A(box("All numbers quoted from these papers in this project (for example 0.73, 0.5, 0.076) come from the "
-          "team's build plan and are <b>not yet verified against the PDFs</b>. Before any of them goes into the report "
-          "or slides, two team members must find each one in the paper and record the page, table or equation in "
-          "docs/PAPER_EXTRACTION.csv. This is listed as remaining team work in Chapter 16.", color=WARN,
-          title="Important caveat about paper numbers"))
+    A(box(f"Every paper number in this document was read from the arXiv PDFs (docs/papers/MANIFEST.csv) and is "
+          f"recorded with its page, section and table or equation in docs/PAPER_EXTRACTION.csv: 35 rows, all "
+          f"VERIFIED, cross-checked with a second PDF text engine (docs/PAPER_VERIFICATION.md). Important finding: "
+          f"Kaplan print two allocation exponents for the same points, {cite('K5')} against batch-adjusted compute and "
+          f"{cite('K6')} against fixed-batch compute. Our runs use a fixed batch, so 0.88 is the same-definition "
+          f"reference; the pre-registered rule R3 uses 0.73 and is kept as frozen. Two team members should still "
+          f"spot-check the values that appear on slides (Chapter 16).", title="Paper numbers: verified"))
     A(H2("1.4 What this project does"))
     A(P("We repeat the core experiment of these papers at a tiny scale that a laptop CPU can handle: models with "
-        "about 25 thousand to 2.5 million parameters, trained on a character-level text corpus called text8. We train "
-        f"{F['n_grid_runs']} models in the main experiment (plus 20 for supplementary 'slices'), fit the same kinds "
+        "about 25 thousand to 2.5 million parameters, trained on a character-level text corpus called text8. The main "
+        f"experiment has {F['n_grid_cells']} cells ({F['n_grid_runs']} runs with replicate seeds) plus 20 slice runs; "
+        "after the main results, 7 declared addendum runs tested the largest budget. We fit the same kinds "
         "of scaling laws the papers fit, measure the allocation exponent a with honest uncertainty intervals, and "
         "compare with the papers using decision rules that were written down before the main experiment ran."))
     A(H2("1.5 What we claim and what we do not claim"))
     A(bullets([
         "<b>We claim:</b> measured exponents with uncertainty intervals, produced under a protocol frozen before the "
         "main runs; a fair comparison that says what is and is not comparable; a test of whether counting conventions "
-        "change the answer; a from-scratch implementation that is checked by 84 automated tests.",
+        "change the answer; a from-scratch implementation checked by automated tests.",
         "<b>We do not claim:</b> a new scaling law; that our exponents apply to large models, to word-level text or "
         "to other datasets; anything beyond what the stated decision rules allow.",
         "<b>There is no algorithmic novelty.</b> This is a careful, controlled, small-scale replication. A difference "
@@ -441,9 +458,11 @@ def build(d):
     A(H2("2.12 Pre-registration: why the design was frozen"))
     A(P("If you choose your analysis after seeing your results, you can (even unintentionally) choose the analysis "
         "that gives the answer you like. To prevent this, the complete design and the decision rules were written in "
-        "PROTOCOL.md and frozen with the git tag <b>protocol-v1</b> before any main-experiment run existed. Every change "
-        "after that is logged in CHANGELOG.md. The one analysis added after seeing the results is clearly labelled "
-        "'post hoc'."))
+        "PROTOCOL.md and frozen with the git tag <b>protocol-v1</b> before any main-experiment run existed. However, "
+        "<b>no team predictions were recorded before the freeze</b>, so the project pre-registered its design and "
+        "decision rules but not its expected results. Every change after the freeze is logged in CHANGELOG.md; analyses "
+        "added after seeing the results are labelled 'post hoc', and the addendum experiment was declared in "
+        "docs/ADDENDUM.md and committed before it ran."))
     A(PageBreak())
 
     # ================= 3. Data
@@ -527,8 +546,9 @@ def build(d):
         "match exactly."))
     A(H2("5.2 Why this matters here, and the four conventions"))
     A(P("At large scale, attention and the output head are a small fraction of compute, so 6N is fine. At our scale "
-        "attention is up to 24% of the exact count (smallest model) and 6% for the largest. The output head is at most "
-        "2.6%, because V = 27 is tiny. This is why Porian's 'last-layer' correction, important for large vocabularies, "
+        "attention is up to 24% of the exact count (49,152 of 202,752 FLOPs per character for (2,32)), which is about "
+        "33% on top of 6N, falling to 6% of the exact count for the largest model. The output head is at most 2.6% of "
+        "the exact count, because V = 27 is tiny. This is why Porian's 'last-layer' correction, important for large vocabularies, "
         "has almost no counterpart here. For RQ4 we refit under four conventions: N axis in {non-embedding, total} × "
         "compute in {exact, 6N}. The headline is non-embedding N with exact FLOPs."))
     A(H2("5.3 The compute budgets and the grid"))
@@ -898,18 +918,19 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
     A(H2("11.4 RQ3: the compute-optimal allocation (headline)"))
     A(fig("fig4_allocation", "Figure 4. Compute-optimal N (left) and D (right) against compute, from the fitted surface "
           "(line, with the 95% interval of its slope in the legend) and the accepted IsoFLOP minima (squares), with "
-          "reference slopes from Kaplan and Hoffmann (unverified paper values)."))
+          "reference slopes: Kaplan 0.73 / 0.27 (Kaplan et al. Table 6, batch-adjusted compute) and Hoffmann 0.5 "
+          "(Hoffmann et al. Table 2)."))
     rows = [["Method", "a (N_opt ~ C^a)", "b (D_opt ~ C^b)", "Rule R3 verdict"],
             ["Parametric surface frontier (headline)", iv("a_nonemb_exact"), iv("b_nonemb_exact"),
              d["summary"]["R3"]["a_nonemb_exact"]],
             ["IsoFLOP (approach 2)", iv("a_isoflop"), iv("b_isoflop"), d["summary"]["R3"]["a_isoflop"]]]
     A(table(rows, widths=[2, 1.5, 1.5, 1.4]))
-    A(box(f"Both methods put a well above Hoffmann's 0.5 and in the region of Kaplan's 0.73: at this tiny, "
-          f"character-level scale, extra compute is best spent mostly on a bigger model. The surface estimate is "
-          f"{f3(ex.loc['a_nonemb_exact'].point)}; the IsoFLOP estimate is {f3(ex.loc['a_isoflop'].point)}. Under rule R3 "
-          f"both read 'consistent with Kaplan'. Be careful: the IsoFLOP interval's lower edge is "
-          f"{f3(ex.loc['a_isoflop'].headline_lo)}, essentially touching 0.5, so that verdict is marginal.",
-          title="Main finding"))
+    A(box(f"Across every estimator and robustness variant (Section 12.6), a ranges from {RNG}. The pre-registered "
+          f"surface estimate is {iv('a_nonemb_exact')}, R3 '{F['R3_a_nonemb_exact']}'; the IsoFLOP estimate is "
+          f"{iv('a_isoflop')}, R3 '{F['R3_a_isoflop']}', whose lower edge {f3(ex.loc['a_isoflop'].headline_lo)} essentially "
+          f"touches 0.5, so that verdict is marginal; with the addendum's second 10<super>14</super> seeds it becomes '{F['rt_addendum_all_cells_a_isoflop_R3']}'. Allocation is model-heavy at this scale, but the value depends on "
+          f"the estimator and on which budgets enter, and large models trained on few characters are "
+          f"optimisation-limited.", title="Main finding (a range, not a single number)"))
     A(H2("11.5 The fitted surface"))
     sp_ = d["surface_params"].set_index("convention").loc["nonemb_exact"]
     A(P(f"E = {sp_.E:.3f}, A = {sp_.A:.3g}, B = {sp_.B:.3g}, α = {iv('alpha')}, β = {iv('beta')}. The RMS log residual "
@@ -929,6 +950,9 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
         rows.append([names[r.convention], iv("a_" + r.convention),
                      f"{r.delta_a_point:+.3f} [{r.delta_lo:+.3f}, {r.delta_hi:+.3f}]", r.R4])
     A(table(rows, widths=[2, 1.5, 2, 1.4]))
+    dlo, dhi = cd.delta_a_point.min(), cd.delta_a_point.max()
+    A(P(f"<b>R4 detects shifts of {dlo:+.3f} to {dhi:+.3f} (intervals exclude 0), but rule R5 forbids interpreting "
+        "differences below 0.1, so no convention effect is claimed.</b>"))
     A(P("The paired bootstrap detects small shifts (each interval excludes zero), but every shift is below 0.03, far "
         "smaller than the uncertainty of a itself. Because R5 fails on single runs, rule R5 says differences below 0.1 "
         "are not interpreted. So <b>no practical convention effect is claimed at this scale</b>. This is expected: with "
@@ -945,7 +969,8 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
                      f"{r.E_offset:.2f}", r.R1])
     A(table(rows, widths=[1.6, 0.6, 0.9, 1, 1, 0.7, 1.6]))
     A(P(f"Loss against model size follows a power law with exponent {pl.loc['L_vs_N'].alpha_no_offset:.3f} "
-        "(no offset), close to Kaplan's reported ~0.076 (unverified). Loss against data is visibly curved, so a pure "
+        f"(no offset); Kaplan report {cite('K1')}, but for converged models on unlimited data, while ours is a slice at "
+        "fixed D, so the definitions differ. Loss against data is visibly curved, so a pure "
         "power law does not describe it; its no-offset exponent of "
         f"{pl.loc['L_vs_D'].alpha_no_offset:.3f} should be read with that caveat. Both slices span only about 1.2 to 1.4 "
         "decades, a narrow range."))
@@ -981,7 +1006,7 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
     A(P("Across all variants the surface estimate stays between 0.75 and 0.85 and its interval always excludes 0.5. "
         "Dropping the short runs improves the surface fit (RMS residual from about 1.8% to 1.5%), confirming that those "
         "runs were limited by optimisation, not only by data. The local-parabola IsoFLOP is noisier (wider intervals). "
-        "<b>Conclusion: the model-heavy allocation is not produced by a few cells.</b>"))
+        "The fuller leave-one-budget-out and step-count analysis is in Section 12.6."))
     A(H2("12.2 Why might a be larger than Chinchilla's here?"))
     A(P("The project can only identify reasons it varied; others remain candidates:"))
     A(bullets([
@@ -1021,18 +1046,78 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
         "10<super>14</super> FLOPs the best model writes recognisable phrases. All samples are in "
         "results/samples/samples.md and can be regenerated with python tasks.py samples."))
     A(H2("12.5 Comparison with the papers at a glance"))
-    A(fig("fig10_comparison", "Figure 10. Our a (95% intervals) beside the published values (unverified; different "
-          "scale, data and tokenizer).", 0.85))
-    rows = [["Quantity", "Ours", "Kaplan", "Hoffmann", "Comparable?"],
-            ["a (N_opt ~ C^a)", f"{f3(ex.loc['a_nonemb_exact'].point)} (surface), {f3(ex.loc['a_isoflop'].point)} (IsoFLOP)",
-             "≈0.73*", "≈0.46–0.50*", "Yes, with caveats"],
+    A(fig("fig10_comparison", "Figure 10. Our a (95% intervals) beside published values read from the PDFs "
+          "(Kaplan Figure 14 / Table 6, Porian Table 1, Hoffmann Table 2). Scale, data and tokenizer differ.", 0.95))
+    rows = [["Quantity", "Ours", "Paper value (verified, with location)", "Same definition?"],
+            ["a (N_opt ~ C^a)", f"{f3(ex.loc['a_nonemb_exact'].point)} (surface), {f3(ex.loc['a_isoflop'].point)} (IsoFLOP); "
+             f"range {RNG}", f"Kaplan {cite('K6')} (fixed batch); {cite('K5')} (C_min). Hoffmann {cite('H2')}",
+             "Kaplan 0.88: yes (fixed batch); others roughly"],
             ["b (D_opt ~ C^b)", f"{f3(ex.loc['b_nonemb_exact'].point)} (surface), {f3(ex.loc['b_isoflop'].point)} (IsoFLOP)",
-             "≈0.27*", "≈0.50–0.54*", "Yes, with caveats"],
-            ["α_N (pure power law in N)", f"{pl.loc['L_vs_N'].alpha_no_offset:.3f}", "≈0.076*", "–", "Roughly"],
-            ["α_D (pure power law in D)", f"{pl.loc['L_vs_D'].alpha_no_offset:.3f} (curved)", "≈0.095*", "–", "Roughly"],
-            ["E, A, B", "fitted", "–", "1.69, 406.4, 410.7*", "No (different units, data, scale)"]]
-    A(table(rows, widths=[1.4, 2, 0.8, 1.1, 1.4]))
-    A(P("* From the build plan; must be verified against the PDFs before use (docs/PAPER_EXTRACTION.csv).", "small"))
+             f"Kaplan {cite('K8')}; Hoffmann approach 3 {cite('H3')}", "roughly"],
+            ["α_N (pure power law in N)", f"{pl.loc['L_vs_N'].alpha_no_offset:.3f}", f"Kaplan {cite('K1')}",
+             "roughly (theirs converged)"],
+            ["α_D (pure power law in D)", f"{pl.loc['L_vs_D'].alpha_no_offset:.3f} (curved)", f"Kaplan {cite('K2')}",
+             "no (theirs early-stopped)"],
+            ["E, A, B", "fitted", f"Hoffmann {cite('H4')}", "no (units, data, scale)"]]
+    A(table(rows, widths=[1.2, 1.7, 3, 1.3], font=7.6))
+    A(PageBreak())
+
+    A(H2("12.6 Post-freeze addendum and the full range of estimates"))
+    A(P("After the main results, we wrote down in docs/ADDENDUM.md (committed before anything ran) two extra "
+        "experiments and exactly how each outcome would be worded: a second seed for every 10<super>14</super> cell, "
+        "so the noise there is measured instead of borrowed, and a learning-rate check at one 10<super>14</super> cell "
+        "(half and double the model's rate, same seed). All 7 runs finished; the frozen headline is unchanged and "
+        "addendum results are shown beside it (tag addendum-v1)."))
+    an = d["addendum_noise"]
+    a14 = an[(an.data == "addendum") & (an.C == 1e14)].iloc[0]
+    A(P(f"<b>Noise at 10<super>14</super>.</b> Measured seed sd {pct(a14.pooled_rel_sd)} with {int(a14.df)} degrees of "
+        f"freedom (previously borrowed from 3·10<super>13</super>)."))
+    lrc = d["addendum_lr_check"]
+    rows = [["Run (1e14, (6,128), seed 3026)", "Peak LR", "Val. loss", "Change vs original"]]
+    for r in lrc.itertuples():
+        rows.append([esc(r.run) if r.factor == 1 else f"LR × {r.factor:g}", f"{r.peak_lr:.2e}", f"{r.val_loss:.4f}",
+                     "–" if r.factor == 1 else f"{100 * r.rel_gain_vs_original:+.2f}% gain"])
+    A(table(rows, widths=[2.2, 1, 1, 1.4]))
+    A(P(f"<b>Learning-rate check.</b> Pre-declared rule: if an alternative beats the original by more than the "
+        f"10<super>14</super> seed sd, report an LR caveat. Verdict: <b>{esc(F['add_lr_verdict'])}</b>."))
+    loc = d["local_exponents"]
+    A(P("<b>Local exponents</b> between consecutive accepted IsoFLOP minima: " + "; ".join(
+        f"{r.data}: {r.C_from:.0e}→{r.C_to:.0e} = {r.local_a:.3f}" for r in loc.itertuples())
+        + ". The slope is not constant: it is steeper towards the largest budget, so any single exponent averages "
+          "over a changing local value. With two seeds, the lowest 10<super>14</super> cell mean is the smallest size "
+          "tested there, (3,80): the parabola vertex stays inside the range (R6 holds) but the minimum is only weakly "
+          "bracketed. IsoFLOP intervals from the noise bootstrap are centred on the fitted surface, so in some rows the "
+          "point sits near the interval's lower edge; read those 'consistent with Kaplan' verdicts cautiously."))
+    A(fig("figC1_local_exponents", "Figure C1. Local IsoFLOP exponent between consecutive budgets (original grid and "
+          "grid + addendum).", 0.8))
+    A(fig("figC2_leave_one_out", "Figure C2. a with one budget left out, with 95% intervals (wider of noise and "
+          "stratified-case bootstrap, 1000 resamples). Dashed 0.73, dash-dot 0.88, dotted 0.5."))
+    A(fig("figC3_step_audit", "Figure C3. Surface residual of every cell against its optimizer steps; cells left of "
+          "2,500 steps are under-predicted.", 0.75))
+    if d["misspec"] is not None:
+        mtxt = "; ".join(f"κ = {r.kappa:g}: bias {r.bias:+.3f}, coverage {r.coverage:.2f}" for r in d["misspec"].itertuples())
+        A(P(f"<b>Misspecification check.</b> Synthetic data from our fitted surface times a short-run penalty "
+            f"(1 + κ·max(0, ln(2500/steps))), 100 data sets each: {mtxt}. With κ = 0 the model is correctly specified; "
+            f"the surface's real RMS residual ({pct(F['c4_original_rms'])}) exceeds the cell-mean noise "
+            f"({pct(F['c4_original_sigma_cell_max'])}), so the real data are misspecified to some degree and surface "
+            f"intervals are likely too narrow."))
+    rt = d["range_table"]
+    rows = [["Data", "Variant", "Method", "a", "95% interval", "R3 (refs 0.73, 0.5)", "0.88 inside?"]]
+    for _, r in rt.iterrows():
+        if pd.notna(r["point"]):
+            rows.append([r["data"], esc(r["variant"]), r["method"].replace("a_", ""), f"{r['point']:.3f}",
+                         f"[{r['lo']:.3f}, {r['hi']:.3f}]" if pd.notna(r["lo"]) else "n/a", r["R3"],
+                         "yes" if r["contains_0.88"] else "no"])
+    A(table(rows, widths=[0.9, 1.3, 1.1, 0.6, 1.1, 1.7, 0.7], font=7.0))
+    scope = []
+    scope.append("every surface variant excludes 0.5" if ROB_S else "not every surface variant excludes 0.5")
+    scope.append("every IsoFLOP variant excludes 0.5" if ROB_I else
+                 "not every IsoFLOP variant excludes 0.5, so the IsoFLOP result depends on which budgets enter")
+    A(box(f"Across all {F['range_n_rows']} estimates, a ranges from {RNG} (interval edges {F['range_lo_min']:.3f} to "
+          f"{F['range_hi_max']:.3f}). By the pre-declared rule, robustness is stated per method: {scope[0]}; {scope[1]}.",
+          title="Range of estimates (headline)"))
+    A(fig("figC5_range", "Figure C5. Every estimate of a with its 95% interval (circles: original grid; squares: grid "
+          "+ addendum).", 1.0))
     A(PageBreak())
 
     # ================= 13. limitations
@@ -1040,17 +1125,22 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
     A(bullets([
         "Tiny scale: 2.5·10<super>4</super> to 2.5·10<super>6</super> non-embedding parameters, CPU only.",
         "One corpus (character-level Wikipedia text), one architecture, context 128, one tokenisation (characters).",
-        "The learning rate comes from a fitted model (R² 0.42), not tuned per cell.",
         "The batch size was fixed at 1,024 by a study whose preferred rule could not be satisfied; the fallback "
         "(minimax regret) was used and logged.",
         "Seed noise is large for short runs (up to about 2% per run); single runs fail R5. Averaging fixes this for the "
-        "fits, but 1e14 has only one seed per cell.",
-        "Short runs of large models are optimisation-limited; the Chinchilla surface misfits them (RMS ~1.8%).",
-        "IsoFLOP valleys are lopsided, so a parabola is an approximation; the IsoFLOP interval reaches down to 0.5.",
+        "fits; 1e14 has two seeds per cell only in the addendum.",
+        f"The surface fit's RMS residual ({pct(F['c4_original_rms'])}) exceeds the cell-mean noise "
+        f"({pct(F['c4_original_sigma_cell_max'])}): the surface is misspecified for the shortest runs, so surface bootstrap "
+        "intervals assume a correct model and are likely too narrow (Section 12.6, misspecification check).",
+        "The IsoFLOP estimate depends on the 10<super>14</super> budget and on which budgets are included (local "
+        "exponents and leave-one-out, Section 12.6); IsoFLOP valleys are lopsided, so a parabola is an approximation.",
+        f"The learning rate comes from a model with R² {F['pilot2_lr_r2']:.2f}, and 10<super>14</super> rates are "
+        f"extrapolated; the one-cell check at 10<super>14</super> found: {esc(F['add_lr_verdict'])}.",
+        "Text samples are single draws (one prompt, one seed per setting): illustrative only.",
         "Exponent intervals are wide (about ±0.15), so only large differences (Kaplan vs Hoffmann) can be addressed.",
         "Slices span only about 1.2 to 1.4 decades.",
         "No team predictions were recorded before the freeze.",
-        "Paper numbers are unverified until the team checks the PDFs; the text8 licence is unverified."]))
+        "The text8 source page states no licence; the team must decide the licence line (docs/HUMAN_TODO.md)."]))
 
     # ================= 14. reproduce
     A(H1("14. How to reproduce everything"))
@@ -1060,18 +1150,21 @@ python tasks.py check-numbers F  every number in file F must trace to facts.json
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 .venv\Scripts\python tasks.py setup
-.venv\Scripts\python tasks.py test              (84 tests; the slow T15 takes ~45 min with -m slow)
+.venv\Scripts\python tasks.py test              (all tests; the slow T15 takes ~45 min with -m slow)
 .venv\Scripts\python tasks.py data              (download text8, build token files)
 .venv\Scripts\python tasks.py analyze           (~25 min)
 .venv\Scripts\python scripts\sensitivity.py     (~8 min)
+.venv\Scripts\python scripts\addendum_analysis.py  (~1 h incl. the synthetic check)
+.venv\Scripts\python scripts\design_facts.py
 .venv\Scripts\python scripts\make_results.py
 .venv\Scripts\python scripts\make_comparison.py
-.venv\Scripts\python tasks.py check-numbers docs\RESULTS.md
+.venv\Scripts\python scripts\make_report.py; scripts\make_slides.py
+.venv\Scripts\python tasks.py check-numbers docs\REPORT.md  (and SLIDES.md, RESULTS.md, COMPARISON.md)
 
 Full rerun of the experiment: tasks.py calibrate; scripts\batch_study.py; scripts\pilot_v2.py;
 tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); tasks.py samples"""))
-    A(P("<b>Reproduction check already done:</b> a fresh clone of the repository re-ran the full analysis and the "
-        "sensitivity analysis from the committed run records only; all 10 result tables came out byte-identical."))
+    A(P("<b>Reproduction check:</b> a fresh clone with a new virtual environment re-ran the whole analysis chain from "
+        "the committed run records; the result is logged in docs/REPRO.md."))
 
     # ================= 15. files guide
     A(H1("15. Where to find everything"))
@@ -1086,7 +1179,14 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
              ["docs/PILOT_REPORT.md, PILOT_REPORT_v1.md, BATCH_STUDY.md", "The pilot studies"],
              ["docs/CALIBRATION.md", "Throughput measurements and the throttling note"],
              ["docs/WALKTHROUGH.md", "One paragraph per code module"],
-             ["docs/PAPER_EXTRACTION.csv", "Paper numbers to verify (all UNVERIFIED)"],
+             ["docs/PAPER_EXTRACTION.csv", "Every paper number with page and table/equation (35 rows, VERIFIED)"],
+             ["docs/PAPER_VERIFICATION.md", "Second-pass cross-check of the paper numbers"],
+             ["docs/papers/MANIFEST.csv", "arXiv versions, URLs and sha256 of the four PDFs"],
+             ["docs/ADDENDUM.md, ADDENDUM_GRID.csv", "Post-freeze addendum: declaration and results"],
+             ["docs/REPORT.pdf, REPORT.md", "The submission report (and its checkable text)"],
+             ["docs/SLIDES.pptx, SLIDES.md", "The presentation (and its checkable text)"],
+             ["docs/HUMAN_TODO.md", "What only the team can do"],
+             ["docs/AUDIT.md, REPRO.md", "Hostile-examiner audit and fresh-clone reproduction log"],
              ["docs/DONE.md", "Definition-of-done checklist with status"],
              ["docs/GRID.csv", "The 109 frozen runs"],
              ["results/facts_sheet.md", "Every reported number with its source"],
@@ -1103,14 +1203,14 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
     A(numbered([
         "<b>Supervisor approval and deadline.</b> Send the email in the build plan's Appendix C; record the reply in "
         "docs/SUPERVISOR.md.",
-        "<b>Verify every paper number.</b> Two members independently find each value in docs/PAPER_EXTRACTION.csv in "
-        "the PDF and record page, section, table or equation; then rerun python scripts/make_comparison.py. Pay special "
-        "attention to Kaplan's allocation exponent (0.73) and to how Porian report their reproduction of it.",
+        "<b>Spot-check the paper numbers.</b> All 35 were verified from the PDFs by the agent; two members must "
+        "independently check at least 10, including every value on the slides, in the PDFs and initial "
+        "docs/PAPER_VERIFICATION.md.",
         "<b>Sign PROTOCOL.md</b> (section 7). Any prediction written now must be dated and labelled post hoc.",
-        "<b>Check the text8 licence</b> and fill in the licence column of data/MANIFEST.csv.",
-        "<b>Write the report and slides yourselves</b> (build plan section 10). Put every file through "
-        "python tasks.py check-numbers FILE; aim for 0 untraced numbers.",
-        "<b>Disclose AI use</b> according to the department's policy (AI_USAGE.md lists what the coding agent produced).",
+        "<b>Decide the text8 licence line</b>: the source page states none (data/MANIFEST.csv).",
+        "<b>Review and own the report and slides</b> (docs/REPORT.pdf, docs/SLIDES.pptx): fill in names, complete the "
+        "AI-use statement, and re-run check-numbers after any edit.",
+        "<b>Finalise AI_USAGE.md</b> according to the department's policy: what the agent wrote, what the team reviewed.",
         "<b>Comprehension check and rehearsal</b>: each member explains the topics in Chapter 17 without notes; one "
         "rehearsal with an outside questioner."]))
     A(PageBreak())
@@ -1124,6 +1224,10 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
          "traceability of every number."),
         ("Why should exponents from such tiny models mean anything?", "They describe this regime only. We compare the "
          "form and rough size of exponents, never the fitted constants, and say so before any comparison."),
+        ("What is your headline result?", f"A range: a = {RNG} across every estimator and variant. The pre-registered "
+         f"surface estimate is {iv('a_nonemb_exact')} ('{F['R3_a_nonemb_exact']}' under R3); IsoFLOP is "
+         f"{iv('a_isoflop')}. Large models trained on few characters are optimisation-limited, so these numbers describe "
+         "this regime only."),
         ("Your a is closer to Kaplan. Does that mean Chinchilla was wrong?", "No. Our result is for "
          "character-level models with 10<super>4</super> to 10<super>6</super> parameters. Candidate reasons (scale, "
          "tokenization, optimisation-limited short runs, learning-rate tuning) are listed; only noise and conventions are "
@@ -1131,14 +1235,31 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
         ("How big is the noise and what can you resolve?", f"Per run {pct(F['sigma_seed'])} (upper bound "
          f"{pct(F['sigma_seed_upper95'])}); for the averaged cells at most {pct(F['sigma_cell_mean_max'])}. Intervals on a "
          "are about ±0.15, enough to separate 0.5 from 0.73 for the surface method, not small differences."),
+        ("Is your a an optimisation artefact?", f"Partly possible, and we say so. Cells with fewer than 2,500 steps sit "
+         f"above the fitted surface (residual RMS {pct(F['c4_original_rms'])} vs noise {pct(F['c4_original_sigma_cell_max'])}). "
+         "Removing them leaves a model-heavy surface estimate (Table in 12.6), and a synthetic test shows how a short-run "
+         "penalty of that size biases a and shrinks interval coverage. We cannot rule out an optimisation contribution."),
+        ("Why does IsoFLOP depend on 1e14?", "1e14 is the end point of the slope: local exponents get steeper towards it, "
+         "and removing it lowers the IsoFLOP estimate. The addendum's second seed at 1e14 measured its noise; the "
+         "estimates with and without it are reported side by side."),
+        ("Did you verify the paper numbers, and how?", "Yes. We downloaded the four arXiv PDFs (versions and sha256 in "
+         "docs/papers/MANIFEST.csv), recorded every value with page and table or equation, and cross-checked each with a "
+         "second PDF text engine: 35 rows, all verified. That is how we found Kaplan's two definitions, 0.73 against "
+         "batch-adjusted compute and 0.88 against fixed-batch compute; ours is fixed-batch."),
+        ("Why not tune the learning rate per cell?", f"Cost and noise: per-cell sweeps at 3 learning rates would triple the "
+         f"compute, and single-seed sweeps were too noisy (per-run noise up to ~2%) to pick reliably. We fitted one model "
+         f"over {F.get('pilot2_lr_cells', 13)} swept cells (R² {F['pilot2_lr_r2']:.2f}) and checked it at an unswept "
+         f"cell and, in the addendum, at 1e14: {esc(F['add_lr_verdict'])}."),
         ("Why did you change the build plan's batch rule?", "Pilot v1 showed batch size alone moved the loss 0.22 nats, "
          "7 times the noise, because the rule gave fewer steps to runs with more data. The batch study chose 1,024 by a "
          "stated rule; all of it was logged before the freeze."),
         ("Isn't changing the design after a pilot cheating?", "No: pilots exist to fix the design. Every change happened "
-         "before protocol-v1, with evidence in CHANGELOG.md. After the freeze nothing in the protocol changed; the only "
-         "addition (sensitivity) is labelled post hoc and does not alter the headline."),
-        ("Why exact FLOPs and not 6ND?", "At our scale attention adds up to 24% over 6N. We report both; the convention "
-         "changes a by less than 0.03."),
+         "before protocol-v1, with evidence in CHANGELOG.md. After the freeze nothing in the protocol changed; post-hoc "
+         "analyses are labelled as such, and the addendum was declared in writing before it ran. We did not record our "
+         "predictions before the freeze, and we say so."),
+        ("Why exact FLOPs and not 6ND?", "At our scale attention is up to 24% of the exact count and adds about 33% on "
+         "top of 6N for the smallest model; the head is at most 2.6%. We report both; the convention changes a by less "
+         "than 0.03, which R5 does not let us interpret."),
         ("Is your bootstrap valid with so few cells?", "The noise bootstrap uses the measured per-cell noise; the case "
          "bootstrap is a cross-check; the wider is reported. On synthetic data the 95% intervals covered the truth 94% "
          "of the time (test T15)."),
@@ -1149,11 +1270,12 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
          "validation slice; the test split was unlocked once, after the analysis, and agrees with validation."),
         ("Why not read losses off one long run's checkpoints?", "The cosine schedule depends on the run's length; a "
          "checkpoint of a longer run is not a properly finished shorter run. Every cell is its own full run."),
-        ("How do you know the code is correct?", "84 automated tests, including a causal-mask test, exact parameter "
+        ("How do you know the code is correct?", "Automated tests (all passing), including a causal-mask test, exact parameter "
          "and FLOP counts, bit-identical resume, determinism, attention against a hand-written version, fit recovery "
          "on synthetic data, and mutation checks showing key tests fail on broken code."),
-        ("Why did 1e14 get only one seed?", "Its runs are long and therefore much less noisy; it borrows the 3e13 noise "
-         "estimate, which is conservative. The sensitivity analysis without 1e14 gives the same conclusion."),
+        ("Why did 1e14 get only one seed?", "In the frozen grid, to save compute: long runs are less noisy and it borrowed "
+         "the 3e13 noise estimate. The addendum added a second seed to every 1e14 cell, so its noise is now measured; "
+         "both analyses are reported."),
         ("What is E?", "A fitted offset in this range, not the entropy of English. Here it is weakly identified: "
          "dropping it barely changes the fit."),
         ("Was AI used?", "Yes, a coding agent wrote much of the code, under tests. Say exactly what AI_USAGE.md says and "
@@ -1168,7 +1290,8 @@ tasks.py design; tasks.py run; tasks.py final-test (needs docs\TEST_UNLOCKED); t
         "Explain why pilot v1 failed and how the batch study fixed it.",
         "Explain why replicate seeds were needed and how cell means and their noise are computed.",
         "Explain the noise bootstrap and why the wider interval is reported.",
-        "State the headline result with its interval and the R3 wording, and one limitation.",
+        "State the headline range, the pre-registered surface estimate with its R3 wording, and one limitation.",
+        "Explain why Kaplan's 0.88 (not only 0.73) is the same-definition comparison for our design.",
         "Explain why the test split agrees with validation and why it was opened only once."]))
     A(PageBreak())
 

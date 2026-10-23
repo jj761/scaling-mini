@@ -26,6 +26,7 @@ def candidates(value) -> set[str]:
     for d in range(0, 6):
         out.add(f"{v:.{d}f}")
         out.add(f"{100 * v:.{d}f}%")
+        out.add(f"{100 * v:.{d}f}")          # a percentage printed without its sign (chart data labels)
     for s in range(1, 5):
         out.add(f"{v:.{s}g}")
         out.add(f"{v:.{s}e}".replace("e+0", "e").replace("e-0", "e-").replace("e+", "e"))
@@ -59,10 +60,13 @@ def main():
             for col in ("value_as_printed", "location"):
                 allow |= {m.group(0) for m in NUM.finditer(row.get(col) or "")}
     bad = []
+    size_label = re.compile(r"\(\d+,\s?\d+\)")     # model sizes such as (6,128) are labels, not numbers
     for i, line in enumerate(a.report.read_text(encoding="utf-8").splitlines(), 1):
+        line = size_label.sub("(L,d)", line)
+        line = re.sub(r"^(#+\s*)(?:[A-Z]\.|\d+(?:\.\d+)*\.?)\s", r"\1", line)   # heading numbers, e.g. '## 4.3 '
         for m in NUM.finditer(line):
             tok = m.group(0).lstrip("+")
-            if tok in ok or tok in allow or tok.lstrip("-") in ok:
+            if tok in ok or tok in allow or tok.lstrip("-") in ok or "-" + tok in ok:
                 continue
             bad.append((i, tok, line.strip()[:100]))
     for i, tok, ctx in bad:

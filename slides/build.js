@@ -29,7 +29,18 @@ pres.defineSlideMaster({
   slideNumber: { x: 9.2, y: 5.25, w: 0.5, h: 0.25, fontFace: BODY, fontSize: 9, color: GREY },
   objects: [
     { text: { text: "Scaling Laws in Miniature", options: { x: 0.5, y: 5.25, w: 4, h: 0.25, fontFace: BODY, fontSize: 9, color: GREY, margin: 0 } } },
-    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9.0, h: 0.8, fontFace: HEAD, fontSize: 24, bold: true, color: INK, valign: "middle", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9.0, h: 0.8, fontFace: HEAD, fontSize: 22, bold: true, color: INK, valign: "middle", align: "left", margin: 0 }, text: "" } },
+  ],
+});
+
+pres.defineSlideMaster({
+  title: "CONTENT_DARK",
+  background: { color: INK },
+  margin: [0.5, 0.5, 0.5, 0.5],
+  slideNumber: { x: 9.2, y: 5.25, w: 0.5, h: 0.25, fontFace: BODY, fontSize: 9, color: "9FB7B9" },
+  objects: [
+    { text: { text: "Scaling Laws in Miniature", options: { x: 0.5, y: 5.25, w: 4, h: 0.25, fontFace: BODY, fontSize: 9, color: "9FB7B9", margin: 0 } } },
+    { placeholder: { options: { name: "title", type: "title", x: 0.5, y: 0.3, w: 9.0, h: 0.8, fontFace: HEAD, fontSize: 22, bold: true, color: WHITE, valign: "middle", align: "left", margin: 0 }, text: "" } },
   ],
 });
 
@@ -57,9 +68,8 @@ for (const s of C.slides) {
     continue;
   }
   const dark = s.section === "Conclusion";
-  const sl = newSlide("CONTENT", s.section);
-  if (dark) sl.background = { color: INK };
-  sl.addText(s.title, { placeholder: "title", color: dark ? WHITE : INK });
+  const sl = newSlide(dark ? "CONTENT_DARK" : "CONTENT", s.section);
+  sl.addText(s.title, { placeholder: "title" });
   const txt = dark ? WHITE : INK;
 
   if (s.layout === "STATS") {
@@ -84,12 +94,13 @@ for (const s of C.slides) {
     const stacked = ch.type === "stackedbar";
     sl.addChart(pres.charts.BAR, data, {
       x: 0.5, y: 1.25, w: 5.5, h: 3.5, barDir: "col", barGrouping: stacked ? "stacked" : "clustered",
-      chartColors: [TEAL, AMBER, GREY], showTitle: true, title: ch.title, titleFontSize: 12, titleColor: INK, titleFontFace: BODY,
+      chartColors: stacked ? [TEAL, AMBER, GREY] : [TEAL], showTitle: true, title: ch.title, titleFontSize: 12, titleColor: INK, titleFontFace: BODY,
       showLegend: stacked, legendPos: "b", legendFontSize: 10, legendFontFace: BODY,
-      showValue: true, dataLabelPosition: stacked ? "ctr" : "outEnd", dataLabelFontSize: 9, dataLabelColor: stacked ? WHITE : INK, dataLabelFontFace: BODY,
+      showValue: !stacked, dataLabelFormatCode: ch.fmt || "0.00", dataLabelPosition: stacked ? "ctr" : "outEnd", dataLabelFontSize: 9, dataLabelColor: stacked ? WHITE : INK, dataLabelFontFace: BODY,
       catAxisLabelColor: GREY, valAxisLabelColor: GREY, catAxisLabelFontSize: 10, valAxisLabelFontSize: 9, catAxisLabelFontFace: BODY, valAxisLabelFontFace: BODY,
       valGridLine: { color: "DDE3E6", size: 0.5 }, catGridLine: { style: "none" },
       valAxisMinVal: ch.type === "bar" && Math.min(...ch.series[0][1]) > 1 ? Math.floor(Math.min(...ch.series[0][1]) * 10) / 10 - 0.1 : undefined,
+      valAxisMaxVal: stacked ? 100 : undefined, valAxisLabelFormatCode: ch.axisFmt || "General",
     });
     sl.addText(bullets(s.side, 14), { x: 6.3, y: 1.35, w: 3.2, h: 3.4, isTextBox: true, margin: 0, valign: "top" });
   } else if (s.layout === "IMAGE") {
@@ -103,7 +114,9 @@ for (const s of C.slides) {
     const rows = s.rows.map((r, i) => r.map((c) => ({ text: String(c), options: i === 0
       ? { bold: true, color: WHITE, fill: { color: TEAL }, fontSize: 10, fontFace: BODY }
       : { color: INK, fill: { color: i % 2 ? WHITE : TINT }, fontSize: 9.5, fontFace: BODY } })));
-    sl.addTable(rows, { x: 0.5, y: 1.15, w: 9.0, rowH: 0.24, border: { type: "solid", pt: 0.5, color: "D5DDE0" }, margin: 0.03, valign: "middle" });
+    const fs = s.fontSize || 9.5;
+    rows.forEach((r, i) => r.forEach((c) => { c.options.fontSize = i === 0 ? fs + 0.5 : fs; }));
+    sl.addTable(rows, { x: 0.5, y: 1.15, w: 9.0, colW: s.colW, rowH: s.rowH || 0.24, border: { type: "solid", pt: 0.5, color: "D5DDE0" }, margin: 0.03, valign: "middle" });
     note(sl, s.note, 4.65);
   }
 }

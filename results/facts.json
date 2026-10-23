@@ -1106,6 +1106,1861 @@
    "fmt": ".4f",
    "source_file": "results/tables/test_loss.csv",
    "locator": "all rows"
+  },
+  "add_sd_1e14": {
+   "key": "add_sd_1e14",
+   "value": 0.005114813022238147,
+   "fmt": ".3f",
+   "source_file": "results/tables/addendum_noise.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_df_1e14": {
+   "key": "add_df_1e14",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "results/tables/addendum_noise.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_lr_verdict": {
+   "key": "add_lr_verdict",
+   "value": "no evidence the LR is off at 1e14 (one cell tested)",
+   "fmt": "s",
+   "source_file": "results/tables/addendum_lr_check.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_lr_n_check_runs": {
+   "key": "add_lr_n_check_runs",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/addendum_lr_check.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_lr_x0.5_gain": {
+   "key": "add_lr_x0.5_gain",
+   "value": -0.019937370556569738,
+   "fmt": ".3f",
+   "source_file": "results/tables/addendum_lr_check.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_lr_x0.5_loss": {
+   "key": "add_lr_x0.5_loss",
+   "value": 1.3255312964663528,
+   "fmt": ".3f",
+   "source_file": "results/tables/addendum_lr_check.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_lr_x2_gain": {
+   "key": "add_lr_x2_gain",
+   "value": -0.00905898288663589,
+   "fmt": ".3f",
+   "source_file": "results/tables/addendum_lr_check.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_lr_x2_loss": {
+   "key": "add_lr_x2_loss",
+   "value": 1.311393523179624,
+   "fmt": ".3f",
+   "source_file": "results/tables/addendum_lr_check.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "add_lr_original_loss": {
+   "key": "add_lr_original_loss",
+   "value": 1.2996202852563619,
+   "fmt": ".3f",
+   "source_file": "results/tables/addendum_lr_check.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c1_original_3e+12_1e+13": {
+   "key": "c1_original_3e+12_1e+13",
+   "value": 0.5667559212302354,
+   "fmt": ".3f",
+   "source_file": "results/tables/local_exponents.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c1_original_1e+13_3e+13": {
+   "key": "c1_original_1e+13_3e+13",
+   "value": 0.6280317372137183,
+   "fmt": ".3f",
+   "source_file": "results/tables/local_exponents.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c1_original_3e+13_1e+14": {
+   "key": "c1_original_3e+13_1e+14",
+   "value": 0.7892385692584548,
+   "fmt": ".3f",
+   "source_file": "results/tables/local_exponents.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_original_rms": {
+   "key": "c4_original_rms",
+   "value": 0.018332588547849193,
+   "fmt": ".3f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_original_sigma_cell_max": {
+   "key": "c4_original_sigma_cell_max",
+   "value": 0.00852357057549579,
+   "fmt": ".3f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c1_addendum_3e+12_1e+13": {
+   "key": "c1_addendum_3e+12_1e+13",
+   "value": 0.5667559212302354,
+   "fmt": ".3f",
+   "source_file": "results/tables/local_exponents.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c1_addendum_1e+13_3e+13": {
+   "key": "c1_addendum_1e+13_3e+13",
+   "value": 0.6280317372137183,
+   "fmt": ".3f",
+   "source_file": "results/tables/local_exponents.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c1_addendum_3e+13_1e+14": {
+   "key": "c1_addendum_3e+13_1e+14",
+   "value": 0.697444450219729,
+   "fmt": ".3f",
+   "source_file": "results/tables/local_exponents.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_addendum_rms": {
+   "key": "c4_addendum_rms",
+   "value": 0.01810080324374564,
+   "fmt": ".3f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_addendum_sigma_cell_max": {
+   "key": "c4_addendum_sigma_cell_max",
+   "value": 0.00852357057549579,
+   "fmt": ".3f",
+   "source_file": "results/tables/step_audit.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "range_a_min": {
+   "key": "range_a_min",
+   "value": 0.5955259144885491,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "range_a_max": {
+   "key": "range_a_max",
+   "value": 0.9109098806196811,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "range_lo_min": {
+   "key": "range_lo_min",
+   "value": 0.23036818203051526,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "range_hi_max": {
+   "key": "range_hi_max",
+   "value": 1.1962885650448025,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "range_n_rows": {
+   "key": "range_n_rows",
+   "value": 35,
+   "fmt": ".0f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_surface": {
+   "key": "rt_original_all_cells_a_surface",
+   "value": 0.8317970437018772,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_surface_lo": {
+   "key": "rt_original_all_cells_a_surface_lo",
+   "value": 0.6356367654246119,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_surface_hi": {
+   "key": "rt_original_all_cells_a_surface_hi",
+   "value": 0.9584927971845512,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_surface_R3": {
+   "key": "rt_original_all_cells_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop": {
+   "key": "rt_original_all_cells_a_isoflop",
+   "value": 0.6592760539221677,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop_lo": {
+   "key": "rt_original_all_cells_a_isoflop_lo",
+   "value": 0.5015346120197547,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop_hi": {
+   "key": "rt_original_all_cells_a_isoflop_hi",
+   "value": 0.86867733767207,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop_R3": {
+   "key": "rt_original_all_cells_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop_local": {
+   "key": "rt_original_all_cells_a_isoflop_local",
+   "value": 0.771704208363669,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop_local_lo": {
+   "key": "rt_original_all_cells_a_isoflop_local_lo",
+   "value": 0.42789159708083657,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop_local_hi": {
+   "key": "rt_original_all_cells_a_isoflop_local_hi",
+   "value": 1.0980972157654685,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_all_cells_a_isoflop_local_R3": {
+   "key": "rt_original_all_cells_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_surface": {
+   "key": "rt_original_without_3e12_a_surface",
+   "value": 0.8600529471582969,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_surface_lo": {
+   "key": "rt_original_without_3e12_a_surface_lo",
+   "value": 0.5365904770609601,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_surface_hi": {
+   "key": "rt_original_without_3e12_a_surface_hi",
+   "value": 0.9696414743371603,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_surface_R3": {
+   "key": "rt_original_without_3e12_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop": {
+   "key": "rt_original_without_3e12_a_isoflop",
+   "value": 0.7135493369458122,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop_lo": {
+   "key": "rt_original_without_3e12_a_isoflop_lo",
+   "value": 0.4041277698640603,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop_hi": {
+   "key": "rt_original_without_3e12_a_isoflop_hi",
+   "value": 1.0173693175379956,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop_R3": {
+   "key": "rt_original_without_3e12_a_isoflop_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop_local": {
+   "key": "rt_original_without_3e12_a_isoflop_local",
+   "value": 0.8357863846909432,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop_local_lo": {
+   "key": "rt_original_without_3e12_a_isoflop_local_lo",
+   "value": 0.338721858281893,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop_local_hi": {
+   "key": "rt_original_without_3e12_a_isoflop_local_hi",
+   "value": 1.1962885650448025,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e12_a_isoflop_local_R3": {
+   "key": "rt_original_without_3e12_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_surface": {
+   "key": "rt_original_without_1e13_a_surface",
+   "value": 0.9109098806196811,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_surface_lo": {
+   "key": "rt_original_without_1e13_a_surface_lo",
+   "value": 0.58214563477823,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_surface_hi": {
+   "key": "rt_original_without_1e13_a_surface_hi",
+   "value": 0.9701430010722264,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_surface_R3": {
+   "key": "rt_original_without_1e13_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop": {
+   "key": "rt_original_without_1e13_a_isoflop",
+   "value": 0.6535309892112232,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop_lo": {
+   "key": "rt_original_without_1e13_a_isoflop_lo",
+   "value": 0.6247928695937067,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop_hi": {
+   "key": "rt_original_without_1e13_a_isoflop_hi",
+   "value": 0.9583844825533264,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop_R3": {
+   "key": "rt_original_without_1e13_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop_local": {
+   "key": "rt_original_without_1e13_a_isoflop_local",
+   "value": 0.7775095297529322,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop_local_lo": {
+   "key": "rt_original_without_1e13_a_isoflop_local_lo",
+   "value": 0.6036017864898163,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop_local_hi": {
+   "key": "rt_original_without_1e13_a_isoflop_local_hi",
+   "value": 0.9549591145993309,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e13_a_isoflop_local_R3": {
+   "key": "rt_original_without_1e13_a_isoflop_local_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_surface": {
+   "key": "rt_original_without_3e13_a_surface",
+   "value": 0.7715400587032227,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_surface_lo": {
+   "key": "rt_original_without_3e13_a_surface_lo",
+   "value": 0.6263381094746843,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_surface_hi": {
+   "key": "rt_original_without_3e13_a_surface_hi",
+   "value": 0.9618098855462287,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_surface_R3": {
+   "key": "rt_original_without_3e13_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop": {
+   "key": "rt_original_without_3e13_a_isoflop",
+   "value": 0.668980745847075,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop_lo": {
+   "key": "rt_original_without_3e13_a_isoflop_lo",
+   "value": 0.5842658238075921,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop_hi": {
+   "key": "rt_original_without_3e13_a_isoflop_hi",
+   "value": 0.9501543720096367,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop_R3": {
+   "key": "rt_original_without_3e13_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop_local": {
+   "key": "rt_original_without_3e13_a_isoflop_local",
+   "value": 0.8072385987915012,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop_local_lo": {
+   "key": "rt_original_without_3e13_a_isoflop_local_lo",
+   "value": 0.5116982692951506,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop_local_hi": {
+   "key": "rt_original_without_3e13_a_isoflop_local_hi",
+   "value": 0.9436271584091266,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_3e13_a_isoflop_local_R3": {
+   "key": "rt_original_without_3e13_a_isoflop_local_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_surface": {
+   "key": "rt_original_without_1e14_a_surface",
+   "value": 0.8537812103318042,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_surface_lo": {
+   "key": "rt_original_without_1e14_a_surface_lo",
+   "value": 0.5430302638202534,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_surface_hi": {
+   "key": "rt_original_without_1e14_a_surface_hi",
+   "value": 0.9720680971664885,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_surface_R3": {
+   "key": "rt_original_without_1e14_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop": {
+   "key": "rt_original_without_1e14_a_isoflop",
+   "value": 0.5955259144885491,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop_lo": {
+   "key": "rt_original_without_1e14_a_isoflop_lo",
+   "value": 0.5185809277443261,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop_hi": {
+   "key": "rt_original_without_1e14_a_isoflop_hi",
+   "value": 0.9305234864907833,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop_R3": {
+   "key": "rt_original_without_1e14_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop_local": {
+   "key": "rt_original_without_1e14_a_isoflop_local",
+   "value": 0.6086807702077905,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop_local_lo": {
+   "key": "rt_original_without_1e14_a_isoflop_local_lo",
+   "value": 0.4097957641249255,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop_local_hi": {
+   "key": "rt_original_without_1e14_a_isoflop_local_hi",
+   "value": 1.0639889158004718,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e14_a_isoflop_local_R3": {
+   "key": "rt_original_without_1e14_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e12_a_surface": {
+   "key": "rt_original_without_1e12_a_surface",
+   "value": 0.7491275267404768,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e12_a_surface_lo": {
+   "key": "rt_original_without_1e12_a_surface_lo",
+   "value": 0.6376121517008282,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e12_a_surface_hi": {
+   "key": "rt_original_without_1e12_a_surface_hi",
+   "value": 0.9555202371506947,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_without_1e12_a_surface_R3": {
+   "key": "rt_original_without_1e12_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_surface": {
+   "key": "rt_original_steps_ge_2500_a_surface",
+   "value": 0.771113688317611,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_surface_lo": {
+   "key": "rt_original_steps_ge_2500_a_surface_lo",
+   "value": 0.23036818203051526,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_surface_hi": {
+   "key": "rt_original_steps_ge_2500_a_surface_hi",
+   "value": 0.9516759303009604,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_surface_R3": {
+   "key": "rt_original_steps_ge_2500_a_surface_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop": {
+   "key": "rt_original_steps_ge_2500_a_isoflop",
+   "value": 0.6904811210516755,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop_lo": {
+   "key": "rt_original_steps_ge_2500_a_isoflop_lo",
+   "value": 0.4118336872875566,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop_hi": {
+   "key": "rt_original_steps_ge_2500_a_isoflop_hi",
+   "value": 0.982547134688912,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop_R3": {
+   "key": "rt_original_steps_ge_2500_a_isoflop_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop_local": {
+   "key": "rt_original_steps_ge_2500_a_isoflop_local",
+   "value": 0.771704208363669,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop_local_lo": {
+   "key": "rt_original_steps_ge_2500_a_isoflop_local_lo",
+   "value": 0.526301796080599,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop_local_hi": {
+   "key": "rt_original_steps_ge_2500_a_isoflop_local_hi",
+   "value": 0.9571723965743575,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_original_steps_ge_2500_a_isoflop_local_R3": {
+   "key": "rt_original_steps_ge_2500_a_isoflop_local_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_surface": {
+   "key": "rt_addendum_all_cells_a_surface",
+   "value": 0.8160370841857404,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_surface_lo": {
+   "key": "rt_addendum_all_cells_a_surface_lo",
+   "value": 0.6322720384343313,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_surface_hi": {
+   "key": "rt_addendum_all_cells_a_surface_hi",
+   "value": 0.9594123855150808,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_surface_R3": {
+   "key": "rt_addendum_all_cells_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop": {
+   "key": "rt_addendum_all_cells_a_isoflop",
+   "value": 0.6305758100913513,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop_lo": {
+   "key": "rt_addendum_all_cells_a_isoflop_lo",
+   "value": 0.4403030778898394,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop_hi": {
+   "key": "rt_addendum_all_cells_a_isoflop_hi",
+   "value": 0.8381357087561564,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop_R3": {
+   "key": "rt_addendum_all_cells_a_isoflop_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop_local": {
+   "key": "rt_addendum_all_cells_a_isoflop_local",
+   "value": 0.6086807702077905,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop_local_lo": {
+   "key": "rt_addendum_all_cells_a_isoflop_local_lo",
+   "value": 0.4204289395600887,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop_local_hi": {
+   "key": "rt_addendum_all_cells_a_isoflop_local_hi",
+   "value": 1.0847053593976799,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_all_cells_a_isoflop_local_R3": {
+   "key": "rt_addendum_all_cells_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_surface": {
+   "key": "rt_addendum_without_3e12_a_surface",
+   "value": 0.863051604534941,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_surface_lo": {
+   "key": "rt_addendum_without_3e12_a_surface_lo",
+   "value": 0.520425990964922,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_surface_hi": {
+   "key": "rt_addendum_without_3e12_a_surface_hi",
+   "value": 0.9665856456952648,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_surface_R3": {
+   "key": "rt_addendum_without_3e12_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_isoflop": {
+   "key": "rt_addendum_without_3e12_a_isoflop",
+   "value": 0.6648540513295335,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_isoflop_lo": {
+   "key": "rt_addendum_without_3e12_a_isoflop_lo",
+   "value": 0.3464993838784265,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_isoflop_hi": {
+   "key": "rt_addendum_without_3e12_a_isoflop_hi",
+   "value": 0.9209352071122323,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_isoflop_R3": {
+   "key": "rt_addendum_without_3e12_a_isoflop_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_isoflop_local_lo": {
+   "key": "rt_addendum_without_3e12_a_isoflop_local_lo",
+   "value": 0.3289127352741814,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_isoflop_local_hi": {
+   "key": "rt_addendum_without_3e12_a_isoflop_local_hi",
+   "value": 1.2179554864686792,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e12_a_isoflop_local_R3": {
+   "key": "rt_addendum_without_3e12_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_surface": {
+   "key": "rt_addendum_without_1e13_a_surface",
+   "value": 0.901825650611111,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_surface_lo": {
+   "key": "rt_addendum_without_1e13_a_surface_lo",
+   "value": 0.5852994561253946,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_surface_hi": {
+   "key": "rt_addendum_without_1e13_a_surface_hi",
+   "value": 0.9682349843707051,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_surface_R3": {
+   "key": "rt_addendum_without_1e13_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_isoflop": {
+   "key": "rt_addendum_without_1e13_a_isoflop",
+   "value": 0.626199346033909,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_isoflop_lo": {
+   "key": "rt_addendum_without_1e13_a_isoflop_lo",
+   "value": 0.6225102622695062,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_isoflop_hi": {
+   "key": "rt_addendum_without_1e13_a_isoflop_hi",
+   "value": 0.9566336714782935,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_isoflop_R3": {
+   "key": "rt_addendum_without_1e13_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_isoflop_local_lo": {
+   "key": "rt_addendum_without_1e13_a_isoflop_local_lo",
+   "value": 0.6017867172645893,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_isoflop_local_hi": {
+   "key": "rt_addendum_without_1e13_a_isoflop_local_hi",
+   "value": 0.9583580091289099,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e13_a_isoflop_local_R3": {
+   "key": "rt_addendum_without_1e13_a_isoflop_local_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_surface": {
+   "key": "rt_addendum_without_3e13_a_surface",
+   "value": 0.7607470739338201,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_surface_lo": {
+   "key": "rt_addendum_without_3e13_a_surface_lo",
+   "value": 0.6281905917626359,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_surface_hi": {
+   "key": "rt_addendum_without_3e13_a_surface_hi",
+   "value": 0.9624571529565566,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_surface_R3": {
+   "key": "rt_addendum_without_3e13_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_isoflop": {
+   "key": "rt_addendum_without_3e13_a_isoflop",
+   "value": 0.6352746873509967,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_isoflop_lo": {
+   "key": "rt_addendum_without_3e13_a_isoflop_lo",
+   "value": 0.5652061662128229,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_isoflop_hi": {
+   "key": "rt_addendum_without_3e13_a_isoflop_hi",
+   "value": 0.9349958470608207,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_isoflop_R3": {
+   "key": "rt_addendum_without_3e13_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_isoflop_local_lo": {
+   "key": "rt_addendum_without_3e13_a_isoflop_local_lo",
+   "value": 0.5073436324234704,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_isoflop_local_hi": {
+   "key": "rt_addendum_without_3e13_a_isoflop_local_hi",
+   "value": 0.9402021566233559,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_3e13_a_isoflop_local_R3": {
+   "key": "rt_addendum_without_3e13_a_isoflop_local_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_surface": {
+   "key": "rt_addendum_without_1e14_a_surface",
+   "value": 0.8537812103318042,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_surface_lo": {
+   "key": "rt_addendum_without_1e14_a_surface_lo",
+   "value": 0.5430302638202534,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_surface_hi": {
+   "key": "rt_addendum_without_1e14_a_surface_hi",
+   "value": 0.9720680971664885,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_surface_R3": {
+   "key": "rt_addendum_without_1e14_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop": {
+   "key": "rt_addendum_without_1e14_a_isoflop",
+   "value": 0.5955259144885491,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop_lo": {
+   "key": "rt_addendum_without_1e14_a_isoflop_lo",
+   "value": 0.5185809277443261,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop_hi": {
+   "key": "rt_addendum_without_1e14_a_isoflop_hi",
+   "value": 0.9305234864907833,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop_R3": {
+   "key": "rt_addendum_without_1e14_a_isoflop_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop_local": {
+   "key": "rt_addendum_without_1e14_a_isoflop_local",
+   "value": 0.6086807702077905,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop_local_lo": {
+   "key": "rt_addendum_without_1e14_a_isoflop_local_lo",
+   "value": 0.4097957641249255,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop_local_hi": {
+   "key": "rt_addendum_without_1e14_a_isoflop_local_hi",
+   "value": 1.0639889158004718,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e14_a_isoflop_local_R3": {
+   "key": "rt_addendum_without_1e14_a_isoflop_local_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e12_a_surface": {
+   "key": "rt_addendum_without_1e12_a_surface",
+   "value": 0.7601206075290416,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e12_a_surface_lo": {
+   "key": "rt_addendum_without_1e12_a_surface_lo",
+   "value": 0.6313143181102102,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e12_a_surface_hi": {
+   "key": "rt_addendum_without_1e12_a_surface_hi",
+   "value": 0.9484039027926734,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_without_1e12_a_surface_R3": {
+   "key": "rt_addendum_without_1e12_a_surface_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_surface": {
+   "key": "rt_addendum_steps_ge_2500_a_surface",
+   "value": 0.7565319701416168,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_surface_lo": {
+   "key": "rt_addendum_steps_ge_2500_a_surface_lo",
+   "value": 0.2583635707607226,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_surface_hi": {
+   "key": "rt_addendum_steps_ge_2500_a_surface_hi",
+   "value": 0.9464816314129447,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_surface_R3": {
+   "key": "rt_addendum_steps_ge_2500_a_surface_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop",
+   "value": 0.6417858354353954,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop_lo": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop_lo",
+   "value": 0.35903962225567554,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop_hi": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop_hi",
+   "value": 0.8992083090601988,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop_R3": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop_R3",
+   "value": "cannot distinguish",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop_local": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop_local",
+   "value": 0.6086807702077905,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop_local_lo": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop_local_lo",
+   "value": 0.504513817955526,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop_local_hi": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop_local_hi",
+   "value": 0.9494926861151743,
+   "fmt": ".3f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "rt_addendum_steps_ge_2500_a_isoflop_local_R3": {
+   "key": "rt_addendum_steps_ge_2500_a_isoflop_local_R3",
+   "value": "consistent with Kaplan",
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "robust_excludes_0.5_a_surface": {
+   "key": "robust_excludes_0.5_a_surface",
+   "value": false,
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "robust_excludes_0.5_a_isoflop": {
+   "key": "robust_excludes_0.5_a_isoflop",
+   "value": false,
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "robust_excludes_0.5_a_isoflop_local": {
+   "key": "robust_excludes_0.5_a_isoflop_local",
+   "value": false,
+   "fmt": "s",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0_bias": {
+   "key": "c4_kappa0_bias",
+   "value": 0.007086281615058421,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0_coverage": {
+   "key": "c4_kappa0_coverage",
+   "value": 0.94,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0_a_true": {
+   "key": "c4_kappa0_a_true",
+   "value": 0.8317970437018772,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.03_bias": {
+   "key": "c4_kappa0.03_bias",
+   "value": 0.014004296113137693,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.03_coverage": {
+   "key": "c4_kappa0.03_coverage",
+   "value": 0.95,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.03_a_true": {
+   "key": "c4_kappa0.03_a_true",
+   "value": 0.8317970437018772,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.06_bias": {
+   "key": "c4_kappa0.06_bias",
+   "value": 0.019414313471661893,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.06_coverage": {
+   "key": "c4_kappa0.06_coverage",
+   "value": 0.93,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.06_a_true": {
+   "key": "c4_kappa0.06_a_true",
+   "value": 0.8317970437018772,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.09_bias": {
+   "key": "c4_kappa0.09_bias",
+   "value": 0.023748472426549205,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.09_coverage": {
+   "key": "c4_kappa0.09_coverage",
+   "value": 0.93,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "c4_kappa0.09_a_true": {
+   "key": "c4_kappa0.09_a_true",
+   "value": 0.8317970437018772,
+   "fmt": ".3f",
+   "source_file": "results/tables/misspec.csv",
+   "locator": "scripts/addendum_analysis.py (post-freeze addendum)"
+  },
+  "design_corpus_chars": {
+   "key": "design_corpus_chars",
+   "value": 100000000,
+   "fmt": ".0f",
+   "source_file": "data/tokens/splits.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_vocab": {
+   "key": "design_vocab",
+   "value": 27,
+   "fmt": ".0f",
+   "source_file": "data/tokens/splits.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_train_chars": {
+   "key": "design_train_chars",
+   "value": 90000000,
+   "fmt": ".0f",
+   "source_file": "data/tokens/splits.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_val_chars": {
+   "key": "design_val_chars",
+   "value": 5000000,
+   "fmt": ".0f",
+   "source_file": "data/tokens/splits.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_test_chars": {
+   "key": "design_test_chars",
+   "value": 5000000,
+   "fmt": ".0f",
+   "source_file": "data/tokens/splits.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_ctx": {
+   "key": "design_ctx",
+   "value": 128,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_tps": {
+   "key": "design_tps",
+   "value": 1024,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_n_sizes": {
+   "key": "design_n_sizes",
+   "value": 8,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_N_min": {
+   "key": "design_N_min",
+   "value": 24736,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_N_max": {
+   "key": "design_N_max",
+   "value": 2460320,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_fpt_2x32": {
+   "key": "design_fpt_2x32",
+   "value": 202752,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_attn_share_2x32": {
+   "key": "design_attn_share_2x32",
+   "value": 0.24242424242424243,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_attn_over_6N_2x32": {
+   "key": "design_attn_over_6N_2x32",
+   "value": 0.3311772315653299,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_head_share_2x32": {
+   "key": "design_head_share_2x32",
+   "value": 0.02556818181818182,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_grid_runs": {
+   "key": "design_grid_runs",
+   "value": 89,
+   "fmt": ".0f",
+   "source_file": "docs/GRID.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_slice_runs": {
+   "key": "design_slice_runs",
+   "value": 20,
+   "fmt": ".0f",
+   "source_file": "docs/GRID.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_total_frozen_runs": {
+   "key": "design_total_frozen_runs",
+   "value": 109,
+   "fmt": ".0f",
+   "source_file": "docs/GRID.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_cells": {
+   "key": "design_cells",
+   "value": 26,
+   "fmt": ".0f",
+   "source_file": "docs/GRID.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_steps_min": {
+   "key": "design_steps_min",
+   "value": 1268,
+   "fmt": ".0f",
+   "source_file": "docs/GRID.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_steps_max": {
+   "key": "design_steps_max",
+   "value": 70642,
+   "fmt": ".0f",
+   "source_file": "docs/GRID.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_runs_total": {
+   "key": "design_runs_total",
+   "value": 250,
+   "fmt": ".0f",
+   "source_file": "results/tables/runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_batch_effect": {
+   "key": "pilot1_batch_effect",
+   "value": 0.22252909440110424,
+   "fmt": ".2f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_batch_ratio_to_2sd": {
+   "key": "pilot1_batch_ratio_to_2sd",
+   "value": 7.302827448513787,
+   "fmt": ".1f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_batch_span": {
+   "key": "pilot1_batch_span",
+   "value": 0.35887771774668975,
+   "fmt": ".2f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_loss_tps4096": {
+   "key": "pilot1_loss_tps4096",
+   "value": 1.6372279254705309,
+   "fmt": ".3f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_loss_tps8192": {
+   "key": "pilot1_loss_tps8192",
+   "value": 1.7735765488161164,
+   "fmt": ".3f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_loss_tps16384": {
+   "key": "pilot1_loss_tps16384",
+   "value": 1.9961056432172206,
+   "fmt": ".3f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_lrfit_r2": {
+   "key": "pilot1_lrfit_r2",
+   "value": 0.09018648110523597,
+   "fmt": ".2f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_noise": {
+   "key": "pilot1_noise",
+   "value": 0.0085904482903564,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_noise_upper": {
+   "key": "pilot1_noise_upper",
+   "value": 0.018916735074139712,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/lr_table_v1.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_steps_min": {
+   "key": "pilot1_steps_min",
+   "value": 289,
+   "fmt": ".0f",
+   "source_file": "results/tables/runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot1_steps_max": {
+   "key": "pilot1_steps_max",
+   "value": 3010,
+   "fmt": ".0f",
+   "source_file": "results/tables/runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "batch_chosen": {
+   "key": "batch_chosen",
+   "value": 1024,
+   "fmt": ".0f",
+   "source_file": "docs/pilot/batch_study.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "batch_regret_512": {
+   "key": "batch_regret_512",
+   "value": 0.05025606855600584,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/batch_study.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "batch_regret_1024": {
+   "key": "batch_regret_1024",
+   "value": 0.011900838318548823,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/batch_study.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "batch_regret_2048": {
+   "key": "batch_regret_2048",
+   "value": 0.015741014927180608,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/batch_study.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "batch_regret_4096": {
+   "key": "batch_regret_4096",
+   "value": 0.025582862023569408,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/batch_study.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_lr_c0": {
+   "key": "pilot2_lr_c0",
+   "value": 3.250332756732813,
+   "fmt": ".3f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_lr_c1": {
+   "key": "pilot2_lr_c1",
+   "value": -0.34631997896595523,
+   "fmt": ".3f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_lr_c2": {
+   "key": "pilot2_lr_c2",
+   "value": -0.2817946101151998,
+   "fmt": ".3f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_lr_r2": {
+   "key": "pilot2_lr_r2",
+   "value": 0.4204697358704528,
+   "fmt": ".2f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_lr_cells": {
+   "key": "pilot2_lr_cells",
+   "value": 13,
+   "fmt": ".0f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_noise": {
+   "key": "pilot2_noise",
+   "value": 0.02092205607949267,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_noise_upper": {
+   "key": "pilot2_noise_upper",
+   "value": 0.04607175070320307,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_noise_3e12": {
+   "key": "pilot2_noise_3e12",
+   "value": 0.03249562548383488,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_noise_1e13": {
+   "key": "pilot2_noise_1e13",
+   "value": 0.014943908491656754,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "pilot2_noise_3e13": {
+   "key": "pilot2_noise_3e13",
+   "value": 0.00582333368334999,
+   "fmt": ".4f",
+   "source_file": "docs/pilot/lr_table.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "calib_k": {
+   "key": "calib_k",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "docs/calib/*_calibration.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "calib_t": {
+   "key": "calib_t",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "docs/calib/*_calibration.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_n_starts": {
+   "key": "design_n_starts",
+   "value": 60,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_boot_B": {
+   "key": "design_boot_B",
+   "value": 2000,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "add_boot_B": {
+   "key": "add_boot_B",
+   "value": 1000,
+   "fmt": ".0f",
+   "source_file": "docs/ADDENDUM.md (declared resamples for the addendum analyses)",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_D_max_M": {
+   "key": "design_D_max_M",
+   "value": 90,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_2x32_weights": {
+   "key": "design_comp_2x32_weights",
+   "value": 0.7320075757575758,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_2x32_attention": {
+   "key": "design_comp_2x32_attention",
+   "value": 0.24242424242424243,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_2x32_head": {
+   "key": "design_comp_2x32_head",
+   "value": 0.02556818181818182,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_2x48_weights": {
+   "key": "design_comp_2x48_weights",
+   "value": 0.8034722222222223,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_2x48_attention": {
+   "key": "design_comp_2x48_attention",
+   "value": 0.17777777777777778,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_2x48_head": {
+   "key": "design_comp_2x48_head",
+   "value": 0.01875,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_3x64_weights": {
+   "key": "design_comp_3x64_weights",
+   "value": 0.8490080822924321,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_3x64_attention": {
+   "key": "design_comp_3x64_attention",
+   "value": 0.14107274063188832,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_3x64_head": {
+   "key": "design_comp_3x64_head",
+   "value": 0.009919177075679648,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_3x80_weights": {
+   "key": "design_comp_3x80_weights",
+   "value": 0.875379017586416,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_3x80_attention": {
+   "key": "design_comp_3x80_attention",
+   "value": 0.11643420254699818,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_3x80_head": {
+   "key": "design_comp_3x80_head",
+   "value": 0.00818677986658581,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_4x80_weights": {
+   "key": "design_comp_4x80_weights",
+   "value": 0.8771649954421149,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_4x80_attention": {
+   "key": "design_comp_4x80_attention",
+   "value": 0.11668185961713765,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_4x80_head": {
+   "key": "design_comp_4x80_head",
+   "value": 0.006153144940747493,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_4x112_weights": {
+   "key": "design_comp_4x112_weights",
+   "value": 0.9090141796083727,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_4x112_attention": {
+   "key": "design_comp_4x112_attention",
+   "value": 0.08642808912896692,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_4x112_head": {
+   "key": "design_comp_4x112_head",
+   "value": 0.004557731262660365,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_6x128_weights": {
+   "key": "design_comp_6x128_weights",
+   "value": 0.9206903431763767,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_6x128_attention": {
+   "key": "design_comp_6x128_attention",
+   "value": 0.07661612130885874,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_6x128_head": {
+   "key": "design_comp_6x128_head",
+   "value": 0.002693535514764565,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_8x160_weights": {
+   "key": "design_comp_8x160_weights",
+   "value": 0.9360238616995373,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_8x160_attention": {
+   "key": "design_comp_8x160_attention",
+   "value": 0.06233260287314341,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "design_comp_8x160_head": {
+   "key": "design_comp_8x160_head",
+   "value": 0.001643535427319211,
+   "fmt": ".4f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
   }
  }
 }

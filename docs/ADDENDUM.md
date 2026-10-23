@@ -60,3 +60,16 @@ All of these use the existing fitting code (src/scalemini/fits.py) on cell means
 ## 6. Results
 
 *(Filled in after the runs; nothing above this line is edited after the runs start.)*
+
+*Results appended 2026-10-23 after all 7 runs finished (tag addendum-v1). Every number below is in results/facts.json.*
+
+- **Runs.** 7/7 done, 0 diverged, 0 failed, 0 reruns; all at commit 8844b7f (descends from protocol-v1).
+- **1e14 noise (rule 1).** Measured pooled seed sd 0.51% with 5 df [Certain].
+- **LR check (rule 2).** Original 1.2996; LR x0.5 1.3255 (1.99% worse); LR x2 1.3114 (0.91% worse). Neither beats the original, so by the declared rule: **no evidence the LR is off at 1e14 (one cell tested)** [Certain].
+- **Side by side (rule 3).** Original grid (protocol-v1): surface 0.832 [0.636, 0.958] (consistent with Kaplan), IsoFLOP 0.659 [0.502, 0.869] (consistent with Kaplan). Grid + addendum: surface 0.816 [0.632, 0.959] (consistent with Kaplan), IsoFLOP 0.631 [0.440, 0.838] (cannot distinguish). The IsoFLOP verdict changes, as anticipated in section 5; both are reported.
+- **C1 local exponents.** Original: 0.567, 0.628, 0.789; grid + addendum last pair 0.697. The slope steepens towards 1e14 [Certain].
+- **C2/C3.** Range of a over 35 estimates: 0.596 to 0.911; interval edges 0.230 to 1.196. No method has every variant excluding 0.5 (the >= 2500-step surface interval and several IsoFLOP intervals include it), so by the declared rule the sentence "not produced by a few cells" is dropped for every method [Certain].
+- **C4.** Surface RMS residual 1.83% vs largest cell-mean sd 0.85%. Synthetic short-run penalty: bias +0.007 / +0.014 / +0.019 / +0.024 and coverage 0.94 / 0.95 / 0.93 / 0.93 for kappa 0 / 0.03 / 0.06 / 0.09. Not cut (it ran in under half a day).
+- **Observed, not declared** (reported as findings, not tests):
+  - With two seeds, the lowest 1e14 cell mean is the smallest size tested there, (3,80). The parabola vertex is still interior (R6 holds), but the minimum is weakly bracketed, and the local three-point parabola cannot locate it (several local-IsoFLOP points are not estimable).
+  - IsoFLOP noise-bootstrap intervals are centred on the fitted surface, so in some leave-one-out rows the point sits near the lower edge. Those "consistent with Kaplan" verdicts should be read cautiously.

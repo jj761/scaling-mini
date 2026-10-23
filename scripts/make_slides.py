@@ -50,7 +50,11 @@ def content() -> dict:
     rt = pd.read_csv(T / "range_table.csv")
     rt = rt[rt.point.notna()]
     rows = [["Data", "Variant", "Method", "a [95%]", "R3"]]
-    keep = rt[rt.variant.isin(["all cells", "steps >= 2500"]) | (rt.method == "a_surface")]
+    keep = rt[(rt.method.isin(["a_surface", "a_isoflop"]))
+              & ((rt.variant == "all cells") | ((rt.data == "original") & (rt.variant != "without 1e+12")))]
+    order = {"all cells": 0, "steps >= 2500": 1}
+    keep = keep.assign(_v=keep.variant.map(order).fillna(2), _d=keep.data.map({"original": 0, "addendum": 1}))
+    keep = keep.sort_values(["_v", "_d", "method", "variant"], ascending=[True, True, False, True])
     for r in keep.itertuples():
         rows.append([r.data, r.variant, r.method.replace("a_", ""),
                      f"{r.point:.2f} [{r.lo:.2f}, {r.hi:.2f}]" if pd.notna(r.lo) else f"{r.point:.2f}", r.R3])
@@ -66,6 +70,8 @@ def content() -> dict:
         return prefix, ""
 
     s_big, s_opt = sample("C = 3e+13, largest"), sample("C = 3e+13, lowest loss")
+    s_big = ("Largest model at 3e13: (8,160) on few characters", s_big[1])
+    s_opt = ("Compute-optimal at 3e13: (3,80) on 10x more characters", s_opt[1])
     rob_s, rob_i = F.get("robust_excludes_0.5_a_surface"), F.get("robust_excludes_0.5_a_isoflop")
     S = []
     S.append({"layout": "TITLE", "title": "Scaling Laws in Miniature",
@@ -91,31 +97,31 @@ def content() -> dict:
     S.append({"layout": "CHART", "section": "Method", "title": f"Attention adds {pc('design_attn_over_6N_2x32', 0)} on top of 6N for our smallest model",
               "chart": {"type": "stackedbar", "labels": comp["labels"],
                         "series": [["weights (6N)", comp["weights"]], ["attention", comp["attention"]], ["output head", comp["head"]]],
-                        "title": "share of exact training FLOPs (%)"},
+                        "title": "share of exact training FLOPs (%)", "fmt": "0"},
               "side": [f"Exact count = 3·(2N + 2·L·ctx·d + 2·V·d)", f"(2,32): {F['design_fpt_2x32']:,} FLOPs per character",
                        f"Attention: {pc('design_attn_share_2x32', 0)} of the exact count", f"Output head: at most {pc('design_head_share_2x32', 1)} (27 symbols)"]})
-    S.append({"layout": "CHART", "section": "Method", "title": "A batch-size rule made loss track optimiser steps; the pilot caught it",
+    S.append({"layout": "CHART", "section": "Method", "title": "A batch-size rule made loss track steps; the pilot caught it",
               "chart": {"type": "bar", "labels": ["4,096", "8,192", "16,384"],
                         "series": [["val. loss (nats/char)", [round(F["pilot1_loss_tps4096"], 3), round(F["pilot1_loss_tps8192"], 3), round(F["pilot1_loss_tps16384"], 3)]]],
-                        "title": "same cell, same data, different characters per step"},
+                        "title": "same cell, same data, different characters per step", "fmt": "0.000"},
               "side": [f"Batch alone moved loss {F['pilot1_batch_effect']:.2f} nats", f"= {F['pilot1_batch_ratio_to_2sd']:.1f}× twice the seed noise",
                        f"Runs had {F['pilot1_steps_min']}–{F['pilot1_steps_max']:,} steps", f"Fix: fixed {F['batch_chosen']} chars/step, chosen by a batch × LR study"]})
     S.append({"layout": "CHART", "section": "Results", "title": "Short runs are noisy, so short cells get more seeds",
               "chart": {"type": "bar", "labels": [f"{c:.0e}" for c in nz.C], "series": [["pooled seed sd (%)", [round(100 * v, 2) for v in nz.pooled_rel_sd]]],
-                        "title": "per-run seed sd by budget (grid + addendum)"},
+                        "title": "per-run seed sd by budget, % (grid + addendum)", "fmt": "0.00"},
               "side": ["Seeds per cell: 6, 6, 4, 2, 2 (1e14: 1 + addendum seed)", f"Per-run sd {pc('sigma_seed')}: R5 fails for single runs",
                        f"Largest sd of a cell mean {pc('sigma_cell_mean_max')}", f"1e14 now measured: {pc('add_sd_1e14')} ({F['add_df_1e14']} df)"]})
     S.append({"layout": "IMAGE", "section": "Results", "title": "Each budget has an interior optimum that moves to larger models",
               "image": str(FIG / "fig3_isoflop.png"), "caption": "Loss vs model size per budget (cell means); lines are IsoFLOP parabolas, verticals their minima."})
-    S.append({"layout": "TABLE", "section": "Results", "title": f"Allocation is model-heavy here: a = {rng} across every estimate",
-              "rows": rows[:13], "note": f"Headline (pre-registered): surface {iv('a_nonemb_exact')}, {F['R3_a_nonemb_exact']}; IsoFLOP {iv('a_isoflop')}, {F['R3_a_isoflop']}. R3 references 0.73 and 0.5; 0.88 is Kaplan's same-definition (fixed-batch) value."})
-    S.append({"layout": "TWOIMG", "section": "Results", "title": "Short runs are optimisation-limited; IsoFLOP depends on which budgets enter",
+    S.append({"layout": "TABLE", "section": "Results", "title": f"Model-heavy here: a = {rng} across every estimate",
+              "rows": rows, "fontSize": 8.5, "rowH": 0.205, "note": f"Headline (pre-registered): surface {iv('a_nonemb_exact')}, {F['R3_a_nonemb_exact']}; IsoFLOP {iv('a_isoflop')}, {F['R3_a_isoflop']}. R3 references 0.73 and 0.5; 0.88 is Kaplan's same-definition (fixed-batch) value."})
+    S.append({"layout": "TWOIMG", "section": "Results", "title": "Short runs are optimisation-limited; IsoFLOP depends on budgets",
               "images": [str(FIG / "figC3_step_audit.png"), str(FIG / "figC2_leave_one_out.png")],
               "caption": ("Surface variants all exclude 0.5. " if rob_s else "Not every surface variant excludes 0.5. ")
                          + ("IsoFLOP variants all exclude 0.5." if rob_i else "Not every IsoFLOP variant excludes 0.5.")})
-    S.append({"layout": "CHART", "section": "Results", "title": "Counting conventions shift a by at most 0.03, too little to interpret",
+    S.append({"layout": "CHART", "section": "Results", "title": "Counting conventions shift a by at most 0.03: not interpretable",
               "chart": {"type": "bar", "labels": [c[0] for c in conv], "series": [["Δa vs headline", [round(F["delta_a_point_" + c[1]], 3) for c in conv]]],
-                        "title": "paired change in a vs non-embedding N, exact FLOPs"},
+                        "title": "paired change in a vs non-embedding N, exact FLOPs", "fmt": "+0.000;-0.000", "axisFmt": "0.000"},
               "side": ["Paired bootstrap: each shift's interval excludes 0 (R4)", "Rule R5: differences below 0.1 are not interpreted",
                        "So no convention effect is claimed", f"Pearce & Song: non-embedding counting matters at small scale ({loc('S1')})"]})
     S.append({"layout": "IMAGE", "section": "Results", "title": "The Chinchilla surface misses the shortest runs",
@@ -125,7 +131,7 @@ def content() -> dict:
               "left_head": s_big[0], "left": [s_big[1]], "right_head": s_opt[0], "right": [s_opt[1]],
               "mono": True, "note": "Single draws (temperature 0.8, seed 0): illustrative only."})
     S.append({"layout": "TWO", "section": "Conclusion", "title": "What we can and cannot claim",
-              "left_head": "Supported", "left": [f"a between {rng} at this scale", f"Surface headline {F['R3_a_nonemb_exact']} (R3)",
+              "left_head": "Supported", "left": [f"a from {rng} at this scale", f"Surface headline {F['R3_a_nonemb_exact']} (R3)",
                                                  f"LR check at 1e14: {F['add_lr_verdict']}", "Test split agrees with validation"],
               "right_head": "Not supported / limits", "right": ["Anything about large models", "Any convention effect (R5)",
                                                                 f"LR model R² {F['pilot2_lr_r2']:.2f}; 1e14 LR extrapolated", "Short runs optimisation-limited; one corpus"]})
@@ -133,7 +139,9 @@ def content() -> dict:
     S.append({"layout": "TWO", "section": "Backup", "title": "Backup: learning-rate model and its check at 1e14",
               "left_head": "LR model (pilot v2)", "left": [f"ln LR = {F['pilot2_lr_c0']:.3f} − {abs(F['pilot2_lr_c1']):.3f} ln N − {abs(F['pilot2_lr_c2']):.3f} ln D",
                                                          f"{F['pilot2_lr_cells']} swept cells, R² = {F['pilot2_lr_r2']:.2f}", f"Porian fit: {val('P10').split(';')[0]}"],
-              "right_head": "Check at 1e14, (6,128)", "right": [f"x{r.factor:g}: {r.val_loss:.4f} nats ({100 * r.rel_gain_vs_original:+.2f}%)" for r in lrchk.itertuples()]
+              "right_head": "Check at 1e14, (6,128)", "right": [f"original LR: {r.val_loss:.4f} nats" if r.factor == 1 else
+                                                                  f"LR x{r.factor:g}: {r.val_loss:.4f} nats ({-100 * r.rel_gain_vs_original:.2f}% worse)"
+                                                                  for r in lrchk.itertuples()]
                                                               + [f"Verdict: {F['add_lr_verdict']}"]})
     mis = pd.read_csv(T / "misspec.csv") if (T / "misspec.csv").exists() else None
     S.append({"layout": "TWO", "section": "Backup", "title": "Backup: how trustworthy are the intervals?",
@@ -141,17 +149,18 @@ def content() -> dict:
                                                                "Headline interval = wider of noise and case bootstrap"],
               "right_head": "With a short-run penalty (synthetic)", "right": ([f"κ = {r.kappa:g}: bias {r.bias:+.3f}, coverage {r.coverage:.2f}" for r in mis.itertuples()]
                                                                              if mis is not None else ["not run"])})
-    ver = [["Row", "Quantity", "Value", "Location"]] + [[rid, sheet[rid]["quantity"], sheet[rid]["value_as_printed"][:46], sheet[rid]["location"][:40]]
-                                                     for rid in ("K5", "K6", "K1", "K2", "H1", "H2", "H3", "P2", "P6", "S1")]
+    ver = [["Row", "Quantity", "Value as printed", "Where"]] + [
+        [rid, sheet[rid]["quantity"], sheet[rid]["value_as_printed"], f"p. {sheet[rid]['page']}; {sheet[rid]['table_eq_fig']}"]
+        for rid in ("K5", "K6", "K1", "K2", "H1", "H2", "H3", "P2", "P6")]
     S.append({"layout": "TABLE", "section": "Backup", "title": "Backup: every paper value was read from the PDFs",
-              "rows": ver, "note": "Full sheet: docs/PAPER_EXTRACTION.csv (35 rows, second pass with a different text engine: 0 mismatches)."})
+              "rows": ver, "fontSize": 8.5, "colW": [0.45, 1.9, 4.15, 2.5], "rowH": 0.3, "note": "Full sheet: docs/PAPER_EXTRACTION.csv (35 rows, second pass with a different text engine: 0 mismatches)."})
     return {"slides": S}
 
 
 def to_markdown(c: dict) -> str:
     out = []
     for i, s in enumerate(c["slides"], 1):
-        out.append(f"## Slide {i}: {s['title']}")
+        out.append(f"## {i}. {s['title']}")
         for k in ("subtitle", "footer", "note", "caption", "left_head", "right_head"):
             if s.get(k):
                 out.append(s[k])
@@ -177,10 +186,15 @@ def main() -> None:
     (ROOT / "docs" / "SLIDES.md").write_text(to_markdown(c), encoding="utf-8")
     subprocess.run(["node", str(ROOT / "slides" / "build.js")], check=True, cwd=ROOT / "slides")
     if "--pdf" in sys.argv:
+        pdf = ROOT / "docs" / "SLIDES.pdf"
+        pdf.unlink(missing_ok=True)
         ps = (f"$p = New-Object -ComObject PowerPoint.Application; "
               f"$d = $p.Presentations.Open('{ROOT / 'docs' / 'SLIDES.pptx'}', $true, $false, $false); "
               f"$d.SaveAs('{ROOT / 'docs' / 'SLIDES.pdf'}', 32); $d.Close(); $p.Quit()")
-        subprocess.run(["powershell", "-NoProfile", "-Command", ps], check=True)
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", "$ErrorActionPreference='Stop'; " + ps],
+                           capture_output=True, text=True)
+        if not pdf.exists():
+            raise SystemExit(f"PowerPoint export failed: {r.stderr.strip()[:400]}")
     print("wrote docs/SLIDES.pptx and docs/SLIDES.md")
 
 

@@ -44,3 +44,11 @@
 112     # model width in size label (4,112)
 160     # model width in size label (8,160)
 0.88    # Kaplan fixed-batch reference (PAPER_EXTRACTION.csv K6, VERIFIED)
+12      # budget exponent in 10^12 / 3x10^12 (config.yaml grid budgets)
+13      # budget exponent in 10^13 / 3x10^13
+14      # budget exponent in 10^14
+2,500   # step threshold of the short-run analyses (scripts/addendum_analysis.py MIN_STEPS)
+4,096   # pilot v1 batch size (docs/pilot/lr_table_v1.json)
+8,192   # pilot v1 batch size (docs/pilot/lr_table_v1.json)
+16,384  # pilot v1 batch size (docs/pilot/lr_table_v1.json)
+200     # T15: synthetic data sets in the coverage test (tests/test_fits.py)
