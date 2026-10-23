@@ -11,3 +11,4 @@ This file records which files a coding agent (Claude Code) produced. The team re
 | 2026-10-21 | src/scalemini/{analysis,plots,sample}.py, scripts/{fake_runs,final_test,check_numbers}.py, tests/test_analysis.py, tasks.py design/run/analyze/samples | agent | |
 | 2026-10-22 | scripts/{batch_study,pilot_v2,sensitivity,make_results,make_comparison}.py, docs/{RESULTS,COMPARISON,SENSITIVITY,BATCH_STUDY,PILOT_REPORT,WALKTHROUGH}.md, README.md, PROTOCOL.md draft | agent | |
 | 2026-10-23 | scripts/{verify_papers,addendum,addendum_analysis,design_facts,make_report,make_slides}.py, slides/build.js, docs/{PAPER_EXTRACTION.csv,PAPER_VERIFICATION.md,ADDENDUM.md,REPORT.*,SLIDES.*,HUMAN_TODO.md}, walkthrough rewrite | agent | |
+| 2026-10-23 | scripts/make_approval_deck.py, slides/build.js (STEPS/FEATURES layouts), docs/APPROVAL_DECK.*, walkthrough v2, README.md rewrite | agent | |
