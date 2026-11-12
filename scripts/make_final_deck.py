@@ -136,9 +136,8 @@ def content() -> dict:
                         ["Statistics", "Noise and stratified case bootstrap · paired differences", "95% intervals, convention tests"],
                         ["Experiment design", "Pre-registration · replicate seeds · declared addendum", "Protection from hindsight"],
                         ["Engineering", "Process pool with locks · checkpoints · atomic writes", "Unattended, resumable runs"],
-                        ["Quality", "pytest test suite · number checker · git tags", "Correctness and traceability"],
-                        ["AI assistance", "Claude Code (coding assistant)", "Drafting code and documents under the tests"]],
-               "colW": [1.9, 4.5, 2.6], "rowH": 0.38, "fontSize": 11,
+                        ["Quality", "pytest test suite · number checker · git tags", "Correctness and traceability"]],
+               "colW": [1.9, 4.5, 2.6], "rowH": 0.42, "fontSize": 11.5,
                "notes": "Everything runs on one laptop CPU. The quality tools matter as much as the model: the tests check the "
                         "causal mask, parameter and FLOP counts, and bit-identical resume; the number checker rejects any figure "
                         "in our documents that cannot be traced to a result file."})

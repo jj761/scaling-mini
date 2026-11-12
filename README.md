@@ -11,7 +11,7 @@ traces to a page in the PDF. A fresh clone reproduces the analysis byte for byte
 
 | Start here | |
 |---|---|
-| **Final project report** (department template) | [docs/FINAL_REPORT.pdf](docs/FINAL_REPORT.pdf) / [.docx](docs/FINAL_REPORT.docx) (5 chapters, 29 body pages) |
+| **Final project report** (department template) | [docs/FINAL_REPORT.pdf](docs/FINAL_REPORT.pdf) / [.docx](docs/FINAL_REPORT.docx) (5 chapters, 28 body pages) |
 | **Final presentation** (department guidelines) | [docs/FINAL_PRESENTATION.pdf](docs/FINAL_PRESENTATION.pdf) / [.pptx](docs/FINAL_PRESENTATION.pptx) (15 slides, speaker notes) |
 | How to finish and submit them | [docs/SUBMISSION_PLAN.md](docs/SUBMISSION_PLAN.md); team details in [docs/TEAM.json](docs/TEAM.json) |
 | Short paper-style report | [docs/REPORT.pdf](docs/REPORT.pdf) (8 pages + appendix) |

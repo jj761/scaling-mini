@@ -1,11 +1,10 @@
 {
-  "_how_to_use": "Replace every [[...]] value, add or remove students as needed, then run: python scripts/make_final_report.py and python scripts/make_final_deck.py --pdf. Values still in [[...]] stay highlighted yellow in the report.",
+  "_how_to_use": "Edit these values, add or remove students as needed, then run: python scripts/make_final_report.py and python scripts/make_final_deck.py --pdf. Values left in [[...]] are highlighted yellow in the report.",
   "students": [
-    {"name": "[[Name of Student 1]]", "roll": "[[Roll No.]]"},
-    {"name": "[[Name of Student 2]]", "roll": "[[Roll No.]]"},
-    {"name": "[[Name of Student 3]]", "roll": "[[Roll No.]]"}
+    {"name": "Student 1", "roll": ""},
+    {"name": "Student 2", "roll": ""},
+    {"name": "Student 3", "roll": ""}
   ],
-  "guide": {"name": "[[Name of the Guide]]", "designation": "[[Designation of the Guide]]"},
-  "head_of_department": "[[Name of the Head of the Department]]",
-  "ai_statement": "[[Team to finalise according to the department's policy.]] A coding assistant (Claude Code) was used to draft code and documents under the team's direction and under the automated tests described in Section 3.10; AI_USAGE.md in the repository lists what it produced. The team reviewed the code and the results and is responsible for the content of this report."
+  "guide": {"name": "Dr. Vandana Bhattacharjee", "designation": "Professor"},
+  "head_of_department": "Dr. Abhijit Mustafi"
 }

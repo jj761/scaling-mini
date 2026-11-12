@@ -599,8 +599,7 @@ def content() -> Report:
         ["Experimental design", "Pre-registration " + c("nosek") + "; replicate seeds; declared addendum", "Protecting the analysis from hindsight"],
         ["Engineering", "Process pool with lock files; atomic writes; checkpoints", "Unattended, resumable runs on one laptop"],
         ["Quality", "pytest test suite; number checker; git tags", "Correctness, traceability, reproducibility"],
-        ["Documents", "python-generated Word and slide files", "Report and presentation built from the result files"],
-        ["AI assistance", "Claude Code (coding assistant)", "Drafting code and documents under the tests; see Appendix C"]],
+        ["Documents", "python-generated Word and slide files", "Report and presentation built from the result files"]],
         widths=[1.7, 3.6, 2.7], font=10)
     r.p(f"Listing 3.1 shows the function that implements Equation {e_f}; the training cost of every run, and therefore every "
         "compute budget, depends on it. Its values are checked by hand-computed tests.")
@@ -851,15 +850,11 @@ def content() -> Report:
         "Release the pipeline as a teaching tool: its tests, pre-registration and number checker apply to any small empirical "
         "machine-learning study."])
 
-    # ----------------------------------------------------------------------------------- Appendices, then references
-    r.add(t="back_title", text="APPENDIX A  ACCEPTED / COMMUNICATED PAPERS")
-    r.toc.append({"level": 0, "text": "APPENDIX A  ACCEPTED / COMMUNICATED PAPERS", "find": "APPENDIX A", "first_line": True,
+    # ----------------------------------------------------------------------------------- Appendix, then references
+    r.add(t="back_title", text="APPENDIX A  RESULTS OF EVERY CELL")
+    r.toc.append({"level": 0, "text": "APPENDIX A  RESULTS OF EVERY CELL", "find": "APPENDIX A", "first_line": True,
                   "region": "body"})
-    r.p("No paper based on this work has been accepted or communicated so far.")
-    r.add(t="back_title", text="APPENDIX B  RESULTS OF EVERY CELL")
-    r.toc.append({"level": 0, "text": "APPENDIX B  RESULTS OF EVERY CELL", "find": "APPENDIX B", "first_line": True,
-                  "region": "body"})
-    r.chapter = "B"
+    r.chapter = "A"
     r.ntab = 0
     rows = [["Budget (FLOPs)", "Size (L, d)", "D (million chars)", "Steps", "Seeds", "Mean validation loss", "Seed sd"]]
     gc = pd.read_csv(T / "grid_cells.csv")
@@ -867,18 +862,8 @@ def content() -> Report:
         k = f"cell_{g.C:.0e}_{g.L}x{g.d}".replace("+", "")
         rows.append([f"{g.C:.0e}".replace("e+", "e"), f"({g.L},{g.d})", f"{F[k + '_D_M']:.2f}", f"{F[k + '_steps']:,}",
                      F[k + "_seeds"], f"{F[k + '_loss']:.4f}", pc(k + "_sd") if k + "_sd" in F else "–"])
-    r.table(r.tab_label("B"), "Final validation loss of every cell of the main grid (geometric mean over seeds)", rows,
+    r.table(r.tab_label("A"), "Final validation loss of every cell of the main grid (geometric mean over seeds)", rows,
             widths=[1.3, 1.1, 1.3, 1.0, 0.8, 1.6, 1.0], font=9.5, align=["left", "center", "right", "right", "center", "right", "right"])
-    r.add(t="back_title", text="APPENDIX C  REPRODUCIBILITY AND USE OF AI TOOLS")
-    r.toc.append({"level": 0, "text": "APPENDIX C  REPRODUCIBILITY AND USE OF AI TOOLS", "find": "APPENDIX C",
-                  "first_line": True, "region": "body"})
-    r.p("All code, run records, tables and figures are kept in the project repository (git tags protocol-v1, results-v1, "
-        "addendum-v1 and submission). From a fresh clone with a new Python environment, the commands python tasks.py setup, "
-        "tasks.py data, tasks.py test and tasks.py analyze, followed by the analysis and document scripts listed in the "
-        "repository's README, regenerate every table; a fresh-clone run reproduced every fit table byte for byte "
-        "(docs/REPRO.md). The paper values quoted in this report are recorded with their page and table in "
-        "docs/PAPER_EXTRACTION.csv, and the references with the records used to check them in docs/REFERENCES.csv.")
-    r.p("<b>Use of AI tools.</b> " + TEAM["ai_statement"])
     r.add(t="back_title", text="REFERENCES")
     r.toc.append({"level": 0, "text": "REFERENCES", "find": "REFERENCES", "first_line": True, "region": "body"})
     r.add(t="refs", items=[r.R[k]["formatted"] for k in r.order])

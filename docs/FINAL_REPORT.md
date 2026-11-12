@@ -384,7 +384,6 @@ Table 3.5 Tools and techniques used
 | Engineering | Process pool with lock files; atomic writes; checkpoints | Unattended, resumable runs on one laptop |
 | Quality | pytest test suite; number checker; git tags | Correctness, traceability, reproducibility |
 | Documents | python-generated Word and slide files | Report and presentation built from the result files |
-| AI assistance | Claude Code (coding assistant) | Drafting code and documents under the tests; see Appendix C |
 
 Listing 3.1 shows the function that implements Equation (3.2); the training cost of every run, and therefore every compute budget, depends on it. Its values are checked by hand-computed tests.
 
@@ -549,13 +548,9 @@ We built a complete, tested pipeline for scaling-law experiments on a laptop CPU
 - Add Hoffmann's first approach (several training lengths per model size) and alternative loss forms that fit the smallest budgets better.
 - Release the pipeline as a teaching tool: its tests, pre-registration and number checker apply to any small empirical machine-learning study.
 
-# APPENDIX A  ACCEPTED / COMMUNICATED PAPERS
+# APPENDIX A  RESULTS OF EVERY CELL
 
-No paper based on this work has been accepted or communicated so far.
-
-# APPENDIX B  RESULTS OF EVERY CELL
-
-Table B.1 Final validation loss of every cell of the main grid (geometric mean over seeds)
+Table A.1 Final validation loss of every cell of the main grid (geometric mean over seeds)
 | Budget (FLOPs) | Size (L, d) | D (million chars) | Steps | Seeds | Mean validation loss | Seed sd |
 | 1e12 | (2,32) | 4.93 | 4,816 | 6 | 1.7218 | 0.66% |
 | 1e12 | (2,48) | 2.41 | 2,354 | 6 | 1.7982 | 1.39% |
@@ -583,12 +578,6 @@ Table B.1 Final validation loss of every cell of the main grid (geometric mean 
 | 1e14 | (4,112) | 25.12 | 24,531 | 1 | 1.3042 | – |
 | 1e14 | (6,128) | 12.99 | 12,685 | 1 | 1.2996 | – |
 | 1e14 | (8,160) | 6.34 | 6,192 | 1 | 1.3523 | – |
-
-# APPENDIX C  REPRODUCIBILITY AND USE OF AI TOOLS
-
-All code, run records, tables and figures are kept in the project repository (git tags protocol-v1, results-v1, addendum-v1 and submission). From a fresh clone with a new Python environment, the commands python tasks.py setup, tasks.py data, tasks.py test and tasks.py analyze, followed by the analysis and document scripts listed in the repository's README, regenerate every table; a fresh-clone run reproduced every fit table byte for byte (docs/REPRO.md). The paper values quoted in this report are recorded with their page and table in docs/PAPER_EXTRACTION.csv, and the references with the records used to check them in docs/REFERENCES.csv.
-
-Use of AI tools. Team to finalise according to the department's policy. A coding assistant (Claude Code) was used to draft code and documents under the team's direction and under the automated tests described in Section 3.10; AI_USAGE.md in the repository lists what it produced. The team reviewed the code and the results and is responsible for the content of this report.
 
 # REFERENCES
 

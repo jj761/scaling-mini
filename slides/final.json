@@ -7,13 +7,13 @@
    "title": "Scaling Laws in Miniature",
    "subtitle": "Compute-optimal allocation in small character-level transformers",
    "students": [
-    "[Name of Student 1]  ([Roll No.])",
-    "[Name of Student 2]  ([Roll No.])",
-    "[Name of Student 3]  ([Roll No.])"
+    "Student 1  ()",
+    "Student 2  ()",
+    "Student 3  ()"
    ],
    "guide": [
-    "[Name of the Guide]",
-    "[Designation of the Guide]",
+    "Dr. Vandana Bhattacharjee",
+    "Professor",
     "Department of CSE, BIT Mesra"
    ],
    "footer": "B.Tech Computer Science and Engineering · Minor Project",
@@ -182,11 +182,6 @@
      "Quality",
      "pytest test suite · number checker · git tags",
      "Correctness and traceability"
-    ],
-    [
-     "AI assistance",
-     "Claude Code (coding assistant)",
-     "Drafting code and documents under the tests"
     ]
    ],
    "colW": [
@@ -194,8 +189,8 @@
     4.5,
     2.6
    ],
-   "rowH": 0.38,
-   "fontSize": 11,
+   "rowH": 0.42,
+   "fontSize": 11.5,
    "notes": "Everything runs on one laptop CPU. The quality tools matter as much as the model: the tests check the causal mask, parameter and FLOP counts, and bit-identical resume; the number checker rejects any figure in our documents that cannot be traced to a result file."
   },
   {

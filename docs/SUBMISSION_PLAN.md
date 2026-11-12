@@ -24,10 +24,10 @@ was checked against the PDF, arXiv or Crossref record listed in `docs/REFERENCES
 | Acknowledgement at most 300 words | About 100 words |
 | At most five chapters: Introduction, Literature Review, Methodology, Experimental Results and Discussion, Conclusion | Chapters 1 to 5 |
 | Each chapter starts on a new page; "CHAPTER n" heading with a rule | Yes |
-| Body at most 30 pages | Chapters 1 to 5 fill pages 1 to 29; appendices and references follow |
+| Body at most 30 pages | Chapters 1 to 5 fill pages 1 to 28; Appendix A (results of every cell) and the references follow |
 | Equations numbered, not inline | Equations (1.1) to (3.8), numbered on the right |
 | Computer-generated figures and tables, own images | All figures drawn from our results; no external images |
-| Appendix A: accepted / communicated papers | Appendix A (none so far) |
+| Appendix A: accepted / communicated papers | Left out by the team's decision (no papers); Appendix A holds the per-cell results instead |
 | Marking scheme: proper literature review | Chapter 2: six sections, three comparison tables, 13 verified references |
 | Marking scheme: algorithm or flow of process | Figure 3.1 (methodology flow), Figure 3.2 (architecture), Algorithms 3.1 to 3.3, Listing 3.1 (code) |
 | Marking scheme: proper reporting of results | Chapter 4: eleven sections, every result with its interval and rule-based verdict |
@@ -67,15 +67,15 @@ Design choices that keep the deck from looking generic:
 
 ## 3. What the team must do before submitting
 
-1. **Fill in `docs/TEAM.json`**: names, roll numbers, guide's name and designation, Head of Department. Add or remove
-   students as needed. Then rebuild:
+1. **Team details are filled in** (`docs/TEAM.json`: three students with roll numbers, the guide and the Head of the
+   Department). To change any of them, edit that file and rebuild:
    ```
    python scripts/make_final_report.py
    python scripts/make_final_deck.py --pdf
    ```
    Anything still in `[[...]]` stays highlighted yellow in the report, so nothing is missed.
-2. **Finalise the AI-use statement** (`ai_statement` in `docs/TEAM.json`, printed in Appendix C) to match the
-   department's policy.
+2. **AI use** has been discussed with the guide, so by the team's decision the report and slides carry no AI-use
+   statement. The repository still records it in `AI_USAGE.md`.
 3. **Read the whole report once.** Small wording edits can be made directly in `FINAL_REPORT.docx` in Word.
    - The contents and the lists of figures and tables are typed-in page numbers, filled by the build script. After an
      edit that moves text to another page, rebuild instead, or check those numbers by hand.

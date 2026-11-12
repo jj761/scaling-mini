@@ -84,7 +84,6 @@ Everything runs on one laptop CPU. The quality tools matter as much as the model
 | Experiment design | Pre-registration · replicate seeds · declared addendum | Protection from hindsight |
 | Engineering | Process pool with locks · checkpoints · atomic writes | Unattended, resumable runs |
 | Quality | pytest test suite · number checker · git tags | Correctness and traceability |
-| AI assistance | Claude Code (coding assistant) | Drafting code and documents under the tests |
 
 ## 8. The pilot caught a batch-size artefact before the main runs
 Results and discussion
