@@ -3206,6 +3206,1539 @@
    "fmt": ".0f",
    "source_file": "docs/PAPER_EXTRACTION.csv",
    "locator": "scripts/design_facts.py"
+  },
+  "size_2x32_N_nonemb": {
+   "key": "size_2x32_N_nonemb",
+   "value": 24736,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x32_N_emb": {
+   "key": "size_2x32_N_emb",
+   "value": 4960,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x32_N_total": {
+   "key": "size_2x32_N_total",
+   "value": 29696,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x32_fpt": {
+   "key": "size_2x32_fpt",
+   "value": 202752,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x32_heads": {
+   "key": "size_2x32_heads",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x48_N_nonemb": {
+   "key": "size_2x48_N_nonemb",
+   "value": 55536,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x48_N_emb": {
+   "key": "size_2x48_N_emb",
+   "value": 7440,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x48_N_total": {
+   "key": "size_2x48_N_total",
+   "value": 62976,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x48_fpt": {
+   "key": "size_2x48_fpt",
+   "value": 414720,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_2x48_heads": {
+   "key": "size_2x48_heads",
+   "value": 3,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x64_N_nonemb": {
+   "key": "size_3x64_N_nonemb",
+   "value": 147904,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x64_N_emb": {
+   "key": "size_3x64_N_emb",
+   "value": 9920,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x64_N_total": {
+   "key": "size_3x64_N_total",
+   "value": 157824,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x64_fpt": {
+   "key": "size_3x64_fpt",
+   "value": 1045248,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x64_heads": {
+   "key": "size_3x64_heads",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x80_N_nonemb": {
+   "key": "size_3x80_N_nonemb",
+   "value": 230960,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x80_N_emb": {
+   "key": "size_3x80_N_emb",
+   "value": 12400,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x80_N_total": {
+   "key": "size_3x80_N_total",
+   "value": 243360,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x80_fpt": {
+   "key": "size_3x80_fpt",
+   "value": 1583040,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_3x80_heads": {
+   "key": "size_3x80_heads",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x80_N_nonemb": {
+   "key": "size_4x80_N_nonemb",
+   "value": 307920,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x80_N_emb": {
+   "key": "size_4x80_N_emb",
+   "value": 12400,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x80_N_total": {
+   "key": "size_4x80_N_total",
+   "value": 320320,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x80_fpt": {
+   "key": "size_4x80_fpt",
+   "value": 2106240,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x80_heads": {
+   "key": "size_4x80_heads",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x112_N_nonemb": {
+   "key": "size_4x112_N_nonemb",
+   "value": 603120,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x112_N_emb": {
+   "key": "size_4x112_N_emb",
+   "value": 17360,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x112_N_total": {
+   "key": "size_4x112_N_total",
+   "value": 620480,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x112_fpt": {
+   "key": "size_4x112_fpt",
+   "value": 3980928,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_4x112_heads": {
+   "key": "size_4x112_heads",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_6x128_N_nonemb": {
+   "key": "size_6x128_N_nonemb",
+   "value": 1181312,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_6x128_N_emb": {
+   "key": "size_6x128_N_emb",
+   "value": 19840,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_6x128_N_total": {
+   "key": "size_6x128_N_total",
+   "value": 1201152,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_6x128_fpt": {
+   "key": "size_6x128_fpt",
+   "value": 7698432,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_6x128_heads": {
+   "key": "size_6x128_heads",
+   "value": 8,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_8x160_N_nonemb": {
+   "key": "size_8x160_N_nonemb",
+   "value": 2460320,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_8x160_N_emb": {
+   "key": "size_8x160_N_emb",
+   "value": 24800,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_8x160_N_total": {
+   "key": "size_8x160_N_total",
+   "value": 2485120,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_8x160_fpt": {
+   "key": "size_8x160_fpt",
+   "value": 15770880,
+   "fmt": ".0f",
+   "source_file": "src/scalemini/flops.py",
+   "locator": "scripts/design_facts.py"
+  },
+  "size_8x160_heads": {
+   "key": "size_8x160_heads",
+   "value": 10,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_1e12_n_sizes": {
+   "key": "iso_1e12_n_sizes",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_3e12_n_sizes": {
+   "key": "iso_3e12_n_sizes",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_3e12_N_opt": {
+   "key": "iso_3e12_N_opt",
+   "value": 53021.350765316005,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_3e12_D_opt_M": {
+   "key": "iso_3e12_D_opt_M",
+   "value": 7.536270937084014,
+   "fmt": ".1f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_1e13_n_sizes": {
+   "key": "iso_1e13_n_sizes",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_1e13_N_opt": {
+   "key": "iso_1e13_N_opt",
+   "value": 104904.81266122166,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_1e13_D_opt_M": {
+   "key": "iso_1e13_D_opt_M",
+   "value": 13.22938080994905,
+   "fmt": ".1f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_3e13_n_sizes": {
+   "key": "iso_3e13_n_sizes",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_3e13_N_opt": {
+   "key": "iso_3e13_N_opt",
+   "value": 209142.6964423865,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_3e13_D_opt_M": {
+   "key": "iso_3e13_D_opt_M",
+   "value": 20.785021833292685,
+   "fmt": ".1f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_1e14_n_sizes": {
+   "key": "iso_1e14_n_sizes",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_1e14_N_opt": {
+   "key": "iso_1e14_N_opt",
+   "value": 540902.2348541239,
+   "fmt": ".0f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "iso_1e14_D_opt_M": {
+   "key": "iso_1e14_D_opt_M",
+   "value": 27.84783053772666,
+   "fmt": ".1f",
+   "source_file": "results/tables/isoflop_vertices.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e12_cells": {
+   "key": "bn_1e12_cells",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e12_seeds": {
+   "key": "bn_1e12_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e12_df": {
+   "key": "bn_1e12_df",
+   "value": 10,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e12_upper95": {
+   "key": "bn_1e12_upper95",
+   "value": 0.0190628336759114,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e12_cells": {
+   "key": "bn_3e12_cells",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e12_seeds": {
+   "key": "bn_3e12_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e12_df": {
+   "key": "bn_3e12_df",
+   "value": 25,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e12_upper95": {
+   "key": "bn_3e12_upper95",
+   "value": 0.0288207253882384,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e13_cells": {
+   "key": "bn_1e13_cells",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e13_seeds": {
+   "key": "bn_1e13_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e13_df": {
+   "key": "bn_1e13_df",
+   "value": 21,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e13_upper95": {
+   "key": "bn_1e13_upper95",
+   "value": 0.021823621077747,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e13_cells": {
+   "key": "bn_3e13_cells",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e13_seeds": {
+   "key": "bn_3e13_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e13_df": {
+   "key": "bn_3e13_df",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_3e13_upper95": {
+   "key": "bn_3e13_upper95",
+   "value": 0.0161801740861057,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e14_cells": {
+   "key": "bn_1e14_cells",
+   "value": 5,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e14_seeds": {
+   "key": "bn_1e14_seeds",
+   "value": 1,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e14_df": {
+   "key": "bn_1e14_df",
+   "value": 0,
+   "fmt": ".0f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "bn_1e14_upper95": {
+   "key": "bn_1e14_upper95",
+   "value": 0.0161801740861057,
+   "fmt": ".4f",
+   "source_file": "results/tables/budget_noise.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x32_loss": {
+   "key": "cell_1e12_2x32_loss",
+   "value": 1.7217834636391218,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x32_D_M": {
+   "key": "cell_1e12_2x32_D_M",
+   "value": 4.931584,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x32_steps": {
+   "key": "cell_1e12_2x32_steps",
+   "value": 4816,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x32_seeds": {
+   "key": "cell_1e12_2x32_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x32_sd": {
+   "key": "cell_1e12_2x32_sd",
+   "value": 0.0066408382082559,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x48_loss": {
+   "key": "cell_1e12_2x48_loss",
+   "value": 1.7982278484948404,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x48_D_M": {
+   "key": "cell_1e12_2x48_D_M",
+   "value": 2.410496,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x48_steps": {
+   "key": "cell_1e12_2x48_steps",
+   "value": 2354,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x48_seeds": {
+   "key": "cell_1e12_2x48_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e12_2x48_sd": {
+   "key": "cell_1e12_2x48_sd",
+   "value": 0.0138522132769228,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x32_loss": {
+   "key": "cell_3e12_2x32_loss",
+   "value": 1.6655628322267784,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x32_D_M": {
+   "key": "cell_3e12_2x32_D_M",
+   "value": 14.795776,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x32_steps": {
+   "key": "cell_3e12_2x32_steps",
+   "value": 14449,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x32_seeds": {
+   "key": "cell_3e12_2x32_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x32_sd": {
+   "key": "cell_3e12_2x32_sd",
+   "value": 0.0191718366218726,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x48_loss": {
+   "key": "cell_3e12_2x48_loss",
+   "value": 1.588958588505775,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x48_D_M": {
+   "key": "cell_3e12_2x48_D_M",
+   "value": 7.233536,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x48_steps": {
+   "key": "cell_3e12_2x48_steps",
+   "value": 7064,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x48_seeds": {
+   "key": "cell_3e12_2x48_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_2x48_sd": {
+   "key": "cell_3e12_2x48_sd",
+   "value": 0.00253935693545,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x64_loss": {
+   "key": "cell_3e12_3x64_loss",
+   "value": 1.7217418466402248,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x64_D_M": {
+   "key": "cell_3e12_3x64_D_M",
+   "value": 2.869248,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x64_steps": {
+   "key": "cell_3e12_3x64_steps",
+   "value": 2802,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x64_seeds": {
+   "key": "cell_3e12_3x64_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x64_sd": {
+   "key": "cell_3e12_3x64_sd",
+   "value": 0.0131514759054608,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x80_loss": {
+   "key": "cell_3e12_3x80_loss",
+   "value": 1.9010387153224544,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x80_D_M": {
+   "key": "cell_3e12_3x80_D_M",
+   "value": 1.8944,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x80_steps": {
+   "key": "cell_3e12_3x80_steps",
+   "value": 1850,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x80_seeds": {
+   "key": "cell_3e12_3x80_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_3x80_sd": {
+   "key": "cell_3e12_3x80_sd",
+   "value": 0.0333039415414016,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_4x80_loss": {
+   "key": "cell_3e12_4x80_loss",
+   "value": 2.010463584435802,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_4x80_D_M": {
+   "key": "cell_3e12_4x80_D_M",
+   "value": 1.42336,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_4x80_steps": {
+   "key": "cell_3e12_4x80_steps",
+   "value": 1390,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_4x80_seeds": {
+   "key": "cell_3e12_4x80_seeds",
+   "value": 6,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e12_4x80_sd": {
+   "key": "cell_3e12_4x80_sd",
+   "value": 0.0228782902962026,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x32_loss": {
+   "key": "cell_1e13_2x32_loss",
+   "value": 1.5911806493555167,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x32_D_M": {
+   "key": "cell_1e13_2x32_D_M",
+   "value": 49.32096,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x32_steps": {
+   "key": "cell_1e13_2x32_steps",
+   "value": 48165,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x32_seeds": {
+   "key": "cell_1e13_2x32_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x32_sd": {
+   "key": "cell_1e13_2x32_sd",
+   "value": 0.0164791632971031,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x48_loss": {
+   "key": "cell_1e13_2x48_loss",
+   "value": 1.5357608385436292,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x48_D_M": {
+   "key": "cell_1e13_2x48_D_M",
+   "value": 24.112128,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x48_steps": {
+   "key": "cell_1e13_2x48_steps",
+   "value": 23547,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x48_seeds": {
+   "key": "cell_1e13_2x48_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_2x48_sd": {
+   "key": "cell_1e13_2x48_sd",
+   "value": 0.0225347866439915,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x64_loss": {
+   "key": "cell_1e13_3x64_loss",
+   "value": 1.462678549480643,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x64_D_M": {
+   "key": "cell_1e13_3x64_D_M",
+   "value": 9.566208,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x64_steps": {
+   "key": "cell_1e13_3x64_steps",
+   "value": 9342,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x64_seeds": {
+   "key": "cell_1e13_3x64_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x64_sd": {
+   "key": "cell_1e13_3x64_sd",
+   "value": 0.0049747160026671,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x80_loss": {
+   "key": "cell_1e13_3x80_loss",
+   "value": 1.4917263018054232,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x80_D_M": {
+   "key": "cell_1e13_3x80_D_M",
+   "value": 6.316032,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x80_steps": {
+   "key": "cell_1e13_3x80_steps",
+   "value": 6168,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x80_seeds": {
+   "key": "cell_1e13_3x80_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_3x80_sd": {
+   "key": "cell_1e13_3x80_sd",
+   "value": 0.0161816138048936,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x80_loss": {
+   "key": "cell_1e13_4x80_loss",
+   "value": 1.5598474978478976,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x80_D_M": {
+   "key": "cell_1e13_4x80_D_M",
+   "value": 4.747264,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x80_steps": {
+   "key": "cell_1e13_4x80_steps",
+   "value": 4636,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x80_seeds": {
+   "key": "cell_1e13_4x80_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x80_sd": {
+   "key": "cell_1e13_4x80_sd",
+   "value": 0.0047535010964503,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x112_loss": {
+   "key": "cell_1e13_4x112_loss",
+   "value": 1.6477426725911846,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x112_D_M": {
+   "key": "cell_1e13_4x112_D_M",
+   "value": 2.511872,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x112_steps": {
+   "key": "cell_1e13_4x112_steps",
+   "value": 2453,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x112_seeds": {
+   "key": "cell_1e13_4x112_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_4x112_sd": {
+   "key": "cell_1e13_4x112_sd",
+   "value": 0.0174085830337137,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_6x128_loss": {
+   "key": "cell_1e13_6x128_loss",
+   "value": 1.92981937200332,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_6x128_D_M": {
+   "key": "cell_1e13_6x128_D_M",
+   "value": 1.298432,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_6x128_steps": {
+   "key": "cell_1e13_6x128_steps",
+   "value": 1268,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_6x128_seeds": {
+   "key": "cell_1e13_6x128_seeds",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e13_6x128_sd": {
+   "key": "cell_1e13_6x128_sd",
+   "value": 0.0155194613533528,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_2x48_loss": {
+   "key": "cell_3e13_2x48_loss",
+   "value": 1.4387566765659612,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_2x48_D_M": {
+   "key": "cell_3e13_2x48_D_M",
+   "value": 72.337408,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_2x48_steps": {
+   "key": "cell_3e13_2x48_steps",
+   "value": 70642,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_2x48_seeds": {
+   "key": "cell_3e13_2x48_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_2x48_sd": {
+   "key": "cell_3e13_2x48_sd",
+   "value": 0.0067812279318668,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x64_loss": {
+   "key": "cell_3e13_3x64_loss",
+   "value": 1.3894013155399556,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x64_D_M": {
+   "key": "cell_3e13_3x64_D_M",
+   "value": 28.700672,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x64_steps": {
+   "key": "cell_3e13_3x64_steps",
+   "value": 28028,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x64_seeds": {
+   "key": "cell_3e13_3x64_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x64_sd": {
+   "key": "cell_3e13_3x64_sd",
+   "value": 0.007110185236782,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x80_loss": {
+   "key": "cell_3e13_3x80_loss",
+   "value": 1.3544270157955962,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x80_D_M": {
+   "key": "cell_3e13_3x80_D_M",
+   "value": 18.950144,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x80_steps": {
+   "key": "cell_3e13_3x80_steps",
+   "value": 18506,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x80_seeds": {
+   "key": "cell_3e13_3x80_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_3x80_sd": {
+   "key": "cell_3e13_3x80_sd",
+   "value": 0.0124768104514637,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x80_loss": {
+   "key": "cell_3e13_4x80_loss",
+   "value": 1.3845028616852146,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x80_D_M": {
+   "key": "cell_3e13_4x80_D_M",
+   "value": 14.242816,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x80_steps": {
+   "key": "cell_3e13_4x80_steps",
+   "value": 13909,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x80_seeds": {
+   "key": "cell_3e13_4x80_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x80_sd": {
+   "key": "cell_3e13_4x80_sd",
+   "value": 0.004192064274089,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x112_loss": {
+   "key": "cell_3e13_4x112_loss",
+   "value": 1.414138509234473,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x112_D_M": {
+   "key": "cell_3e13_4x112_D_M",
+   "value": 7.535616,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x112_steps": {
+   "key": "cell_3e13_4x112_steps",
+   "value": 7359,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x112_seeds": {
+   "key": "cell_3e13_4x112_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_4x112_sd": {
+   "key": "cell_3e13_4x112_sd",
+   "value": 0.0122862692261018,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_6x128_loss": {
+   "key": "cell_3e13_6x128_loss",
+   "value": 1.4824171724057944,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_6x128_D_M": {
+   "key": "cell_3e13_6x128_D_M",
+   "value": 3.89632,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_6x128_steps": {
+   "key": "cell_3e13_6x128_steps",
+   "value": 3805,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_6x128_seeds": {
+   "key": "cell_3e13_6x128_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_6x128_sd": {
+   "key": "cell_3e13_6x128_sd",
+   "value": 0.0043761143978274,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_8x160_loss": {
+   "key": "cell_3e13_8x160_loss",
+   "value": 1.672603719166789,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_8x160_D_M": {
+   "key": "cell_3e13_8x160_D_M",
+   "value": 1.901568,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_8x160_steps": {
+   "key": "cell_3e13_8x160_steps",
+   "value": 1857,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_8x160_seeds": {
+   "key": "cell_3e13_8x160_seeds",
+   "value": 2,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_3e13_8x160_sd": {
+   "key": "cell_3e13_8x160_sd",
+   "value": 0.0015867108420049,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_3x80_loss": {
+   "key": "cell_1e14_3x80_loss",
+   "value": 1.3019266638826603,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_3x80_D_M": {
+   "key": "cell_1e14_3x80_D_M",
+   "value": 63.169536,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_3x80_steps": {
+   "key": "cell_1e14_3x80_steps",
+   "value": 61689,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_3x80_seeds": {
+   "key": "cell_1e14_3x80_seeds",
+   "value": 1,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x80_loss": {
+   "key": "cell_1e14_4x80_loss",
+   "value": 1.322710669229901,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x80_D_M": {
+   "key": "cell_1e14_4x80_D_M",
+   "value": 47.47776,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x80_steps": {
+   "key": "cell_1e14_4x80_steps",
+   "value": 46365,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x80_seeds": {
+   "key": "cell_1e14_4x80_seeds",
+   "value": 1,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x112_loss": {
+   "key": "cell_1e14_4x112_loss",
+   "value": 1.304167557177761,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x112_D_M": {
+   "key": "cell_1e14_4x112_D_M",
+   "value": 25.119744,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x112_steps": {
+   "key": "cell_1e14_4x112_steps",
+   "value": 24531,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_4x112_seeds": {
+   "key": "cell_1e14_4x112_seeds",
+   "value": 1,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_6x128_loss": {
+   "key": "cell_1e14_6x128_loss",
+   "value": 1.299620285256362,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_6x128_D_M": {
+   "key": "cell_1e14_6x128_D_M",
+   "value": 12.98944,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_6x128_steps": {
+   "key": "cell_1e14_6x128_steps",
+   "value": 12685,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_6x128_seeds": {
+   "key": "cell_1e14_6x128_seeds",
+   "value": 1,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_8x160_loss": {
+   "key": "cell_1e14_8x160_loss",
+   "value": 1.35233544308408,
+   "fmt": ".4f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_8x160_D_M": {
+   "key": "cell_1e14_8x160_D_M",
+   "value": 6.340608,
+   "fmt": ".2f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_8x160_steps": {
+   "key": "cell_1e14_8x160_steps",
+   "value": 6192,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_runs.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cell_1e14_8x160_seeds": {
+   "key": "cell_1e14_8x160_seeds",
+   "value": 1,
+   "fmt": ".0f",
+   "source_file": "results/tables/grid_cells.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_beta1": {
+   "key": "cfg_beta1",
+   "value": 0.9,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_beta2": {
+   "key": "cfg_beta2",
+   "value": 0.99,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_weight_decay": {
+   "key": "cfg_weight_decay",
+   "value": 0.1,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_grad_clip": {
+   "key": "cfg_grad_clip",
+   "value": 1.0,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_final_lr_fraction": {
+   "key": "cfg_final_lr_fraction",
+   "value": 0.1,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_warmup_min_steps": {
+   "key": "cfg_warmup_min_steps",
+   "value": 10,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_warmup_min_frac": {
+   "key": "cfg_warmup_min_frac",
+   "value": 0.01,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_warmup_max_frac": {
+   "key": "cfg_warmup_max_frac",
+   "value": 0.2,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_init_std": {
+   "key": "cfg_init_std",
+   "value": 0.02,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_head_dim": {
+   "key": "cfg_head_dim",
+   "value": 16,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_mlp_ratio": {
+   "key": "cfg_mlp_ratio",
+   "value": 4,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_huber_delta": {
+   "key": "cfg_huber_delta",
+   "value": 0.001,
+   "fmt": ".4f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_n_interim": {
+   "key": "cfg_n_interim",
+   "value": 10,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_interim_chars": {
+   "key": "cfg_interim_chars",
+   "value": 262144,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "cfg_D_min_M": {
+   "key": "cfg_D_min_M",
+   "value": 1,
+   "fmt": ".0f",
+   "source_file": "config.yaml",
+   "locator": "scripts/design_facts.py"
+  },
+  "env_physical_cores": {
+   "key": "env_physical_cores",
+   "value": 10,
+   "fmt": ".0f",
+   "source_file": "docs/calib/*_calibration.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "add_runs_done": {
+   "key": "add_runs_done",
+   "value": 7,
+   "fmt": ".0f",
+   "source_file": "results/runs/addendum_*.json",
+   "locator": "scripts/design_facts.py"
+  },
+  "val_bpc_min": {
+   "key": "val_bpc_min",
+   "value": 1.8749557405780537,
+   "fmt": ".3f",
+   "source_file": "results/tables/test_loss.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "test_bpc_min": {
+   "key": "test_bpc_min",
+   "value": 1.9483102557543392,
+   "fmt": ".3f",
+   "source_file": "results/tables/test_loss.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "range_n_excl_05": {
+   "key": "range_n_excl_05",
+   "value": 23,
+   "fmt": ".0f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/design_facts.py"
+  },
+  "range_n_with_interval": {
+   "key": "range_n_with_interval",
+   "value": 35,
+   "fmt": ".0f",
+   "source_file": "results/tables/range_table.csv",
+   "locator": "scripts/design_facts.py"
   }
  }
 }

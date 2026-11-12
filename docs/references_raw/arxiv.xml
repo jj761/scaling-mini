@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/K+4zpmiN2Rq1NssKZfvjxPE9ocA</id>
+  <title>arXiv Query: search_query=&amp;id_list=1706.03762,1711.05101,1712.00409,1808.04444,2404.10102,1912.01703&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-12T15:40:16Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=1706.03762,1711.05101,1712.00409,1808.04444,2404.10102,1912.01703" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>6</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/1808.04444v2</id>
+    <title>Character-Level Language Modeling with Deeper Self-Attention</title>
+    <updated>2018-12-10T17:08:57Z</updated>
+    <link href="https://arxiv.org/abs/1808.04444v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1808.04444v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>LSTMs and other RNN variants have shown strong performance on character-level language modeling. These models are typically trained using truncated backpropagation through time, and it is common to assume that their success stems from their ability to remember long-term contexts. In this paper, we show that a deep (64-layer) transformer model with fixed context outperforms RNN variants by a large margin, achieving state of the art on two popular benchmarks: 1.13 bits per character on text8 and 1.06 on enwik8. To get good results at this depth, we show that it is important to add auxiliary losses, both at intermediate network layers and intermediate sequence positions.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2018-08-09T18:44:38Z</published>
+    <arxiv:comment>8 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Rami Al-Rfou</name>
+    </author>
+    <author>
+      <name>Dokook Choe</name>
+    </author>
+    <author>
+      <name>Noah Constant</name>
+    </author>
+    <author>
+      <name>Mandy Guo</name>
+    </author>
+    <author>
+      <name>Llion Jones</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1711.05101v3</id>
+    <title>Decoupled Weight Decay Regularization</title>
+    <updated>2019-01-04T21:01:49Z</updated>
+    <link href="https://arxiv.org/abs/1711.05101v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1711.05101v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>L$_2$ regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is \emph{not} the case for adaptive gradient algorithms, such as Adam. While common implementations of these algorithms employ L$_2$ regularization (often calling it "weight decay" in what may be misleading due to the inequivalence we expose), we propose a simple modification to recover the original formulation of weight decay regularization by \emph{decoupling} the weight decay from the optimization steps taken w.r.t. the loss function. We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam and (ii) substantially improves Adam's generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter). Our proposed decoupled weight decay has already been adopted by many researchers, and the community has implemented it in TensorFlow and PyTorch; the complete source code for our experiments is available at https://github.com/loshchil/AdamW-and-SGDW</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.NE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.OC" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-11-14T14:24:06Z</published>
+    <arxiv:comment>Published as a conference paper at ICLR 2019</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Ilya Loshchilov</name>
+    </author>
+    <author>
+      <name>Frank Hutter</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1706.03762v7</id>
+    <title>Attention Is All You Need</title>
+    <updated>2023-08-02T00:41:18Z</updated>
+    <link href="https://arxiv.org/abs/1706.03762v7" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1706.03762v7" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The dominant sequence transduction models are based on complex recurrent or convolutional neural networks in an encoder-decoder configuration. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.</summary>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-06-12T17:57:34Z</published>
+    <arxiv:comment>15 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.CL"/>
+    <author>
+      <name>Ashish Vaswani</name>
+    </author>
+    <author>
+      <name>Noam Shazeer</name>
+    </author>
+    <author>
+      <name>Niki Parmar</name>
+    </author>
+    <author>
+      <name>Jakob Uszkoreit</name>
+    </author>
+    <author>
+      <name>Llion Jones</name>
+    </author>
+    <author>
+      <name>Aidan N. Gomez</name>
+    </author>
+    <author>
+      <name>Lukasz Kaiser</name>
+    </author>
+    <author>
+      <name>Illia Polosukhin</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1712.00409v1</id>
+    <title>Deep Learning Scaling is Predictable, Empirically</title>
+    <updated>2017-12-01T17:13:14Z</updated>
+    <link href="https://arxiv.org/abs/1712.00409v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1712.00409v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep learning (DL) creates impactful advances following a virtuous recipe: model architecture search, creating large training data sets, and scaling computation. It is widely believed that growing training sets and models should improve accuracy and result in better products. As DL application domains grow, we would like a deeper understanding of the relationships between training set size, computational scale, and model accuracy improvements to advance the state-of-the-art.
+  This paper presents a large scale empirical characterization of generalization error and model size growth as training sets grow. We introduce a methodology for this measurement and test four machine learning domains: machine translation, language modeling, image processing, and speech recognition. Our empirical results show power-law generalization error scaling across a breadth of factors, resulting in power-law exponents---the "steepness" of the learning curve---yet to be explained by theoretical work. Further, model improvements only shift the error but do not appear to affect the power-law exponent. We also show that model size scales sublinearly with data size. These scaling relationships have significant implications on deep learning research, practice, and systems. They can assist model debugging, setting accuracy targets, and decisions about data set growth. They can also guide computing system design and underscore the importance of continued computational scaling.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2017-12-01T17:13:14Z</published>
+    <arxiv:comment>19 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Joel Hestness</name>
+    </author>
+    <author>
+      <name>Sharan Narang</name>
+    </author>
+    <author>
+      <name>Newsha Ardalani</name>
+    </author>
+    <author>
+      <name>Gregory Diamos</name>
+    </author>
+    <author>
+      <name>Heewoo Jun</name>
+    </author>
+    <author>
+      <name>Hassan Kianinejad</name>
+    </author>
+    <author>
+      <name>Md. Mostofa Ali Patwary</name>
+    </author>
+    <author>
+      <name>Yang Yang</name>
+    </author>
+    <author>
+      <name>Yanqi Zhou</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.10102v2</id>
+    <title>Chinchilla Scaling: A replication attempt</title>
+    <updated>2024-05-15T00:57:23Z</updated>
+    <link href="https://arxiv.org/abs/2404.10102v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.10102v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Hoffmann et al. (2022) propose three methods for estimating a compute-optimal scaling law. We attempt to replicate their third estimation procedure, which involves fitting a parametric loss function to a reconstruction of data from their plots. We find that the reported estimates are inconsistent with their first two estimation methods, fail at fitting the extracted data, and report implausibly narrow confidence intervals--intervals this narrow would require over 600,000 experiments, while they likely only ran fewer than 500. In contrast, our rederivation of the scaling law using the third approach yields results that are compatible with the findings from the first two estimation procedures described by Hoffmann et al.</summary>
+    <category term="cs.AI" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.CL" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-15T19:19:56Z</published>
+    <arxiv:primary_category term="cs.AI"/>
+    <author>
+      <name>Tamay Besiroglu</name>
+    </author>
+    <author>
+      <name>Ege Erdil</name>
+    </author>
+    <author>
+      <name>Matthew Barnett</name>
+    </author>
+    <author>
+      <name>Josh You</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/1912.01703v1</id>
+    <title>PyTorch: An Imperative Style, High-Performance Deep Learning Library</title>
+    <updated>2019-12-03T22:06:05Z</updated>
+    <link href="https://arxiv.org/abs/1912.01703v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/1912.01703v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Deep learning frameworks have often focused on either usability or speed, but not both. PyTorch is a machine learning library that shows that these two goals are in fact compatible: it provides an imperative and Pythonic programming style that supports code as a model, makes debugging easy and is consistent with other popular scientific computing libraries, while remaining efficient and supporting hardware accelerators such as GPUs.
+  In this paper, we detail the principles that drove the implementation of PyTorch and how they are reflected in its architecture. We emphasize that every aspect of PyTorch is a regular Python program under the full control of its user. We also explain how the careful and pragmatic implementation of the key components of its runtime enables them to work together to achieve compelling performance.
+  We demonstrate the efficiency of individual subsystems, as well as the overall speed of PyTorch on several common benchmarks.</summary>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.MS" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="stat.ML" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2019-12-03T22:06:05Z</published>
+    <arxiv:comment>12 pages, 3 figures, NeurIPS 2019</arxiv:comment>
+    <arxiv:primary_category term="cs.LG"/>
+    <author>
+      <name>Adam Paszke</name>
+    </author>
+    <author>
+      <name>Sam Gross</name>
+    </author>
+    <author>
+      <name>Francisco Massa</name>
+    </author>
+    <author>
+      <name>Adam Lerer</name>
+    </author>
+    <author>
+      <name>James Bradbury</name>
+    </author>
+    <author>
+      <name>Gregory Chanan</name>
+    </author>
+    <author>
+      <name>Trevor Killeen</name>
+    </author>
+    <author>
+      <name>Zeming Lin</name>
+    </author>
+    <author>
+      <name>Natalia Gimelshein</name>
+    </author>
+    <author>
+      <name>Luca Antiga</name>
+    </author>
+    <author>
+      <name>Alban Desmaison</name>
+    </author>
+    <author>
+      <name>Andreas Köpf</name>
+    </author>
+    <author>
+      <name>Edward Yang</name>
+    </author>
+    <author>
+      <name>Zach DeVito</name>
+    </author>
+    <author>
+      <name>Martin Raison</name>
+    </author>
+    <author>
+      <name>Alykhan Tejani</name>
+    </author>
+    <author>
+      <name>Sasank Chilamkurthy</name>
+    </author>
+    <author>
+      <name>Benoit Steiner</name>
+    </author>
+    <author>
+      <name>Lu Fang</name>
+    </author>
+    <author>
+      <name>Junjie Bai</name>
+    </author>
+    <author>
+      <name>Soumith Chintala</name>
+    </author>
+  </entry>
+</feed>

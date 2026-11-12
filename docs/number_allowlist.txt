@@ -52,3 +52,9 @@
 8,192   # pilot v1 batch size (docs/pilot/lr_table_v1.json)
 16,384  # pilot v1 batch size (docs/pilot/lr_table_v1.json)
 200     # T15: synthetic data sets in the coverage test (tests/test_fits.py)
+835215  # BIT Mesra postal code on the report cover (department template)
+256     # 'SHA-256', the name of the hash function
+2.5     # lower percentile of a 95% bootstrap interval (2.5th)
+97.5    # upper percentile of a 95% bootstrap interval (97.5th)
+3.13    # Python version (docs/ENV_LAPTOP-UQ9FHS9A.txt, requirements.txt)
+2.14    # PyTorch version 2.14.1+cpu (docs/ENV_LAPTOP-UQ9FHS9A.txt, requirements.txt)

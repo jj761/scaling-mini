@@ -6,6 +6,7 @@ each with its source file, so the report and slides can quote them and still pas
 from __future__ import annotations
 
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -133,7 +134,58 @@ def main() -> None:
             put(f"loo_{dname}_{m}_min", float(g.point.min()), "results/tables/leave_one_out.csv", ".3f")
             put(f"loo_{dname}_{m}_max", float(g.point.max()), "results/tables/leave_one_out.csv", ".3f")
 
+    # values the final report's tables quote (scripts/make_final_report.py), each from its own table or file
+    for L, dd in cfg.model.sizes:
+        n = n_params(L, dd, cfg.context, 27)
+        for k in ("N_nonemb", "N_emb", "N_total"):
+            put(f"size_{L}x{dd}_{k}", int(n[k]), "src/scalemini/flops.py")
+        put(f"size_{L}x{dd}_fpt", int(fpt(L, dd, cfg.context, 27)), "src/scalemini/flops.py")
+        put(f"size_{L}x{dd}_heads", dd // cfg.model.head_dim, "config.yaml")
+    iso = pd.read_csv(T / "isoflop_vertices.csv")
+    for r in iso.itertuples():
+        c = f"{r.C:.0e}".replace("+", "")
+        put(f"iso_{c}_n_sizes", int(r.n_sizes), "results/tables/isoflop_vertices.csv")
+        if r.interior:
+            put(f"iso_{c}_N_opt", float(r.N_opt), "results/tables/isoflop_vertices.csv", ".0f")
+            put(f"iso_{c}_D_opt_M", float(r.D_opt) / 1e6, "results/tables/isoflop_vertices.csv", ".1f")
+    bn = pd.read_csv(T / "budget_noise.csv")
+    for r in bn.itertuples():
+        c = f"{r.C:.0e}".replace("+", "")
+        put(f"bn_{c}_cells", int(r.n_cells), "results/tables/budget_noise.csv")
+        put(f"bn_{c}_seeds", int(r.seeds_per_cell), "results/tables/budget_noise.csv")
+        put(f"bn_{c}_df", int(r.df), "results/tables/budget_noise.csv")
+        put(f"bn_{c}_upper95", float(r.upper95), "results/tables/budget_noise.csv")
+    gc = pd.read_csv(T / "grid_cells.csv")
+    steps = pd.read_csv(T / "grid_runs.csv").groupby(["C", "L", "d"]).steps.first()
+    for r in gc.itertuples():
+        key = f"cell_{r.C:.0e}_{r.L}x{r.d}".replace("+", "")
+        put(key + "_loss", float(r.val_loss_final), "results/tables/grid_cells.csv")
+        put(key + "_D_M", float(r.D_used) / 1e6, "results/tables/grid_cells.csv", ".2f")
+        put(key + "_steps", int(steps[(r.C, r.L, r.d)]), "results/tables/grid_runs.csv")
+        put(key + "_seeds", int(r.n_seeds), "results/tables/grid_cells.csv")
+        if pd.notna(r.rel_sd):
+            put(key + "_sd", float(r.rel_sd), "results/tables/grid_cells.csv")
+    for k, v in (("cfg_beta1", cfg.optimizer.betas[0]), ("cfg_beta2", cfg.optimizer.betas[1]),
+                 ("cfg_weight_decay", cfg.optimizer.weight_decay), ("cfg_grad_clip", cfg.optimizer.grad_clip),
+                 ("cfg_final_lr_fraction", cfg.schedule.final_lr_fraction),
+                 ("cfg_warmup_min_steps", cfg.schedule.warmup_min_steps),
+                 ("cfg_warmup_min_frac", cfg.schedule.warmup_min_frac),
+                 ("cfg_warmup_max_frac", cfg.schedule.warmup_max_frac), ("cfg_init_std", cfg.model.init_std),
+                 ("cfg_head_dim", cfg.model.head_dim), ("cfg_mlp_ratio", cfg.model.mlp_ratio),
+                 ("cfg_huber_delta", cfg.fits.huber_delta), ("cfg_n_interim", cfg.eval.n_interim),
+                 ("cfg_interim_chars", cfg.eval.interim_chars), ("cfg_D_min_M", int(cfg.grid.D_min / 1e6))):
+        put(k, v, "config.yaml", "s" if isinstance(v, str) else None)
+    put("add_runs_done", int(len(list((ROOT / "results" / "runs").glob("addendum_*.json")))), "results/runs/addendum_*.json")
+    rt = pd.read_csv(T / "range_table.csv")
+    rt = rt[rt.point.notna() & rt.lo.notna()]
+    put("range_n_excl_05", int((rt.lo > 0.5).sum()), "results/tables/range_table.csv")
+    put("range_n_with_interval", int(len(rt)), "results/tables/range_table.csv")
+    tl = pd.read_csv(T / "test_loss.csv")
+    put("val_bpc_min", float(tl.val_loss_final.min() / math.log(2)), "results/tables/test_loss.csv", ".3f")
+    put("test_bpc_min", float(tl.test_loss.min() / math.log(2)), "results/tables/test_loss.csv", ".3f")
+
     cal = json.loads(next((ROOT / "docs/calib").glob("*_calibration.json")).read_text())
+    put("env_physical_cores", int(cal["physical_cores"]), "docs/calib/*_calibration.json")
     put("calib_k", cal["chosen"]["k"], "docs/calib/*_calibration.json")
     put("calib_t", cal["chosen"]["t"], "docs/calib/*_calibration.json")
 

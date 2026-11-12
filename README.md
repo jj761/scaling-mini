@@ -11,8 +11,11 @@ traces to a page in the PDF. A fresh clone reproduces the analysis byte for byte
 
 | Start here | |
 |---|---|
-| Submission report | [docs/REPORT.pdf](docs/REPORT.pdf) (8 pages + appendix) |
-| Presentation (panel) | [docs/SLIDES.pdf](docs/SLIDES.pdf) / [.pptx](docs/SLIDES.pptx) (14 slides + 3 backup) |
+| **Final project report** (department template) | [docs/FINAL_REPORT.pdf](docs/FINAL_REPORT.pdf) / [.docx](docs/FINAL_REPORT.docx) (5 chapters, 29 body pages) |
+| **Final presentation** (department guidelines) | [docs/FINAL_PRESENTATION.pdf](docs/FINAL_PRESENTATION.pdf) / [.pptx](docs/FINAL_PRESENTATION.pptx) (15 slides, speaker notes) |
+| How to finish and submit them | [docs/SUBMISSION_PLAN.md](docs/SUBMISSION_PLAN.md); team details in [docs/TEAM.json](docs/TEAM.json) |
+| Short paper-style report | [docs/REPORT.pdf](docs/REPORT.pdf) (8 pages + appendix) |
+| Presentation (panel, long) | [docs/SLIDES.pdf](docs/SLIDES.pdf) / [.pptx](docs/SLIDES.pptx) (14 slides + 3 backup) |
 | Presentation (approval, short) | [docs/APPROVAL_DECK.pdf](docs/APPROVAL_DECK.pdf) / [.pptx](docs/APPROVAL_DECK.pptx) (13 slides) |
 | Complete walkthrough for newcomers | [docs/Project_Walkthrough.pdf](docs/Project_Walkthrough.pdf) (65 pages, assumes no background) |
 | All results | [docs/RESULTS.md](docs/RESULTS.md) |

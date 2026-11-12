@@ -68,10 +68,30 @@ for (const s of C.slides) {
     sl.addText(s.footer, { x: 0.6, y: 4.6, w: 8.8, h: 0.4, fontSize: 12, color: "9FB7B9", fontFace: BODY, isTextBox: true, margin: 0 });
     continue;
   }
+  if (s.layout === "TITLE_FULL") {          // title slide with students, guide and institute (department guideline 5)
+    const sl = newSlide("TITLE_DARK", "Title");
+    if (s.logo) sl.addImage({ path: s.logo, x: 0.6, y: 0.35, w: 0.75, h: 0.74, objectName: "logo" });
+    sl.addText(s.institute, { x: 1.5, y: 0.42, w: 8.0, h: 0.6, fontSize: 12, color: "CFE3E3", fontFace: BODY, isTextBox: true, margin: 0, valign: "middle" });
+    sl.addText(s.title, { x: 0.6, y: 1.25, w: 8.8, h: 0.8, fontFace: HEAD, fontSize: 36, bold: true, color: WHITE, isTextBox: true, margin: 0, valign: "bottom" });
+    sl.addText(s.subtitle, { x: 0.6, y: 2.08, w: 8.8, h: 0.5, fontSize: 17, color: "CFE3E3", fontFace: BODY, isTextBox: true, margin: 0, valign: "top" });
+    sl.addShape(pres.shapes.LINE, { x: 0.6, y: 2.78, w: 1.2, h: 0, line: { color: AMBER, width: 2.5 } });
+    [["Submitted by", s.students, 0.6, 4.6], ["Under the guidance of", s.guide, 5.4, 4.0]].forEach(([h, lines, x, w]) => {
+      sl.addText(h.toUpperCase(), { x, y: 3.0, w, h: 0.3, fontSize: 10, bold: true, color: "8FD3D3", fontFace: BODY, charSpacing: 2, isTextBox: true, margin: 0 });
+      sl.addText(lines.map((t, i) => ({ text: t, options: { breakLine: i < lines.length - 1 } })),
+        { x, y: 3.32, w, h: 1.1, fontSize: 13, color: WHITE, fontFace: BODY, isTextBox: true, margin: 0, valign: "top", paraSpaceAfter: 3 });
+    });
+    sl.addText(s.footer, { x: 0.6, y: 4.85, w: 8.8, h: 0.35, fontSize: 11, color: "9FB7B9", fontFace: BODY, isTextBox: true, margin: 0 });
+    if (s.notes) sl.addNotes(s.notes);
+    continue;
+  }
   const dark = s.section === "Conclusion";
   const sl = newSlide(dark ? "CONTENT_DARK" : "CONTENT", s.section);
   sl.addText(s.title, { placeholder: "title" });
   const txt = dark ? WHITE : INK;
+  if (s.kicker) sl.addText(s.kicker.toUpperCase(), { x: 0.5, y: 0.12, w: 9.0, h: 0.22, fontSize: 9.5, bold: true, color: dark ? "8FD3D3" : TEAL, fontFace: BODY, charSpacing: 2, isTextBox: true, margin: 0 });
+  if (s.notes) sl.addNotes(s.notes);
+  const imgBox = (path, x, y, w, h) => sl.addImage({ path, x, y, w, h, sizing: { type: "contain", w, h } });
+  const bulletBox = (items, x, y, w, h, size = 15) => sl.addText(bullets(items, size, { color: txt }), { x, y, w, h, isTextBox: true, margin: 0, valign: "top" });
 
   if (s.layout === "STATS") {
     const n = s.stats.length, gap = 0.25, w = (9.0 - gap * (n - 1)) / n;
@@ -133,6 +153,42 @@ for (const s of C.slides) {
       sl.addText(cd.text, { x: x + 0.18, y: y + 0.6, w: w - 0.3, h: h - 0.68, fontFace: BODY, fontSize: 11.5, color: INK, isTextBox: true, margin: 0, valign: "top" });
     });
     note(sl, s.note, 4.7);
+  } else if (s.layout === "BULLETS_IMG") {      // bullets on one side, a figure on the other
+    const right = s.imageSide !== "left", iw = s.imageW || 5.0, bw = 9.0 - iw - 0.35;
+    const ix = right ? 0.5 + bw + 0.35 : 0.5, bx = right ? 0.5 : 0.5 + iw + 0.35;
+    imgBox(s.image, ix, 1.2, iw, s.caption ? 3.25 : 3.6);
+    if (s.caption) sl.addText(s.caption, { x: ix, y: 4.5, w: iw, h: 0.45, fontSize: 10, italic: true, color: GREY, fontFace: BODY, isTextBox: true, margin: 0, valign: "top" });
+    bulletBox(s.bullets, bx, 1.3, bw, 3.6, s.size || 15);
+  } else if (s.layout === "BULLETS_CHART") {
+    const ch = s.chart;
+    bulletBox(s.bullets, 0.5, 1.3, 4.3, 3.6, s.size || 15);
+    sl.addChart(pres.charts.BAR, [{ name: ch.series, labels: ch.labels, values: ch.values }], {
+      x: 5.0, y: 1.15, w: 4.5, h: 3.75, barDir: "bar", chartColors: ch.colors || [TEAL], showTitle: true, title: ch.title, titleFontSize: 11,
+      titleColor: INK, titleFontFace: BODY, showLegend: false, showValue: true, dataLabelFormatCode: ch.fmt || "0.00",
+      dataLabelPosition: "outEnd", dataLabelFontSize: 10, dataLabelColor: INK, dataLabelFontFace: BODY,
+      catAxisLabelColor: INK, valAxisLabelColor: GREY, catAxisLabelFontSize: 9.5, valAxisLabelFontSize: 9, catAxisLabelFontFace: BODY,
+      valAxisLabelFontFace: BODY, valGridLine: { color: "DDE3E6", size: 0.5 }, catGridLine: { style: "none" }, valAxisMinVal: 0,
+      valAxisMaxVal: ch.max || 1, valAxisLabelFormatCode: "0.0", catAxisOrientation: "maxMin", varyColors: !!ch.colors });
+    if (s.caption) sl.addText(s.caption, { x: 5.0, y: 4.9, w: 4.5, h: 0.3, fontSize: 9.5, italic: true, color: GREY, fontFace: BODY, isTextBox: true, margin: 0 });
+  } else if (s.layout === "IMG_STATS") {          // a figure on the left, a stack of key numbers on the right
+    imgBox(s.image, 0.5, 1.15, 5.4, 3.5);
+    s.stats.forEach((st, i) => {
+      const y = 1.2 + i * 0.95;
+      sl.addText(st.big, { x: 6.2, y, w: 3.3, h: 0.5, fontFace: HEAD, fontSize: st.size || 26, bold: true, color: i === 0 ? AMBER : TEAL, isTextBox: true, margin: 0, valign: "bottom" });
+      sl.addText(st.label, { x: 6.2, y: y + 0.5, w: 3.3, h: 0.42, fontSize: 11, color: INK, fontFace: BODY, isTextBox: true, margin: 0, valign: "top" });
+    });
+    if (s.caption) sl.addText(s.caption, { x: 0.5, y: 4.68, w: 5.4, h: 0.4, fontSize: 10, italic: true, color: GREY, fontFace: BODY, isTextBox: true, margin: 0, valign: "top" });
+  } else if (s.layout === "COLS") {               // two plain columns of bullets with headings and a thin divider
+    [["left_head", "left", 0.5], ["right_head", "right", 5.2]].forEach(([h, b, x]) => {
+      sl.addText(s[h], { x, y: 1.2, w: 4.3, h: 0.42, fontFace: HEAD, fontSize: 16, bold: true, color: dark ? "8FD3D3" : TEAL, isTextBox: true, margin: 0, valign: "middle" });
+      sl.addShape(pres.shapes.LINE, { x, y: 1.66, w: 4.3, h: 0, line: { color: dark ? "3B5163" : "C9D3DD", width: 1 } });
+      bulletBox(s[b], x, 1.8, 4.3, 3.2, s.size || 14);
+    });
+    note(sl, s.note, 4.95);
+  } else if (s.layout === "REFS") {
+    sl.addText(s.items.map((t, i) => ({ text: t, options: { bullet: { type: "number" }, breakLine: i < s.items.length - 1, paraSpaceAfter: 3,
+      fontSize: s.size || 9.5, fontFace: BODY, color: INK } })), { x: 0.5, y: 1.1, w: 9.0, h: 3.75, isTextBox: true, margin: 0, valign: "top" });
+    note(sl, s.note, 4.92);
   } else if (s.layout === "TABLE") {
     const rows = s.rows.map((r, i) => r.map((c) => ({ text: String(c), options: i === 0
       ? { bold: true, color: WHITE, fill: { color: TEAL }, fontSize: 10, fontFace: BODY }
