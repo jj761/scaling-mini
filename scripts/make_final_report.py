@@ -194,22 +194,21 @@ def content() -> Report:
     r.add(t="pagebreak")
     r.add(t="page_title", text="ABSTRACT", before=200)
     abstract = (
-        f"Training a language model under a fixed compute budget means dividing that budget between the size of the model "
-        f"and the amount of text it reads. Two influential studies disagree on how this division should change as the "
-        f"budget grows: one finds that the best model size grows almost as fast as compute, the other that model size and "
-        f"data should grow equally. This project measures the same quantity, the allocation exponent a in N<sub>opt</sub> ∝ "
-        f"C<sup>a</sup>, at a scale that a laptop CPU can afford. We implemented a GPT-style character-level language model "
-        f"in PyTorch and trained {F['design_grid_runs']} models in {F['design_cells']} combinations of compute budget "
+        f"Under a fixed compute budget, training a language model means splitting the budget between model size and the "
+        f"amount of training text. Two widely cited studies disagree on how the split should change as the budget grows: "
+        f"one finds that the best model size grows almost as fast as compute, the other that model size and data should "
+        f"grow equally. We measured the quantity in dispute, the allocation exponent a in N<sub>opt</sub> ∝ C<sup>a</sup>, "
+        f"at a scale a laptop CPU can handle. We wrote a GPT-style character-level model in PyTorch, trained "
+        f"{F['design_grid_runs']} models on the text8 corpus across {F['design_cells']} combinations of compute budget "
         f"(10<sup>12</sup> to 10<sup>14</sup> FLOPs) and model size ({F['design_N_min']:,} to {F['design_N_max']:,} "
-        f"parameters) on the text8 corpus, and fitted the loss-surface and IsoFLOP methods of the literature. "
-        f"The design and decision rules were frozen before the main experiment, compute was counted exactly including "
-        f"attention, every reported number is traced to a result file, and the analysis was reproduced from a fresh copy of "
-        f"the code. Across all {F['range_n_rows']} estimates, a lies between {F['range_a_min']:.3f} and "
-        f"{F['range_a_max']:.3f}, always above the 0.5 of the equal-split rule. The pre-registered estimate is "
-        f"{F['a_nonemb_exact']:.3f} with a 95% interval from {F['a_nonemb_exact_lo']:.3f} to {F['a_nonemb_exact_hi']:.3f}, "
-        f"which includes both values reported by the first study and excludes 0.5. The estimate depends on the fitting "
-        f"method, and the fitted loss surface misfits the smallest budgets, so the result is reported as a range. The "
-        f"findings describe small character-level models and do not settle the question for large models.")
+        f"parameters), and fitted the loss-surface and IsoFLOP methods from the literature. We fixed the design and decision "
+        f"rules before the main experiment, counted compute exactly (attention included), traced every reported number to a "
+        f"result file, and reran the analysis from a fresh copy of the code. The {F['range_n_rows']} estimates of a range "
+        f"from {F['range_a_min']:.3f} to {F['range_a_max']:.3f}, all above the 0.5 of the equal-split rule. The "
+        f"pre-registered estimate is {F['a_nonemb_exact']:.3f} (95% interval {F['a_nonemb_exact_lo']:.3f} to "
+        f"{F['a_nonemb_exact_hi']:.3f}), which contains both values reported by the first study and excludes 0.5. Because "
+        f"the estimate depends on the fitting method and the fitted surface misfits the smallest budgets, we report the "
+        f"result as a range. It applies to small character-level models and does not settle the question for large ones.")
     r.p(abstract)
     r.abstract_words = len(re.sub(r"<[^>]+>", "", abstract).split())
 
@@ -227,51 +226,46 @@ def content() -> Report:
     r.add(t="pagebreak")
     r.add(t="list_title", text="CONTENTS")
     r.add(t="toc", entries="__TOC__")
-    r.add(t="pagebreak")
-    r.add(t="list_title", text="LIST OF FIGURES")
-    r.add(t="toc", entries="__LOF__")
-    r.add(t="pagebreak")
-    r.add(t="list_title", text="LIST OF TABLES")
-    r.add(t="toc", entries="__LOT__")
+    # The lists of figures and tables were removed at the team's request (2026-11-25).
 
     # =====================================================================================================  BODY
     r.cur = r.body
     # ----------------------------------------------------------------------------------- Chapter 1
     r.chap("Introduction")
     r.h2("1.1 Background")
-    r.p("A language model assigns a probability to every possible next symbol of a text, given the symbols that come before "
-        "it. Its quality is measured by the cross-entropy loss: the average of −ln p over the symbols that actually come "
-        "next, expressed in nats. A lower loss means better prediction. Over the past decade, researchers have found that "
-        f"this loss falls in a regular way as models get larger, read more text, or are trained with more compute "
-        f"{c('hestness', 'kaplan')}. The relationship is close to a power law, which appears as a straight line when both "
-        "axes are drawn on a logarithmic scale. Such regularities are called scaling laws.")
-    r.p("Scaling laws matter because training a large model is expensive. If the law is known, a series of small training "
-        "runs can predict how a much larger run will behave and, more usefully, how a fixed compute budget should be spent "
-        "before the large run is started.")
+    r.p("Given the symbols of a text so far, a language model assigns a probability to each symbol that could come next. "
+        "We measure its quality with the cross-entropy loss, the average of −ln p over the symbols that actually follow, in "
+        "nats; lower is better. Over the past decade, researchers have found that this loss falls in a regular way as models "
+        f"get larger, read more text or use more training compute {c('hestness', 'kaplan')}. The relationship is close to a "
+        "power law, so it shows up as a straight line when both axes are logarithmic. These regularities are called "
+        "scaling laws.")
+    r.p("They are useful because large models are expensive to train. Once the law is known, a series of small runs can "
+        "predict how a much larger run will behave and, more usefully, how to spend a fixed compute budget before the large "
+        "run starts.")
     r.h2("1.2 Problem Statement")
-    r.p(f"Training a transformer with N parameters on D tokens costs approximately C ≈ 6ND floating-point operations (FLOPs) "
-        f"{c('kaplan')}. For a fixed budget C there is a trade-off: a larger model must be trained on fewer tokens, and one "
-        "split gives the lowest loss. Writing the best split as N<sub>opt</sub>(C) and D<sub>opt</sub>(C), scaling studies "
-        "summarise how it changes with the budget by two exponents:")
+    r.p(f"Training a transformer with N parameters on D tokens takes about C ≈ 6ND floating-point operations (FLOPs) "
+        f"{c('kaplan')}. With C fixed, a larger model has to be trained on fewer tokens, and one particular split gives the "
+        "lowest loss. If the best split is written N<sub>opt</sub>(C) and D<sub>opt</sub>(C), scaling studies describe how "
+        "it moves with the budget using two exponents:")
     r.eq(r.eq_label(), "N<sub>opt</sub> ∝ C<sup>a</sup>,     D<sub>opt</sub> ∝ C<sup>b</sup>,     a + b ≈ 1")
-    r.p(f"Kaplan et al. {c('kaplan')} report a = {val('K5')} when compute is adjusted for batch size and {val('K6')} against "
-        f"the compute actually spent with their fixed batch size, and conclude that additional compute should go mostly into "
-        f"larger models. Hoffmann et al. {c('hoffmann')} estimate the exponent with three independent methods and obtain "
-        f"values between 0.46 and 0.50: model size and data should grow at the same rate. The two answers lead to very "
-        f"different training plans for the same budget.")
-    r.p("<b>Problem.</b> Measure the allocation exponent a under controlled, fully recorded conditions, determine which of the "
-        "published values the measurements are consistent with, and establish how much the answer depends on choices made "
-        "in the experiment and the analysis.")
+    r.p(f"Kaplan et al. {c('kaplan')} report a = {val('K5')} when compute is adjusted for batch size, and {val('K6')} when "
+        f"it is measured against the compute their fixed batch size actually used. They conclude that most extra compute "
+        f"should go into larger models. Hoffmann et al. {c('hoffmann')} estimate the exponent with three independent "
+        f"methods, get values between 0.46 and 0.50, and conclude that model size and data should grow at the same rate. "
+        f"For the same budget, the two answers give very different training plans.")
+    r.p("<b>Problem.</b> Measure the allocation exponent a under controlled conditions with every run recorded, find out "
+        "which of the published values the measurements agree with, and work out how much the answer depends on choices "
+        "made in the experiment and in the analysis.")
     r.h2("1.3 Motivation")
     r.p(f"Later studies found that much of the disagreement comes from how the experiments were run and counted: whether the "
         f"compute of the output layer is included, how long the learning-rate warmup lasts, whether the optimiser is tuned "
-        f"separately for each model size, and whether embedding parameters are counted {c('porian', 'pearce')}. An exponent is "
-        "therefore only as trustworthy as the procedure that produced it.")
-    r.p("A small experiment can afford what large studies usually cannot: repeating every cell with several random seeds, "
-        "recording every run, and refitting the result under different counting conventions and fitting methods. This makes "
-        "it possible to see how fragile an allocation exponent is, which is useful to anyone who reads a scaling-law result. "
-        "Building the full pipeline, from data preparation and model code to curve fitting and statistical inference, is "
-        "also a demanding exercise in machine-learning engineering and experimental design.")
+        f"separately for each model size, and whether embedding parameters are counted {c('porian', 'pearce')}. An exponent "
+        "therefore cannot be judged without knowing the procedure behind it.")
+    r.p("A small experiment can do things that large studies usually cannot afford. It can repeat every cell with several "
+        "random seeds, keep a record of every run, and refit the result under different counting conventions and fitting "
+        "methods. That shows how much an allocation exponent moves when these choices change, which is worth knowing when "
+        "reading any scaling-law result. Building the full pipeline, from data preparation and model code to curve fitting "
+        "and statistical inference, was also substantial practice in machine-learning engineering and experimental design.")
     r.h2("1.4 Objectives")
     r.add(t="numbered", items=[
         "Implement a GPT-style character-level language model and a training pipeline that runs on a laptop CPU, with "
@@ -287,7 +281,7 @@ def content() -> Report:
         "code."])
     r.h2("1.5 Research Questions")
     t_rq = r.tab_label()
-    r.p(f"The objectives are made precise as five research questions ({t_rq}).")
+    r.p(f"{t_rq} turns the objectives into five research questions.")
     r.table(t_rq, "Research questions and how each is answered", [
         ["ID", "Question", "How it is answered"],
         ["RQ1", "Does loss fall as a power law in model size N when data is fixed?",
@@ -301,10 +295,11 @@ def content() -> Report:
         widths=[0.6, 3.2, 3.6])
     r.h2("1.6 Scope of the Work")
     r.p(f"The study covers decoder-only transformers with {F['design_N_min']:,} to {F['design_N_max']:,} non-embedding "
-        f"parameters, trained once over their share of the character-level text8 corpus, with compute budgets from "
-        f"{E(12)} to {E(14)} FLOPs, on a single laptop CPU. It does not study large models, word-piece tokenisation or other "
-        "corpora, and it does not claim to decide which published exponent holds at large scale. Differences from the papers "
-        "are reported as results, together with the reasons that this experiment can and cannot identify.")
+        f"parameters, each trained for a single pass over its share of the character-level text8 corpus, at compute budgets "
+        f"from {E(12)} to {E(14)} FLOPs, all on one laptop CPU. Large models, word-piece tokenisation and other corpora are "
+        "outside its scope, and it makes no claim about which published exponent holds at large scale. Where our results "
+        "differ from the papers, we report the difference as a result and say which possible causes this experiment can "
+        "test and which it cannot.")
     r.h2("1.7 Organisation of the Report")
     r.p("Chapter 2 reviews the scaling-law literature and the points on which it disagrees. Chapter 3 describes the dataset, "
         "the model, the compute accounting, the experimental design, the training procedure, the fitting methods and the "
@@ -315,33 +310,33 @@ def content() -> Report:
     # ----------------------------------------------------------------------------------- Chapter 2
     r.chap("Literature Review")
     r.h2("2.1 Empirical Scaling Studies")
-    r.p(f"Hestness et al. {c('hestness')} measured how generalisation error falls as training sets grow in four domains: "
-        "machine translation, language modelling, image processing and speech recognition. They found power-law scaling "
-        "throughout, and observed that improvements to the model shifted the error curve without appearing to change its "
-        "exponent. They also reported that the model size required grows sublinearly with the size of the data. This "
-        "established the empirical basis on which later language-model scaling laws were built.")
+    r.p(f"Hestness et al. {c('hestness')} measured how generalisation error falls as the training set grows in four "
+        "domains: machine translation, language modelling, image processing and speech recognition. The error followed a "
+        "power law in every domain. Better models shifted the error curve but did not seem to change its exponent, and the "
+        "model size needed grew sublinearly with the amount of data. Later scaling laws for language models start from "
+        "these measurements.")
     r.h2("2.2 Scaling Laws for Neural Language Models")
     r.p(f"Kaplan et al. {c('kaplan')} trained transformer language models over a wide range ({val('K10')}; {loc('K10')}) and "
-        f"fitted power laws for the loss against parameters, data and compute. For models limited only by their size the "
-        f"loss falls with the non-embedding parameter count with exponent α<sub>N</sub> = {val('K1')}, and for models limited "
-        f"only by data with α<sub>D</sub> = {val('K2')} ({loc('K1')}). They estimate compute from the forward cost per token, "
-        f"{val('K9')} ({loc('K9')}), which includes the attention context term but not the output layer. Their models were "
-        f"trained with a {val('K11')} ({loc('K11')}).")
-    r.p(f"For the allocation question they report that the optimal model size grows as C<sub>min</sub><sup>{val('K5')}</sup> "
-        f"({loc('K5')}), where C<sub>min</sub> is compute adjusted for the batch size. Fitting the same optimal points against "
-        f"the compute actually spent with a fixed batch gives {val('K6')} ({loc('K6')}). Both values are printed in the paper. "
-        "Because this project also trains with a fixed batch, 0.88 is the like-for-like reference for our measurements, "
-        "whereas 0.73 is the value that is usually quoted.")
+        f"fitted power laws relating the loss to parameters, data and compute. When size is the only limit, the loss falls "
+        f"with the non-embedding parameter count with exponent α<sub>N</sub> = {val('K1')}; when data is the only limit, the "
+        f"exponent is α<sub>D</sub> = {val('K2')} ({loc('K1')}). Compute is estimated from the forward cost per token, "
+        f"{val('K9')} ({loc('K9')}), which includes the attention context term but leaves out the output layer. The models "
+        f"were trained with a {val('K11')} ({loc('K11')}).")
+    r.p(f"On allocation, they report that the optimal model size grows as C<sub>min</sub><sup>{val('K5')}</sup> "
+        f"({loc('K5')}), where C<sub>min</sub> is compute adjusted for batch size. Fitted against the compute actually spent "
+        f"with a fixed batch, the same optimal points give {val('K6')} ({loc('K6')}). The paper prints both values. The one "
+        "usually quoted is 0.73, but because we also train with a fixed batch, 0.88 is the like-for-like comparison for our "
+        "measurements.")
     r.h2("2.3 Compute-Optimal Training")
     t_h, t_p, t_pos = r.tab_label(), r.tab_label(), r.tab_label()
     r.p(f"Hoffmann et al. {c('hoffmann')} trained {val('H7')} ({loc('H7')}) and concluded that model size and the number of "
-        f"training tokens should be scaled equally. They estimated the allocation in three independent ways ({t_h}). The "
-        "third approach fits a parametric loss surface to all runs at once:")
+        f"training tokens should be scaled in equal proportion. They estimated the allocation in three independent ways "
+        f"({t_h}); the third fits a parametric loss surface to all runs at once:")
     e_surf = r.eq_label()
     r.eq(e_surf, "L(N, D) = E + A / N<sup>α</sup> + B / D<sup>β</sup>")
-    r.p(f"Here E is the loss that no model reaches, A/N<sup>α</sup> the penalty for a finite model and B/D<sup>β</sup> the "
-        f"penalty for finite data. Their fitted constants are {val('H4')} ({loc('H4')}), obtained with a {val('H5')} "
-        f"({loc('H5')}). They count {val('H8')} ({loc('H8')}). They also report on learning-rate schedules: "
+    r.p(f"Here E is the loss no model can reach, A/N<sup>α</sup> is the penalty for a finite model and B/D<sup>β</sup> the "
+        f"penalty for finite data. The fitted constants are {val('H4')} ({loc('H4')}), obtained with a {val('H5')} "
+        f"({loc('H5')}). For compute, the paper counts {val('H8')} ({loc('H8')}). On learning-rate schedules it reports: "
         f"{val('H9')} ({loc('H9')}).")
     r.table(t_h, "The three estimation approaches of Hoffmann et al. (values as printed, 10th to 90th percentile)", [
         ["Approach", "Idea", "Reported result", "Location"],
@@ -350,10 +345,10 @@ def content() -> Report:
         ["3. Parametric surface", f"Fit Equation {e_surf} and minimise it at fixed compute", val("H3"), loc("H3")]],
         widths=[1.7, 2.6, 2.5, 1.2], font=10)
     r.h2("2.4 Explaining the Disagreement")
-    r.p(f"Porian et al. {c('porian')} reproduced Kaplan's procedure and then removed the gap to Hoffmann's result one "
-        f"correction at a time ({t_p}). Counting the compute of the last layer, correcting the warmup length, matching "
-        "the cosine decay to the run length and tuning the optimiser for each model size each lowered the exponent, until "
-        "it agreed with the Chinchilla value.")
+    r.p(f"Porian et al. {c('porian')} reproduced Kaplan's procedure and then closed the gap to Hoffmann's result one "
+        f"correction at a time ({t_p}). Four changes each lowered the exponent: counting the compute of the last layer, "
+        "fixing the warmup length, matching the cosine decay to the run length and tuning the optimiser for each model "
+        "size. After all four, the exponent agreed with the Chinchilla value.")
     r.table(t_p, f"The step-by-step corrections of Porian et al. ({loc('P2')})", [
         ["Step", "Change to the training procedure", "Exponent a (OpenWebText2; RefinedWeb)"],
         ["0", "Reproduce Kaplan's setup", val("P2")],
@@ -364,29 +359,29 @@ def content() -> Report:
         widths=[0.6, 3.3, 4.2], font=10)
     r.p(f"Pearce and Song {c('pearce')} argue that {val('S1')} ({loc('S1')}). In their simulation the two conventions give "
         f"{val('S3')} ({loc('S3')}), and they recommend that future studies {val('S2')} ({loc('S2')}).")
-    r.p(f"Besiroglu et al. {c('besiroglu')} attempted to replicate Hoffmann's third approach from data reconstructed from the "
-        "published plots. They found the reported estimates inconsistent with the first two approaches and the reported "
-        "confidence intervals implausibly narrow, while their own re-derivation agreed with approaches 1 and 2. We observed "
-        f"the same symptom while extracting values for this project: in Hoffmann's Table 2 the approach-3 point estimate "
-        f"for a lies outside its own printed interval ({val('H3').split(';')[0]}).")
+    r.p(f"Besiroglu et al. {c('besiroglu')} tried to replicate Hoffmann's third approach using data reconstructed from the "
+        "published plots. In their analysis the reported estimates did not agree with the first two approaches and the "
+        "confidence intervals were implausibly narrow, while their own re-derivation matched approaches 1 and 2. We ran "
+        f"into a related problem while extracting values for this project: in Hoffmann's Table 2, the approach-3 point "
+        f"estimate for a lies outside its own printed interval ({val('H3').split(';')[0]}).")
     r.h2("2.5 Transformer Language Models")
-    r.p(f"The transformer {c('vaswani')} replaced recurrence with attention, which lets every position of a sequence combine "
-        "information from other positions in a single step. A decoder-only language model restricts each position to the "
-        "positions before it (causal attention), so it can be trained to predict the next symbol at every position at once. "
-        f"Al-Rfou et al. {c('alrfou')} showed that a deep (64-layer) transformer with a fixed context reaches 1.13 bits per "
-        "character on text8, the corpus used in this project. Our models are far smaller and each reads at most 90 million "
-        f"characters once, so our best validation loss, {F['val_loss_min']:.4f} nats ({F['val_bpc_min']:.3f} bits) per "
-        "character, is not comparable with that result; the aim here is the scaling relationship, not the best possible "
-        f"model. We train with AdamW, which decouples weight decay from the gradient step {c('adamw')}, implemented in "
-        f"PyTorch {c('pytorch')}.")
+    r.p(f"The transformer {c('vaswani')} replaced recurrence with attention, so each position in a sequence can draw on "
+        "information from other positions in one step. In a decoder-only language model each position can attend only to "
+        "earlier ones (causal attention), which lets the model learn to predict the next symbol at every position in "
+        f"parallel. Al-Rfou et al. {c('alrfou')} reached 1.13 bits per character on text8, the corpus we use, with a deep "
+        "(64-layer) transformer and a fixed context. Our models are much smaller and each reads at most 90 million "
+        f"characters, once. Our best validation loss, {F['val_loss_min']:.4f} nats ({F['val_bpc_min']:.3f} bits) per "
+        "character, is therefore not comparable with theirs. This project is about the scaling relationship, and we made "
+        f"no attempt to build the strongest model. For training we use AdamW, which decouples weight decay from the "
+        f"gradient step {c('adamw')}, as implemented in PyTorch {c('pytorch')}.")
     r.h2("2.6 Research Gap")
     r.p("The published studies differ in scale, data, counting conventions and fitting methods, and the later papers show that "
-        f"these choices move the exponent by amounts comparable to the disagreement itself ({t_pos}). What is missing for a "
-        "reader who wants to understand such results is a small, fully recorded experiment in which each of these choices can "
-        "be varied and its effect measured, with uncertainty intervals, and in which every comparison with a paper states "
-        "whether the definitions match. This project provides such an experiment. It also borrows two practices that are "
-        f"common in other empirical sciences but rare in scaling-law work: resampling-based uncertainty {c('efron')} and "
-        f"pre-registration of the design and decision rules before the data are collected {c('nosek')}.")
+        f"these choices can move the exponent about as much as the disagreement itself ({t_pos}). The studies reviewed here "
+        "do not include a small, fully recorded experiment in which each of these choices is varied and its effect measured "
+        "with uncertainty intervals, and in which every comparison with a paper says whether the definitions match. This "
+        "project sets out to be one. We also use two practices that are common in other empirical sciences but rare in "
+        f"scaling-law work: resampling-based uncertainty {c('efron')} and pre-registering the design and decision rules "
+        f"before collecting data {c('nosek')}.")
     r.table(t_pos, "Positioning of this work among the reviewed studies", [
         ["Study", "Scale studied", "Allocation methods", "Reported a"],
         [f"Kaplan et al. {c('kaplan')}", val("K10"), "Optimal points from training curves",
@@ -405,21 +400,22 @@ def content() -> Report:
     a_run, a_iso, a_boot = r.alg_label(), r.alg_label(), r.alg_label()
     r.h2("3.1 Overview of the Approach")
     fl = r.fig_label()
-    r.p(f"The work was organised in three phases ({fl}). In the design phase we prepared the data, implemented and tested "
-        "the model and its compute accounting, and ran pilot studies to choose the training settings; the phase ended by "
-        "freezing the design and the decision rules in writing (git tag protocol-v1). In the experiment phase every planned "
-        "run was trained and recorded. In the analysis phase we fitted the scaling laws, estimated uncertainty, applied the "
-        "frozen decision rules and verified the results, the paper values and the reproducibility of the whole chain.")
+    r.p(f"The work had three phases ({fl}). First, in the design phase, we prepared the data, wrote and tested the model and "
+        "its compute accounting, and ran pilot studies to choose the training settings. This phase ended when we froze the "
+        "design and the decision rules in writing (git tag protocol-v1). Next, in the experiment phase, we trained and "
+        "recorded every planned run. Finally, in the analysis phase, we fitted the scaling laws, estimated uncertainty and "
+        "applied the frozen decision rules. We also checked the results and the values taken from the papers, and confirmed "
+        "that the whole chain could be reproduced.")
     r.figure(fl, "figR1_methodology", "Methodology: the three phases of the project and the steps within each.", 15.5)
     r.h2("3.2 Dataset Description")
-    r.p(f"We use text8 {c('text8')}: the first 10<sup>8</sup> bytes of a cleaned English Wikipedia dump of 2006-03-03. Cleaning "
-        "lower-cases the text and keeps only the letters a to z and the space; digits are spelled out as words. The corpus "
-        "therefore contains exactly 27 distinct symbols. The text begins:")
+    r.p(f"We use text8 {c('text8')}, the first 10<sup>8</sup> bytes of an English Wikipedia dump from 2006-03-03 after "
+        "cleaning. The cleaning lower-cases the text, spells digits out as words and keeps only the letters a to z and the "
+        "space, so the corpus has exactly 27 distinct symbols. It begins:")
     r.p("<i>anarchism originated as a term of abuse first used against early working class radicals including the diggers of "
         "the english revolution and the sans culottes of the french revolution ...</i>", align="left")
-    r.p("Each character is stored as one byte holding its index (0 to 26), in one binary file per split. The splits are "
-        "contiguous blocks of the file, so no sentence is shared between them, and the vocabulary is built from the "
-        f"training split alone. {t_ds} summarises the dataset and how each part is used.")
+    r.p("We store each character as one byte holding its index (0 to 26), with one binary file per split. Each split is a "
+        "contiguous block of the file, so no sentence appears in two splits, and the vocabulary comes from the training "
+        f"split alone. {t_ds} summarises the dataset and what each part is used for.")
     r.table(t_ds, "Description of the dataset (text8) and its use", [
         ["Property", "Value", "Use in this project"],
         ["Source", "First 10<sup>8</sup> bytes of cleaned English Wikipedia (dump of 2006-03-03)", "Downloaded and checked against the source page's MD5"],
@@ -431,18 +427,19 @@ def content() -> Report:
         ["Test split", f"positions 95M to 100M ({F['design_test_chars']:,} characters)", "Evaluated once, after the analysis was final"],
         ["Integrity", "SHA-256 of every split recorded", "Verified by python tasks.py data --verify"]],
         widths=[1.4, 3.3, 3.3], font=10)
-    r.p(f"Training reads <i>windows</i> of {F['design_ctx']} consecutive characters plus the next character as the final "
-        "target. The training text is cut into non-overlapping windows; each run draws a seeded random permutation of the "
-        "windows and takes exactly as many as it needs. No window is used twice within a run (a single pass), and asking for "
-        "more windows than exist raises an error, so data can never be repeated silently.")
+    r.p(f"Training uses <i>windows</i> of {F['design_ctx']} consecutive characters, plus the next character as the final "
+        "target. We cut the training text into non-overlapping windows. Each run shuffles them with a seeded random "
+        "permutation and takes exactly as many as it needs. No window is used twice in a run, so each run is a single pass "
+        "over its data, and a run that asks for more windows than exist stops with an error. Data therefore cannot be "
+        "repeated without our noticing.")
     r.h2("3.3 Model Architecture")
     fa = r.fig_label()
-    r.p(f"The model ({fa}) is a pre-LayerNorm decoder-only transformer {c('vaswani')}. Characters are mapped to vectors "
-        f"of width d by a token embedding and added to a learned position embedding. The sequence then passes through L "
-        f"identical blocks, each consisting of causal self-attention with heads of dimension {F['cfg_head_dim']} and a "
-        f"two-layer MLP of width {F['cfg_mlp_ratio']}d with GELU activation, each preceded by a LayerNorm and wrapped in a "
-        "residual connection. A final LayerNorm is followed by the output layer, which reuses the token embedding (tied "
-        "weights) to produce 27 scores. There are no bias terms and no dropout. The number of non-embedding parameters is")
+    r.p(f"The model ({fa}) is a pre-LayerNorm decoder-only transformer {c('vaswani')}. A token embedding maps each "
+        f"character to a vector of width d, and a learned position embedding is added to it. The sequence then goes through "
+        f"L identical blocks. Each block has causal self-attention with heads of dimension {F['cfg_head_dim']} and a "
+        f"two-layer MLP of width {F['cfg_mlp_ratio']}d with GELU activation; both sub-layers come after a LayerNorm and sit "
+        "inside a residual connection. After a final LayerNorm, the output layer reuses the token embedding (tied weights) "
+        "to produce 27 scores. The model has no bias terms and no dropout. Its number of non-embedding parameters is")
     r.eq(e_N, "N = L (12d<sup>2</sup> + 2d) + d")
     r.p("where 12d<sup>2</sup> counts the attention and MLP weight matrices of a block, 2d its two LayerNorms, and the final d "
         f"the last LayerNorm. {t_sz} lists the eight model sizes.")
@@ -456,34 +453,35 @@ def content() -> Report:
             widths=[1.2, 0.8, 1.6, 1.4, 1.4, 1.7], font=10, align=["center"] + ["right"] * 5)
     r.h2("3.4 Compute Accounting")
     r.p(f"The usual estimate of training compute, 6N FLOPs per token, ignores attention and the output layer. At our scale "
-        f"these terms are not negligible, so we count the training FLOPs per character as")
+        f"those terms are too large to ignore, so we count the training FLOPs per character as")
     r.eq(e_f, "f(L, d) = 3 · (2N + 2·L·n<sub>ctx</sub>·d + 2·V·d)")
-    r.p(f"The first term counts one multiplication and one addition per weight in the forward pass; the second is the "
-        f"attention over the context of n<sub>ctx</sub> = {F['design_ctx']} positions, halved on average by the causal mask, "
-        f"in the form used by Kaplan et al. ({loc('K9')}); the third is the output layer with V = {F['design_vocab']}; and the "
-        f"factor 3 accounts for the backward pass. For the smallest model, (2,32), this gives {F['design_fpt_2x32']:,} FLOPs "
-        f"per character, of which attention is {pc('design_attn_share_2x32', 0)}: {pc('design_attn_over_6N_2x32', 0)} more "
-        f"than the 6N estimate. The output layer is at most {pc('design_head_share_2x32', 1)}, because the vocabulary is tiny. "
-        "LayerNorm, softmax and GELU are not counted, so 'exact' is a convention, checked against PyTorch's own FLOP counter "
-        "for the matrix terms. For a budget C, a model of size (L, d) is trained on")
+    r.p(f"The first term counts one multiplication and one addition per weight in the forward pass. The second is attention "
+        f"over a context of n<sub>ctx</sub> = {F['design_ctx']} positions, halved on average by the causal mask, in the form "
+        f"Kaplan et al. use ({loc('K9')}). The third is the output layer with V = {F['design_vocab']}, and the factor 3 covers "
+        f"the backward pass. For the smallest model, (2,32), this comes to {F['design_fpt_2x32']:,} FLOPs per character. "
+        f"Attention makes up {pc('design_attn_share_2x32', 0)} of that, adding {pc('design_attn_over_6N_2x32', 0)} on top "
+        f"of the 6N estimate. Because the vocabulary is tiny, the output layer is at most {pc('design_head_share_2x32', 1)}. "
+        "We do not count LayerNorm, softmax or GELU, so 'exact' is a convention; we checked the matrix terms against "
+        "PyTorch's own FLOP counter. For a budget C, a model of size (L, d) is trained on")
     r.eq(e_D, "D = C / f(L, d)")
     r.p("characters, rounded down to whole optimiser steps.")
     r.h2("3.5 Experimental Design")
     fg = r.fig_label()
     r.p(f"The experiment crosses five compute budgets, 10<sup>12</sup>, 3·10<sup>12</sup>, 10<sup>13</sup>, 3·10<sup>13</sup> "
-        f"and 10<sup>14</sup> FLOPs, with the eight model sizes ({fg}). A combination is a <i>cell</i>. It is feasible "
-        f"when Equation {e_D} gives between {F['cfg_D_min_M']} million characters (enough optimiser steps) and "
-        f"{F['design_D_max_M']} million (the size of the training split, so that no text is repeated), which leaves "
-        f"{F['design_cells']} cells. Pilot measurements showed that short runs are noisy, so cells were repeated with more "
-        f"random seeds where runs are short: 6 seeds at the two smallest budgets, 4 at 10<sup>13</sup>, 2 at "
-        f"3·10<sup>13</sup> and 1 at 10<sup>14</sup>, giving {F['design_grid_runs']} runs. Each cell's loss is the geometric "
-        f"mean over its seeds. Two supporting <i>slices</i> answer RQ1 and RQ2: five sizes trained on the same 15 million "
-        f"characters, and size (4,80) trained on six amounts of data, each with two seeds ({F['design_slice_runs']} runs).")
+        f"and 10<sup>14</sup> FLOPs, with the eight model sizes ({fg}). We call each combination a <i>cell</i>. A cell is "
+        f"feasible when Equation {e_D} gives at least {F['cfg_D_min_M']} million characters, so that the run has enough "
+        f"optimiser steps, and at most {F['design_D_max_M']} million, the size of the training split, so that no text is "
+        f"repeated. That leaves {F['design_cells']} cells. The pilots showed that short runs are noisy, so cells with short "
+        f"runs got more random seeds: 6 at the two smallest budgets, 4 at 10<sup>13</sup>, 2 at 3·10<sup>13</sup> and 1 at "
+        f"10<sup>14</sup>, for {F['design_grid_runs']} runs in total. A cell's loss is the geometric mean over its seeds. "
+        f"Two smaller experiments, the <i>slices</i>, answer RQ1 and RQ2. One trains five sizes on the same 15 million "
+        f"characters; the other trains size (4,80) on six amounts of data. Both use two seeds per point "
+        f"({F['design_slice_runs']} runs).")
     r.figure(fg, "figR3_grid", "The experimental grid: each feasible cell with its training data and number of seeds, and the "
              "interpolated position of the IsoFLOP optimum at each budget.", 15.5)
     r.h2("3.6 Training Procedure")
-    r.p(f"{t_set} lists the training settings, which are the same for every run except for the data size, the number of steps "
-        "and the learning rate, which are set by the formulas below.")
+    r.p(f"{t_set} lists the training settings. They are the same for every run, apart from the data size, the number of "
+        "steps and the learning rate, which come from the formulas below.")
     r.table(t_set, "Training settings (config.yaml, frozen at protocol-v1)", [
         ["Setting", "Value"],
         ["Optimiser", f"AdamW {c('adamw')}, β<sub>1</sub> = {F['cfg_beta1']}, β<sub>2</sub> = {F['cfg_beta2']}"],
@@ -496,8 +494,8 @@ def content() -> Report:
         ["Precision and hardware", f"32-bit floating point on CPU; {F['calib_k']} processes × {F['calib_t']} threads"],
         ["Checkpoints and evaluation", f"state saved every 10% of steps; {F['cfg_n_interim']} intermediate validation points; final loss on 2M validation characters"]],
         widths=[2.2, 5.8], font=10)
-    r.p("The warmup lasts roughly as many characters as the model has parameters, a rule taken from Porian et al. "
-        f"({loc('P8')}), with a floor added because the raw rule gave only two warmup steps to the smallest model:")
+    r.p(f"Following Porian et al. ({loc('P8')}), the warmup lasts roughly as many characters as the model has parameters. "
+        "We added a floor, because the rule on its own gave the smallest model only two warmup steps:")
     r.eq(e_w, "w = clamp(⌈N<sub>total</sub> / B⌉,  max(10, ⌈0.01·S⌉),  ⌊0.2·S⌋)")
     r.p("where B is the number of characters per step and S the number of steps. After warmup the learning rate follows a "
         "cosine curve from its peak η to a tenth of the peak at the last step s = S − 1:")
@@ -521,32 +519,34 @@ def content() -> Report:
                {"text": "Write the record to a temporary file, rename it into place, release the lock."}])
     r.h2("3.7 Pilot Studies and Design Decisions")
     fp = r.fig_label()
-    r.p(f"The original build plan set the batch size from the data size. The first pilot showed that this distorted the "
-        f"results: runs had only {F['pilot1_steps_min']} to {F['pilot1_steps_max']:,} optimiser steps, and at one cell the batch "
-        f"size alone moved the loss by {F['pilot1_batch_effect']:.2f} nats, {F['pilot1_batch_ratio_to_2sd']:.1f} times the "
-        f"two-standard-deviation seed noise ({fp}). The loss was tracking the number of optimiser steps rather than the "
-        "model size and data, so a scaling law fitted to such runs would have measured an artefact of the batch rule.")
+    r.p(f"Our original build plan set the batch size from the data size. The first pilot showed that this distorted the "
+        f"results. Runs had only {F['pilot1_steps_min']} to {F['pilot1_steps_max']:,} optimiser steps, and at one cell changing "
+        f"the batch size alone moved the loss by {F['pilot1_batch_effect']:.2f} nats, {F['pilot1_batch_ratio_to_2sd']:.1f} "
+        f"times the two-standard-deviation seed noise ({fp}). The loss was following the number of optimiser steps more "
+        "closely than the model size or the data, so a scaling law fitted to these runs would mostly have measured an "
+        "artefact of the batch rule.")
     r.figure(fp, "figR4_pilot_batch", "Pilot finding: the same model trained on the same data reaches different losses depending "
              "only on the number of characters per optimiser step.", 10.5)
-    r.p(f"A dedicated batch-size study then trained three cells at four batch sizes, each with three learning rates. No single "
-        f"batch size was best everywhere, so the fallback rule fixed in advance was applied: choose the batch whose worst-case "
-        f"shortfall from the best is smallest. This selected {F['batch_chosen']} characters per step (worst-case shortfall "
-        f"{pc('batch_regret_1024')}). A second pilot fitted the learning-rate model of Equation {e_lr} and measured the seed noise "
-        f"at {pc('pilot2_noise')} per run (95% upper bound {pc('pilot2_noise_upper')}), largest for short runs: small "
-        "transformers first stay on a plateau and then start learning, and some seeds leave the plateau later than others. "
-        "This is why short cells received more seeds. Finally, the pilot's extrapolated optimum at the largest budget fell at "
-        "the edge of the feasible sizes, so the size (3,80) was added. All of these changes were made, and logged, before the "
-        "design was frozen.")
+    r.p(f"We then ran a separate batch-size study, training three cells at four batch sizes with three learning rates each. "
+        f"No batch size was best at every cell, so we used the fallback rule we had fixed in advance: pick the batch whose "
+        f"worst-case shortfall from the best is smallest. That gave {F['batch_chosen']} characters per step, with a "
+        f"worst-case shortfall of {pc('batch_regret_1024')}. A second pilot fitted the learning-rate model of Equation {e_lr} "
+        f"and measured the seed noise at {pc('pilot2_noise')} per run (95% upper bound {pc('pilot2_noise_upper')}). The noise "
+        "was largest for short runs. Small transformers sit on a plateau for a while before they start learning, and some "
+        "seeds leave it later than others, which is why short cells got more seeds. Finally, at the largest budget the "
+        "pilot's extrapolated optimum fell at the edge of the feasible sizes, so we added the size (3,80). We made and "
+        "logged all of these changes before freezing the design.")
     r.h2("3.8 Fitting the Scaling Laws")
-    r.p(f"<b>Parametric surface.</b> Equation {e_surf} is fitted to the {F['design_cells']} cell means as Hoffmann et al. did "
-        f"({loc('H5')}): we minimise the Huber loss of the difference between the logarithms of the predicted and observed "
-        f"losses, with δ = 10<sup>−3</sup>, using L-BFGS-B started from {F['design_n_starts']} random points, because the "
-        "objective has several local minima:")
+    r.p(f"<b>Parametric surface.</b> We fit Equation {e_surf} to the {F['design_cells']} cell means the way Hoffmann et al. "
+        f"did ({loc('H5')}), minimising the Huber loss of the difference between the log predicted and log observed losses, "
+        f"with δ = 10<sup>−3</sup>. The objective has several local minima, so L-BFGS-B is started from "
+        f"{F['design_n_starts']} random points:")
     r.eq(e_hub, "min<sub>E,A,B,α,β</sub>  Σ<sub>cells</sub> Huber<sub>δ</sub>( ln L̂(N<sub>i</sub>, D<sub>i</sub>) − ln L<sub>i</sub> )")
-    r.p("For each budget C the fitted surface is then minimised over N subject to f(N)·D = C, which gives N<sub>opt</sub>(C) "
-        "and D<sub>opt</sub>(C); straight lines fitted to their logarithms against ln C give a and b. A fit whose parameters "
-        "touch their bounds, or whose optimum lands on the edge of the search range, is flagged and not reported.")
-    r.p("<b>IsoFLOP minima.</b> At each budget the losses of the tested sizes form a valley. A parabola in ln N is fitted to it,")
+    r.p("For each budget C we then minimise the fitted surface over N subject to f(N)·D = C, which gives N<sub>opt</sub>(C) "
+        "and D<sub>opt</sub>(C). Straight lines through their logarithms against ln C give a and b. If a fit's parameters "
+        "touch their bounds or its optimum lands on the edge of the search range, we flag the fit and do not report it.")
+    r.p("<b>IsoFLOP minima.</b> At each budget the losses of the tested sizes form a valley, and we fit a parabola in ln N "
+        "to it,")
     r.eq(e_par, "L = c<sub>0</sub> + c<sub>1</sub> ln N + c<sub>2</sub> (ln N)<sup>2</sup>,     N<sub>opt</sub> = exp(−c<sub>1</sub> / 2c<sub>2</sub>)")
     r.p(f"and the slope of ln N<sub>opt</sub> against ln C across budgets is a ({a_iso}).")
     r.add(t="algorithm", title=f"{a_iso} IsoFLOP estimate of the allocation exponent", io=[
@@ -558,12 +558,11 @@ def content() -> Report:
                {"text": "If fewer than 3 budgets are accepted, return 'not estimable'."},
                {"text": "Fit ln N<sub>opt</sub> = a ln C + k by least squares over the accepted budgets; return a."}])
     r.h2("3.9 Uncertainty and Decision Rules")
-    r.p(f"Each exponent is reported with a 95% interval from two bootstraps {c('efron')}. The <i>noise bootstrap</i> "
-        f"({a_boot}) perturbs each cell at its own measured noise level and refits everything; the same perturbed data "
-        f"are used for all four counting conventions, so differences between conventions are estimated in pairs. The "
-        f"<i>case bootstrap</i> resamples runs within each budget. The reported interval is the wider of the two. On "
-        f"synthetic data generated from a known surface, the noise-bootstrap intervals contained the true exponent 94% of the "
-        "time.")
+    r.p(f"Every exponent comes with a 95% interval from two bootstraps {c('efron')}. The <i>noise bootstrap</i> "
+        f"({a_boot}) perturbs each cell by its own measured noise level and refits everything. All four counting conventions "
+        f"use the same perturbed data, so the differences between conventions are estimated in pairs. The <i>case "
+        f"bootstrap</i> resamples runs within each budget. We report whichever of the two intervals is wider. On synthetic "
+        f"data generated from a known surface, the noise-bootstrap intervals contained the true exponent 94% of the time.")
     r.add(t="algorithm", title=f"{a_boot} Noise bootstrap", io=[
         "<b>Input:</b> cell means L<sub>i</sub>, fitted surface L̂, per-cell noise σ<sub>i</sub>, number of resamples B",
         "<b>Output:</b> 95% interval for each exponent"],
@@ -573,8 +572,8 @@ def content() -> Report:
                         "L̂<sub>i</sub> · exp(ε<sub>i</sub>)", "depth": 1},
                {"text": "refit the surface and the IsoFLOP parabolas; record a and b under every convention", "depth": 1},
                {"text": "Return the 2.5th and 97.5th percentiles of each recorded exponent."}])
-    r.p(f"The verdicts are worded by rules that were written down before the main experiment {c('nosek')} ({t_rules}). The "
-        "most important is R3: it compares an interval with Kaplan's 0.73 and Hoffmann's 0.5 and allows only four "
+    r.p(f"The wording of each verdict follows rules we wrote down before the main experiment {c('nosek')} ({t_rules}). The "
+        "most important is R3. It compares an interval with Kaplan's 0.73 and Hoffmann's 0.5 and allows only four possible "
         "statements.")
     r.table(t_rules, "Pre-registered decision rules (PROTOCOL.md, tag protocol-v1)", [
         ["Rule", "Statement"],
@@ -587,8 +586,8 @@ def content() -> Report:
         ["R6", "An IsoFLOP minimum counts only if it lies strictly inside the tested sizes"]],
         widths=[0.7, 7.3], font=10)
     r.h2("3.10 Implementation and Tools")
-    r.p(f"{t_tools} lists the tools and techniques used. The code is organised as a small library (data, model, compute "
-        "accounting, schedule, training, parallel runner, fitting, analysis, figures) with one command-line entry point.")
+    r.p(f"{t_tools} lists the tools and techniques we used. The code is a small library (data, model, compute accounting, "
+        "schedule, training, parallel runner, fitting, analysis, figures) with a single command-line entry point.")
     r.table(t_tools, "Tools and techniques used", [
         ["Category", "Tool or technique", "Used for"],
         ["Language and libraries", "Python 3.13; PyTorch 2.14 (CPU) " + c("pytorch") + "; NumPy, SciPy, pandas, Matplotlib",
@@ -601,15 +600,15 @@ def content() -> Report:
         ["Quality", "pytest test suite; number checker; git tags", "Correctness, traceability, reproducibility"],
         ["Documents", "python-generated Word and slide files", "Report and presentation built from the result files"]],
         widths=[1.7, 3.6, 2.7], font=10)
-    r.p(f"Listing 3.1 shows the function that implements Equation {e_f}; the training cost of every run, and therefore every "
-        "compute budget, depends on it. Its values are checked by hand-computed tests.")
+    r.p(f"Listing 3.1 shows the function that implements Equation {e_f}. Every run's training cost, and so every compute "
+        "budget, depends on it, and tests compare its output with values worked out by hand.")
     flops_src = (ROOT / "src" / "scalemini" / "flops.py").read_text(encoding="utf-8").splitlines()
     i0 = next(i for i, l in enumerate(flops_src) if l.startswith("def n_params"))
     i1 = next(i for i, l in enumerate(flops_src) if l.startswith("def run_flops"))
     r.add(t="code", caption="Listing 3.1 Parameter and FLOP counting (src/scalemini/flops.py)",
           lines=flops_src[i0:i0 + max(k for k, l in enumerate(flops_src[i0:i1]) if l.strip()) + 1])
-    r.p(f"Correctness was established by automated tests written before or with each component ({t_tests}). For the most "
-        "important tests we also checked that they fail on a deliberately broken version of the code, for example with the "
+    r.p(f"We checked correctness with automated tests written before or alongside each component ({t_tests}). For the most "
+        "important ones we also made sure they fail on a deliberately broken version of the code, for example one with the "
         "causal mask removed.")
     r.table(t_tests, "Selected automated tests", [
         ["Test", "What it checks"],
@@ -621,20 +620,20 @@ def content() -> Report:
         ["T12 to T15", "The fits recover known exponents from synthetic data; bootstrap intervals cover the truth"],
         ["T16", "Every planned run has exactly one finished record"]],
         widths=[1.4, 6.6], font=10)
-    r.p("Every number the analysis reports is written to a facts file with the table, row and column it came from, and a "
-        "checker rejects any document that contains a number that cannot be traced to that file, to the verified sheet of "
-        "paper values or to the verified reference list. This report passes that check.")
+    r.p("The analysis writes every number it reports to a facts file, together with the table, row and column it came from. "
+        "A checker rejects any document containing a number that cannot be traced to that file, to the verified sheet of "
+        "paper values or to the verified reference list. This report passes the check.")
 
     # ----------------------------------------------------------------------------------- Chapter 4
     r.chap("Experimental Results and Discussion")
     t_noise, t_iso, t_alloc, t_conv, t_samp, t_cmp = (r.tab_label() for _ in range(6))
     r.h2("4.1 Experiments Completed")
     r.p(f"All {F['design_total_frozen_runs']} frozen runs ({F['design_grid_runs']} grid runs and {F['design_slice_runs']} "
-        f"slice runs) finished without divergence or failure, and every record carries the same git commit, which descends "
-        f"from the frozen design. After the main results, {F['add_runs_done']} further runs were declared in writing and then "
-        f"run (the <i>addendum</i>): a second seed for each 10<sup>14</sup> cell, so that its noise is measured rather than "
-        f"borrowed, and a learning-rate check at one 10<sup>14</sup> cell. Including the pilots and studies, "
-        f"{F['design_runs_total']} models were trained on one laptop with {F['env_physical_cores']} CPU cores.")
+        f"slice runs) finished without diverging or failing. Every record carries the same git commit, a descendant of the "
+        f"frozen design. After the main results were in, we declared {F['add_runs_done']} more runs in writing and then ran "
+        f"them (the <i>addendum</i>). They add a second seed for each 10<sup>14</sup> cell, so that the noise there is "
+        f"measured directly instead of borrowed, and a learning-rate check at one 10<sup>14</sup> cell. Counting the pilots "
+        f"and studies, we trained {F['design_runs_total']} models on one laptop with {F['env_physical_cores']} CPU cores.")
     r.h2("4.2 Seed Noise")
     rows = [["Budget (FLOPs)", "Cells", "Seeds per cell", "Degrees of freedom", "Seed sd per run", "95% upper bound"]]
     for C in ("1e12", "3e12", "1e13", "3e13"):
@@ -643,16 +642,16 @@ def content() -> Report:
     rows.append(["1e14 (addendum)", F["bn_1e14_cells"], 2, F["add_df_1e14"], pc("add_sd_1e14"), "–"])
     r.table(t_noise, "Seed-to-seed noise of the final validation loss by budget", rows,
             widths=[1.6, 0.8, 1.2, 1.4, 1.5, 1.5], font=10, align=["left"] + ["center"] * 5)
-    r.p(f"Pooled over all replicated cells, the loss of a single run varies by {pc('sigma_seed')} between seeds (95% upper "
-        f"bound {pc('sigma_seed_upper95')}, {F['sigma_df']} degrees of freedom). This exceeds the 1% threshold of rule R5, so "
-        "exponent differences below 0.1 are not interpreted. Averaging the seeds of a cell brings the largest standard "
-        f"deviation of a cell mean down to {pc('sigma_cell_mean_max')}. Noise falls as the budget grows, because longer runs "
-        f"leave the initial plateau reliably ({t_noise}).")
+    r.p(f"Pooled over all replicated cells, a single run's loss varies by {pc('sigma_seed')} from seed to seed (95% upper "
+        f"bound {pc('sigma_seed_upper95')}, {F['sigma_df']} degrees of freedom). That is above the 1% threshold in rule R5, "
+        "so we do not interpret exponent differences smaller than 0.1. Averaging over a cell's seeds brings the largest "
+        f"standard deviation of a cell mean down to {pc('sigma_cell_mean_max')}. The noise shrinks as the budget grows, "
+        f"because longer runs reliably get off the initial plateau ({t_noise}).")
     r.h2("4.3 IsoFLOP Profiles")
     fi = r.fig_label()
-    r.p(f"{fi} is the central result of the experiment. At each budget, the loss first falls as the model grows, because "
-        "a small model cannot use the data well, and then rises again, because a large model receives too little data. The "
-        "minimum of each valley is that budget's compute-optimal model size, and it moves to larger models as compute grows "
+    r.p(f"{fi} shows the main measurement. At each budget the loss first falls as the model grows, since a small model "
+        "cannot make good use of the data, and then rises again, since a large model gets too little data. The bottom of "
+        "each valley is the compute-optimal model size for that budget, and it shifts to larger models as compute grows "
         f"({t_iso}).")
     r.figure(fi, "fig3_isoflop", "Final validation loss against model size at each budget (cell means), with the fitted "
              "IsoFLOP parabolas; vertical lines mark minima accepted under rule R6.", 13.5)
@@ -664,16 +663,17 @@ def content() -> Report:
             rows.append([C, F[f"iso_{C}_n_sizes"], "–", "–", "no (only two sizes)"])
     r.table(t_iso, "IsoFLOP minima by budget", rows, widths=[1.6, 1.2, 1.8, 2.0, 1.6], font=10,
             align=["left", "center", "right", "right", "center"])
-    r.p("The valleys are lopsided: very large models trained on very little data lose more than a symmetric parabola predicts. "
-        "This is one reason the IsoFLOP estimate is treated as an approximation and is cross-checked against the surface.")
+    r.p("The valleys are lopsided. Very large models trained on very little data do worse than a symmetric parabola "
+        "predicts, which is one reason we treat the IsoFLOP estimate as an approximation and cross-check it against the "
+        "surface.")
     r.h2("4.4 Compute-Optimal Allocation")
     fa2 = r.fig_label()
-    r.p(f"{t_alloc} gives the pre-registered estimates. The surface frontier gives a = {iv(F, 'a_nonemb_exact')}. Under rule "
-        f"R3 this is <b>{F['R3_a_nonemb_exact']}</b>: Kaplan's 0.73 lies inside the interval and Hoffmann's 0.5 does not. "
-        f"The interval also contains Kaplan's fixed-batch value 0.88, which is the like-for-like reference for our design. "
-        f"The IsoFLOP minima give {iv(F, 'a_isoflop')}, also <b>{F['R3_a_isoflop']}</b>, but only marginally, since the lower "
-        f"edge of the interval is {F['a_isoflop_lo']:.3f}. With the addendum's second seeds at 10<sup>14</sup>, the IsoFLOP "
-        f"verdict becomes '{F['rt_addendum_all_cells_a_isoflop_R3']}'. {fa2} shows the fitted relationships.")
+    r.p(f"{t_alloc} gives the pre-registered estimates. From the surface frontier, a = {iv(F, 'a_nonemb_exact')}, which rule "
+        f"R3 classes as <b>{F['R3_a_nonemb_exact']}</b>: Kaplan's 0.73 is inside the interval and Hoffmann's 0.5 is not. "
+        f"The interval also contains 0.88, Kaplan's fixed-batch value and the like-for-like reference for our design. The "
+        f"IsoFLOP minima give {iv(F, 'a_isoflop')}. That is also <b>{F['R3_a_isoflop']}</b>, but only just, as the "
+        f"interval's lower edge is {F['a_isoflop_lo']:.3f}. Adding the addendum's second seeds at 10<sup>14</sup> changes "
+        f"the IsoFLOP verdict to '{F['rt_addendum_all_cells_a_isoflop_R3']}'. {fa2} shows the fitted relationships.")
     r.table(t_alloc, "Compute-optimal allocation exponents (95% intervals)", [
         ["Estimate", "a (N<sub>opt</sub> ∝ C<sup>a</sup>)", "b (D<sub>opt</sub> ∝ C<sup>b</sup>)", "Rule R3 verdict"],
         ["Surface frontier (pre-registered headline)", iv(F, "a_nonemb_exact"), iv(F, "b_nonemb_exact"), F["R3_a_nonemb_exact"]],
@@ -689,37 +689,38 @@ def content() -> Report:
     fr = r.fig_label()
     loc_ex = pd.read_csv(T / "local_exponents.csv")
     orig = loc_ex[loc_ex.data == "original"]
-    r.p(f"A single exponent hides how much it depends on choices in the analysis. We therefore computed {F['range_n_rows']} "
-        f"estimates: three methods (surface, IsoFLOP, and IsoFLOP with a local three-point parabola), each on all cells, with "
-        f"each budget left out in turn, and without the runs shorter than 2,500 steps, for the original grid and for the grid "
-        f"with the addendum. Every point estimate lies from {rng}, and every one is above 0.5 ({fr}); the interval edges "
-        f"range from {F['range_lo_min']:.3f} to {F['range_hi_max']:.3f}. {F['range_n_excl_05']} of the "
-        f"{F['range_n_with_interval']} intervals exclude 0.5 and the rest include it, so the statement 'the exponent exceeds "
-        "0.5' holds for every point estimate but not for every interval.")
+    r.p(f"To see how much the exponent depends on choices in the analysis, we computed {F['range_n_rows']} estimates. We "
+        f"used three methods (surface, IsoFLOP, and IsoFLOP with a local three-point parabola) and ran each on all cells, "
+        f"with each budget left out in turn, and without the runs shorter than 2,500 steps, for both the original grid and "
+        f"the grid with the addendum. The point estimates run from {rng}, all above 0.5 ({fr}), and the interval edges range "
+        f"from {F['range_lo_min']:.3f} to {F['range_hi_max']:.3f}. {F['range_n_excl_05']} of the "
+        f"{F['range_n_with_interval']} intervals exclude 0.5 and the rest include it. Every point estimate puts the exponent "
+        "above 0.5, then, but not every interval does.")
     r.figure(fr, "figR5_range_compact", "Every estimate of the allocation exponent with its 95% interval, grouped by method "
              "(the full list is in docs/RESULTS.md).", 13)
-    r.p("The slope is not constant across budgets. The local exponents between consecutive IsoFLOP minima are "
+    r.p("The slope also changes across budgets. Between consecutive IsoFLOP minima, from the smallest pair of budgets to the "
+        "largest, the local exponents are "
         + ", ".join(f"{row.local_a:.3f}" for row in orig.itertuples())
-        + f" from the smallest to the largest pair of budgets, so the slope steepens towards 10<sup>14</sup>. Leaving one "
-        f"budget out, the surface estimate ranges from {F['loo_original_a_surface_min']:.3f} to "
-        f"{F['loo_original_a_surface_max']:.3f} and the IsoFLOP estimate from {F['loo_original_a_isoflop_min']:.3f} to "
-        f"{F['loo_original_a_isoflop_max']:.3f}. The surface method gives the higher values throughout. The learning-rate "
-        f"check at 10<sup>14</sup> found that half the rate was {-100 * F['add_lr_x0.5_gain']:.2f}% worse and double the rate "
-        f"{-100 * F['add_lr_x2_gain']:.2f}% worse than the rate used, so there is {F['add_lr_verdict']}.")
+        + f", so the slope gets steeper towards 10<sup>14</sup>. With one budget left out, the surface estimate ranges from "
+        f"{F['loo_original_a_surface_min']:.3f} to {F['loo_original_a_surface_max']:.3f} and the IsoFLOP estimate from "
+        f"{F['loo_original_a_isoflop_min']:.3f} to {F['loo_original_a_isoflop_max']:.3f}; the surface method gives the "
+        f"higher values throughout. In the learning-rate check at 10<sup>14</sup>, half the rate was "
+        f"{-100 * F['add_lr_x0.5_gain']:.2f}% worse than the rate used and double the rate was "
+        f"{-100 * F['add_lr_x2_gain']:.2f}% worse, so there is {F['add_lr_verdict']}.")
     r.h2("4.6 Where the Fitted Surface Fails")
     fs_ = r.fig_label()
-    r.p(f"The root-mean-square log residual of the surface fit is {pc('c4_original_rms')}, larger than the largest standard "
-        f"deviation of a cell mean ({pc('c4_original_sigma_cell_max')}), so the formula does not describe every cell within "
-        f"its noise. The misfit is organised by budget: the mean residual is {100 * F['audit_resid_mean_1e12']:+.2f}% at "
+    r.p(f"The surface fit has a root-mean-square log residual of {pc('c4_original_rms')}. That is larger than the largest "
+        f"standard deviation of a cell mean ({pc('c4_original_sigma_cell_max')}), so the formula does not fit every cell to "
+        f"within its noise. The misfit follows the budget: the mean residual is {100 * F['audit_resid_mean_1e12']:+.2f}% at "
         f"10<sup>12</sup>, {100 * F['audit_resid_mean_3e12']:+.2f}% at 3·10<sup>12</sup> and "
-        f"{100 * F['audit_resid_mean_1e13']:+.2f}% at 10<sup>13</sup>, and close to zero at the larger budgets. It is not "
-        f"confined to short runs ({fs_}): of the {F['audit_n_short']} cells trained for fewer than 2,500 steps, only "
+        f"{100 * F['audit_resid_mean_1e13']:+.2f}% at 10<sup>13</sup>, and close to zero at the larger budgets. Short runs "
+        f"do not account for all of it ({fs_}). Of the {F['audit_n_short']} cells trained for fewer than 2,500 steps, only "
         f"{F['audit_n_short_under2']} are under-predicted by more than 2%, and the largest residuals include small models "
-        f"trained for {F['audit_top1_steps']:,} and {F['audit_top3_steps']:,} steps. Optimisation-limited short runs are "
-        "therefore one candidate explanation, not an established finding. In synthetic data with a short-run penalty added "
-        f"to our fitted surface, the penalty biased a upward by at most {F['c4_kappa0.09_bias']:.3f} and left the coverage of "
-        f"the intervals at {F['c4_kappa0.09_coverage']:.2f} or more. Because the real misfit is larger than the noise, the "
-        "surface intervals are probably too narrow, which is why the range across methods is the headline result.")
+        f"trained for {F['audit_top1_steps']:,} and {F['audit_top3_steps']:,} steps. Short runs held back by optimisation "
+        "are therefore only a candidate explanation. On synthetic data, adding a short-run penalty to our fitted surface "
+        f"pushed a up by at most {F['c4_kappa0.09_bias']:.3f} and kept the coverage of the intervals at "
+        f"{F['c4_kappa0.09_coverage']:.2f} or more. Since the real misfit is larger than the noise, the surface intervals "
+        "are probably too narrow, and this is why we give the range across methods as the headline result.")
     r.figure(fs_, "figC3_step_audit", "Surface-fit residual of every cell against its number of optimiser steps; the dotted "
              "line marks 2,500 steps.", 11.5)
     r.h2("4.7 Counting Conventions")
@@ -732,27 +733,27 @@ def content() -> Report:
     r.table(t_conv, "The allocation exponent under four counting conventions (RQ4)", rows,
             widths=[2.6, 1.9, 2.1, 1.6], font=10)
     lo, hi = min(F["delta_a_point_" + k] for k, _ in convs), max(F["delta_a_point_" + k] for k, _ in convs)
-    r.p(f"The paired bootstrap detects small shifts of {lo:+.3f} to {hi:+.3f} ({t_conv}), but they are far below the 0.1 "
-        "that rule R5 allows us to interpret, so no practical convention effect is claimed. This agrees with the explanation "
-        "of Pearce and Song and of Porian et al.: with only 27 symbols, the embedding tables and the output layer that the "
-        "conventions treat differently are a small part of our models.")
+    r.p(f"The paired bootstrap picks up small shifts of {lo:+.3f} to {hi:+.3f} ({t_conv}). These are far below the 0.1 that "
+        "rule R5 lets us interpret, so we claim no practical effect of the convention. This fits the explanation given by "
+        "Pearce and Song and by Porian et al. With only 27 symbols, the embedding tables and the output layer, which are the "
+        "parts the conventions treat differently, make up a small share of our models.")
     r.h2("4.8 Power Laws in Model Size and Data")
     fpl = r.fig_label()
     r.p(f"With the data fixed at 15 million characters, the loss falls with model size as a power law with exponent "
         f"{F['L_vs_N_alpha_no_offset']:.3f} over {F['L_vs_N_decades']:.2f} decades (R1: {F['L_vs_N_R1']}). Kaplan et al. "
-        f"report {val('K1')} for models trained to convergence on unlimited data ({loc('K1')}), a different definition. With "
-        f"the model fixed at (4,80), the loss against data bends visibly (R1: {F['L_vs_D_R1']}); its no-offset exponent of "
-        f"{F['L_vs_D_alpha_no_offset']:.3f} should be read with that caveat ({fpl}). For RQ5, removing the offset E "
-        f"changes the RMS residual of the surface only from {F['rq5_rms_with_E']:.4f} to {F['rq5_rms_without_E']:.4f}, less "
-        f"than the noise, yet moves α from {F['alpha']:.3f} to {F['rq5_alpha_without_E']:.3f}: E is weakly identified by "
-        "these data.")
+        f"report {val('K1')} ({loc('K1')}), but for models trained to convergence on unlimited data, which is a different "
+        f"definition. With the model fixed at (4,80), the curve of loss against data bends visibly (R1: {F['L_vs_D_R1']}), "
+        f"so its no-offset exponent of {F['L_vs_D_alpha_no_offset']:.3f} should be read with that in mind ({fpl}). On RQ5, "
+        f"dropping the offset E changes the surface's RMS residual only from {F['rq5_rms_with_E']:.4f} to "
+        f"{F['rq5_rms_without_E']:.4f}, which is less than the noise, but it moves α from {F['alpha']:.3f} to "
+        f"{F['rq5_alpha_without_E']:.3f}. These data pin down E only weakly.")
     r.figure2(fpl, ["fig1_loss_vs_N", "fig2_loss_vs_D"], "Loss against model size at 15 million characters (left) and against "
               "data for size (4,80) (right), with power-law fits without (dashed) and with (solid) an offset.", 7.7)
     r.h2("4.9 Held-out Test Split and Generated Text")
-    r.p(f"After the analysis was final, the test split, which had never been used for any decision, was evaluated once for "
-        f"all {F['test_n_models']} grid models. Test loss is on average {100 * (F['test_over_val_geomean'] - 1):.1f}% higher "
-        f"than validation loss, and the logarithms of the two correlate at {F['test_val_log_corr']:.4f}, so every ranking and "
-        "conclusion is the same on held-out text.")
+    r.p(f"Once the analysis was final, we evaluated all {F['test_n_models']} grid models once on the test split, which had "
+        f"not been used for any decision. Test loss is on average {100 * (F['test_over_val_geomean'] - 1):.1f}% higher than "
+        f"validation loss, and the logarithms of the two correlate at {F['test_val_log_corr']:.4f}, so the rankings and "
+        "conclusions all hold on held-out text.")
     samp = (ROOT / "results/samples/samples.md").read_text(encoding="utf-8").splitlines()
 
     def sample(prefix):
@@ -769,16 +770,16 @@ def content() -> Report:
         [f"Compute-optimal, (3,80), {F['cell_3e13_3x80_D_M']:.1f}M characters", f"{F['cell_3e13_3x80_loss']:.4f}",
          sample("C = 3e+13, lowest loss")]],
         widths=[1.8, 1.3, 4.9], font=9.5)
-    r.p(f"{t_samp} illustrates what the losses mean. At the same compute, the oversized model trained on little text mixes real "
-        "words with invented ones, while the compute-optimal model writes mostly real words. Both are single samples and "
-        "only illustrate the difference.")
+    r.p(f"{t_samp} gives a feel for what the losses mean. At the same compute, the oversized model trained on little text "
+        "mixes real words with made-up ones, while the compute-optimal model writes mostly real words. Each is a single "
+        "sample, so the table is only an illustration.")
     r.h2("4.10 Comparison with Published Results")
     fc = r.fig_label()
-    r.p(f"{fc} places our estimates beside the published values, all read from the original papers with their locations "
-        f"({t_cmp}). The comparison that uses the same definition as ours is Kaplan's fixed-batch value 0.88, which lies "
-        "inside our headline interval. Hoffmann's values use total parameters; our total-parameter convention moves a by less "
-        "than 0.03. Absolute losses and the fitted constants E, A and B are not comparable, because the data, the "
-        "tokenisation and the scale differ.")
+    r.p(f"{fc} puts our estimates next to the published values, each read from the original paper and given with its "
+        f"location ({t_cmp}). The value defined the same way as ours is Kaplan's fixed-batch 0.88, and it falls inside our "
+        "headline interval. Hoffmann's values use total parameters; switching to our total-parameter convention moves a by "
+        "less than 0.03. Absolute losses and the fitted constants E, A and B cannot be compared, because the data, the "
+        "tokenisation and the scale are all different.")
     r.figure(fc, "fig10_comparison", "Our allocation exponents (95% intervals) beside published values read from the papers; "
              "scale, data and tokenisation differ.", 14)
     rows = [["Source", "Definition", "a", "Same definition as ours?"]]
@@ -793,41 +794,43 @@ def content() -> Report:
     rows.append(["This work (IsoFLOP)", "non-embedding N; exact fixed-batch compute", iv(F, "a_isoflop"), "–"])
     r.table(t_cmp, "Allocation exponents compared, with the definition each uses", rows,
             widths=[2.6, 2.3, 2.0, 1.2], font=9.5)
+    r.add(t="pagebreak")                      # 4.11 starts on its own page (team's request, 2026-11-25)
     r.h2("4.11 Discussion")
-    r.p(f"The experiment supports one conclusion firmly: at {F['design_N_min']:,} to {F['design_N_max']:,} parameters on "
-        "character-level text, the compute-optimal model size grows faster with compute than the equal-split rule implies. "
-        "Every estimate is above 0.5, and the pre-registered estimate is consistent with Kaplan's value under the rule fixed "
-        "in advance. It does not support the stronger statement that Kaplan's allocation is correct and Hoffmann's wrong. "
+    r.p(f"One conclusion is well supported. For character-level models with {F['design_N_min']:,} to "
+        f"{F['design_N_max']:,} parameters, the compute-optimal model size grows faster with compute than the equal-split "
+        "rule implies: every estimate is above 0.5, and under the rule fixed in advance the pre-registered estimate is "
+        "consistent with Kaplan's value. The results do not show that Kaplan's allocation is right and Hoffmann's wrong. "
         "The value of a depends on the estimator and on which budgets are included, several intervals include 0.5, and the "
         "fitted surface misfits the smallest budgets.")
-    r.p("Several explanations for a larger exponent at this scale are possible, but this experiment varied none of them, so "
-        "they remain candidates: the loss form does not fit the smallest budgets; the learning-rate model explains only "
-        f"part of the variation in the best learning rate (R<sup>2</sup> = {F['pilot2_lr_r2']:.2f}), whereas Porian et al. show "
-        "that per-size tuning lowers the exponent; our models are roughly ten thousand times smaller than those in the papers; "
-        "and characters carry less information than word pieces. The experiment does rule out two explanations: the "
-        "counting convention (Section 4.7), and noise in single runs, which the replicate seeds and the bootstraps account for.")
-    r.p("The project also produced a methodological finding that is easy to overlook: the batch-size rule of the original plan "
-        "would have produced a scaling law of the optimiser rather than of the model (Section 3.7). The same kind of hidden "
-        "procedural effect is what Porian et al. found at large scale, and it is the strongest argument for running pilot "
-        "studies and freezing the design before the main experiment.")
+    r.p("There are several possible reasons for the larger exponent at this scale, but the experiment varied none of them, "
+        "so they remain candidates. The loss form does not fit the smallest budgets. The learning-rate model explains only "
+        f"part of the variation in the best learning rate (R<sup>2</sup> = {F['pilot2_lr_r2']:.2f}), and Porian et al. show "
+        "that tuning for each size lowers the exponent. Our models are roughly ten thousand times smaller than those in the "
+        "papers, and characters carry less information than word pieces. Two explanations can be ruled out: the counting "
+        "convention (Section 4.7), and noise in single runs, which the replicate seeds and the bootstraps account for.")
+    r.p("The pilot also turned up a problem in the method itself. Had we kept the batch-size rule of the original plan, the "
+        "fitted scaling law would have described the optimiser and not the model (Section 3.7). Porian et al. found the "
+        "same kind of hidden procedural effect at large scale. For us it was the clearest reason to run pilot studies and "
+        "freeze the design before the main experiment.")
 
     # ----------------------------------------------------------------------------------- Chapter 5
     r.chap("Conclusion and Future Work")
     r.h2("5.1 Summary of the Work")
-    r.p(f"We built a complete, tested pipeline for scaling-law experiments on a laptop CPU, from data preparation and a "
-        f"from-scratch GPT implementation with exact compute accounting to curve fitting, bootstrap inference and automatic "
-        f"verification of every reported number. Using it, we trained {F['design_runs_total']} models and measured the "
-        f"compute-optimal allocation of small character-level transformers under a design frozen before the main experiment.")
-    r.h2("5.2 Key Findings")
+    r.p(f"We built and tested a full pipeline for scaling-law experiments on a laptop CPU. It covers data preparation, a GPT "
+        f"implementation written from scratch with exact compute accounting, curve fitting, bootstrap inference and "
+        f"automatic checking of every reported number. With it we trained {F['design_runs_total']} models and measured the "
+        f"compute-optimal allocation of small character-level transformers, using a design frozen before the main "
+        f"experiment.")
+    r.h2("5.2 Main Findings")
     r.add(t="numbered", items=[
-        f"The compute-optimal model size grows with compute with an exponent a from {rng} across all {F['range_n_rows']} "
-        f"estimates; every point estimate exceeds the equal-split value of 0.5.",
+        f"Across all {F['range_n_rows']} estimates, the exponent a for compute-optimal model size lies in the range {rng}, "
+        f"and every point estimate is above the equal-split value of 0.5.",
         f"The pre-registered estimate, {iv(F, 'a_nonemb_exact')}, is {F['R3_a_nonemb_exact']} under rule R3, and its interval "
         "also contains Kaplan's fixed-batch value 0.88.",
         "The IsoFLOP estimate is lower and less certain, and its verdict depends on the replicate seeds at the largest budget.",
         "Counting conventions change a by less than 0.03, too little to interpret here.",
         "The fitted loss surface misfits the smallest budgets, so its intervals are probably too narrow.",
-        "A batch-size rule that ties batch size to data size can masquerade as a scaling law; the pilot caught it."])
+        "Tying batch size to data size can produce something that looks like a scaling law; the pilot caught this."])
     r.h2("5.3 Limitations")
     r.add(t="bullets", items=[
         f"Scale: {F['design_N_min']:,} to {F['design_N_max']:,} parameters, one corpus, one architecture, context "
@@ -836,7 +839,7 @@ def content() -> Report:
         "The learning rate comes from a fitted model, and the rates at the largest budget are extrapolated, although a check at "
         "one cell found no sign that they are wrong.",
         "The batch size was fixed by a fallback rule because the preferred rule could not be satisfied.",
-        "The team recorded the design and the decision rules in advance, but not its expected results."])
+        "We recorded the design and the decision rules in advance, but not the results we expected."])
     r.h2("5.4 Future Scope")
     r.add(t="bullets", items=[
         "Repeat the experiment on a GPU with models one to two orders of magnitude larger, to see whether the exponent moves "
@@ -934,6 +937,9 @@ def first_line(pdf: Path) -> list[str]:
     return out
 
 
+FRONT_TOC = ("ABSTRACT", "ACKNOWLEDGEMENT")   # front-matter pages listed in the contents
+
+
 def locate(r: Report, pdf: Path) -> dict:
     texts, firsts = page_texts(pdf), first_line(pdf)
     body0 = next(i for i, t in enumerate(texts) if re.search(r"Page \| 1(?!\d)", t))
@@ -946,12 +952,10 @@ def locate(r: Report, pdf: Path) -> dict:
             if (first and firsts[i].startswith(key)) or (not first and key in texts[i]):
                 return i
         raise SystemExit(f"could not locate {text!r} on pages {start + 1}-{end}")
-    for name in ("ABSTRACT", "ACKNOWLEDGEMENT", "LIST OF FIGURES", "LIST OF TABLES"):
+    for name in FRONT_TOC:
         pages[name] = ROMAN[find(name, 1, body0, first=True)]
     for e in r.toc:
         pages[e["text"]] = str(find(e["find"], body0, len(texts), first=e.get("first_line", False)) - body0 + 1)
-    for e in r.lof + r.lot:
-        pages[e["text"]] = str(find(e["find"], body0, len(texts)) - body0 + 1)
     pages["_body0"], pages["_n"] = body0, len(texts)
     ref_page = find("REFERENCES", body0, len(texts), first=True)
     pages["_body_pages_to_refs"] = ref_page - body0
@@ -960,14 +964,12 @@ def locate(r: Report, pdf: Path) -> dict:
 
 def assemble(r: Report, pages: dict | None) -> dict:
     pg = (lambda k: pages[k]) if pages else (lambda k: "00")
-    toc = [{"level": 0, "text": n, "page": pg(n)} for n in ("ABSTRACT", "ACKNOWLEDGEMENT", "LIST OF FIGURES", "LIST OF TABLES")]
+    toc = [{"level": 0, "text": n, "page": pg(n)} for n in FRONT_TOC]
     toc += [{"level": e["level"], "text": e["text"], "page": pg(e["text"])} for e in r.toc]
-    lof = [{"level": 1, "text": e["text"], "page": pg(e["text"])} for e in r.lof]
-    lot = [{"level": 1, "text": e["text"], "page": pg(e["text"])} for e in r.lot]
     front = []
     for b in r.front:
         if b["t"] == "toc":
-            b = dict(b, entries={"__TOC__": toc, "__LOF__": lof, "__LOT__": lot}[b["entries"]])
+            b = dict(b, entries=toc)
         front.append(b)
     return {"meta": {"title": TITLE, "author": "[Team]", "subject": "B.Tech minor project report"},
             "cover": r.cover, "front": front, "body": r.body}

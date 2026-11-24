@@ -13,4 +13,5 @@ This file records which files a coding agent (Claude Code) produced. The team re
 | 2026-10-23 | scripts/{verify_papers,addendum,addendum_analysis,design_facts,make_report,make_slides}.py, slides/build.js, docs/{PAPER_EXTRACTION.csv,PAPER_VERIFICATION.md,ADDENDUM.md,REPORT.*,SLIDES.*,HUMAN_TODO.md}, walkthrough rewrite | agent | |
 | 2026-10-23 | scripts/make_approval_deck.py, slides/build.js (STEPS/FEATURES layouts), docs/APPROVAL_DECK.*, walkthrough v2, README.md rewrite | agent | |
 | 2026-11-12 | scripts/{make_final_report,make_final_deck,make_report_figures}.py, slides/build_report.js, slides/build.js layouts, docs/{FINAL_REPORT,FINAL_PRESENTATION}.*, docs/{REFERENCES.csv,SUBMISSION_PLAN.md,TEAM.json}, check_numbers.py label handling | agent | |
+| 2026-11-24 | scripts/make_final_report.py prose revised for plain wording; docs/FINAL_REPORT.* rebuilt (AI use already disclosed to the professor) | agent, at the team's request | |
 | 2026-11-25 | scripts/make_viva_guide.py, docs/VIVA_GUIDE.pdf (viva guide for a team member) | agent | |

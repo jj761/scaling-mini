@@ -19,7 +19,7 @@ was checked against the PDF, arXiv or Crossref record listed in `docs/REFERENCES
 |---|---|
 | A4, margins 2.54 cm on all sides, Times New Roman, 1.5 line spacing, justified body text, no paragraph indent | Whole document |
 | Title 18 pt bold; chapter title 18 pt bold italic; section 16 pt bold; subsection 14 pt bold; body 12 pt; captions 12 pt | Cover, every chapter |
-| Order: cover, approval of the guide, declaration, certificate of approval, abstract, acknowledgement, contents, list of figures, list of tables | Pages i to x |
+| Order: cover, approval of the guide, declaration, certificate of approval, abstract, acknowledgement, contents, list of figures, list of tables | Pages i to viii. The lists of figures and tables were left out at the team's request |
 | Abstract at most 250 words, no citations | 250 words, none (checked by the build script) |
 | Acknowledgement at most 300 words | About 100 words |
 | At most five chapters: Introduction, Literature Review, Methodology, Experimental Results and Discussion, Conclusion | Chapters 1 to 5 |
@@ -32,7 +32,7 @@ was checked against the PDF, arXiv or Crossref record listed in `docs/REFERENCES
 | Marking scheme: algorithm or flow of process | Figure 3.1 (methodology flow), Figure 3.2 (architecture), Algorithms 3.1 to 3.3, Listing 3.1 (code) |
 | Marking scheme: proper reporting of results | Chapter 4: eleven sections, every result with its interval and rule-based verdict |
 | Marking scheme: well-annotated dataset description | Section 3.2 and Table 3.1 (source, size, vocabulary, splits and their use, integrity) |
-| Marking scheme: clear, labelled figures | Ten numbered figures with captions, listed on page ix |
+| Marking scheme: clear, labelled figures | Ten numbered figures with captions |
 | Marking scheme: topic-specific references | 13 references, numbered in order of citation, in the template's style |
 
 Small adaptations, made on purpose:

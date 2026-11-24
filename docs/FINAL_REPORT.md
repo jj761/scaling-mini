@@ -73,7 +73,7 @@ Dept. of Comp. Sc. & Engg.
 
 # ABSTRACT
 
-Training a language model under a fixed compute budget means dividing that budget between the size of the model and the amount of text it reads. Two influential studies disagree on how this division should change as the budget grows: one finds that the best model size grows almost as fast as compute, the other that model size and data should grow equally. This project measures the same quantity, the allocation exponent a in N_opt ∝ C^a, at a scale that a laptop CPU can afford. We implemented a GPT-style character-level language model in PyTorch and trained 89 models in 26 combinations of compute budget (10^12 to 10^14 FLOPs) and model size (24,736 to 2,460,320 parameters) on the text8 corpus, and fitted the loss-surface and IsoFLOP methods of the literature. The design and decision rules were frozen before the main experiment, compute was counted exactly including attention, every reported number is traced to a result file, and the analysis was reproduced from a fresh copy of the code. Across all 35 estimates, a lies between 0.596 and 0.911, always above the 0.5 of the equal-split rule. The pre-registered estimate is 0.832 with a 95% interval from 0.636 to 0.958, which includes both values reported by the first study and excludes 0.5. The estimate depends on the fitting method, and the fitted loss surface misfits the smallest budgets, so the result is reported as a range. The findings describe small character-level models and do not settle the question for large models.
+Under a fixed compute budget, training a language model means splitting the budget between model size and the amount of training text. Two widely cited studies disagree on how the split should change as the budget grows: one finds that the best model size grows almost as fast as compute, the other that model size and data should grow equally. We measured the quantity in dispute, the allocation exponent a in N_opt ∝ C^a, at a scale a laptop CPU can handle. We wrote a GPT-style character-level model in PyTorch, trained 89 models on the text8 corpus across 26 combinations of compute budget (10^12 to 10^14 FLOPs) and model size (24,736 to 2,460,320 parameters), and fitted the loss-surface and IsoFLOP methods from the literature. We fixed the design and decision rules before the main experiment, counted compute exactly (attention included), traced every reported number to a result file, and reran the analysis from a fresh copy of the code. The 35 estimates of a range from 0.596 to 0.911, all above the 0.5 of the equal-split rule. The pre-registered estimate is 0.832 (95% interval 0.636 to 0.958), which contains both values reported by the first study and excludes 0.5. Because the estimate depends on the fitting method and the fitted surface misfits the smallest budgets, we report the result as a range. It applies to small character-level models and does not settle the question for large ones.
 
 # ACKNOWLEDGEMENT
 
@@ -89,33 +89,29 @@ TEAM, TEAM
 
 # CONTENTS
 
-# LIST OF FIGURES
-
-# LIST OF TABLES
-
 # CHAPTER 1 INTRODUCTION
 
 ## 1.1 Background
 
-A language model assigns a probability to every possible next symbol of a text, given the symbols that come before it. Its quality is measured by the cross-entropy loss: the average of −ln p over the symbols that actually come next, expressed in nats. A lower loss means better prediction. Over the past decade, researchers have found that this loss falls in a regular way as models get larger, read more text, or are trained with more compute [1, 2]. The relationship is close to a power law, which appears as a straight line when both axes are drawn on a logarithmic scale. Such regularities are called scaling laws.
+Given the symbols of a text so far, a language model assigns a probability to each symbol that could come next. We measure its quality with the cross-entropy loss, the average of −ln p over the symbols that actually follow, in nats; lower is better. Over the past decade, researchers have found that this loss falls in a regular way as models get larger, read more text or use more training compute [1, 2]. The relationship is close to a power law, so it shows up as a straight line when both axes are logarithmic. These regularities are called scaling laws.
 
-Scaling laws matter because training a large model is expensive. If the law is known, a series of small training runs can predict how a much larger run will behave and, more usefully, how a fixed compute budget should be spent before the large run is started.
+They are useful because large models are expensive to train. Once the law is known, a series of small runs can predict how a much larger run will behave and, more usefully, how to spend a fixed compute budget before the large run starts.
 
 ## 1.2 Problem Statement
 
-Training a transformer with N parameters on D tokens costs approximately C ≈ 6ND floating-point operations (FLOPs) [2]. For a fixed budget C there is a trade-off: a larger model must be trained on fewer tokens, and one split gives the lowest loss. Writing the best split as N_opt(C) and D_opt(C), scaling studies summarise how it changes with the budget by two exponents:
+Training a transformer with N parameters on D tokens takes about C ≈ 6ND floating-point operations (FLOPs) [2]. With C fixed, a larger model has to be trained on fewer tokens, and one particular split gives the lowest loss. If the best split is written N_opt(C) and D_opt(C), scaling studies describe how it moves with the budget using two exponents:
 
 N_opt ∝ C^a,     D_opt ∝ C^b,     a + b ≈ 1 (1.1)
 
-Kaplan et al. [2] report a = 0.73 when compute is adjusted for batch size and 0.88 against the compute actually spent with their fixed batch size, and conclude that additional compute should go mostly into larger models. Hoffmann et al. [3] estimate the exponent with three independent methods and obtain values between 0.46 and 0.50: model size and data should grow at the same rate. The two answers lead to very different training plans for the same budget.
+Kaplan et al. [2] report a = 0.73 when compute is adjusted for batch size, and 0.88 when it is measured against the compute their fixed batch size actually used. They conclude that most extra compute should go into larger models. Hoffmann et al. [3] estimate the exponent with three independent methods, get values between 0.46 and 0.50, and conclude that model size and data should grow at the same rate. For the same budget, the two answers give very different training plans.
 
-Problem. Measure the allocation exponent a under controlled, fully recorded conditions, determine which of the published values the measurements are consistent with, and establish how much the answer depends on choices made in the experiment and the analysis.
+Problem. Measure the allocation exponent a under controlled conditions with every run recorded, find out which of the published values the measurements agree with, and work out how much the answer depends on choices made in the experiment and in the analysis.
 
 ## 1.3 Motivation
 
-Later studies found that much of the disagreement comes from how the experiments were run and counted: whether the compute of the output layer is included, how long the learning-rate warmup lasts, whether the optimiser is tuned separately for each model size, and whether embedding parameters are counted [4, 5]. An exponent is therefore only as trustworthy as the procedure that produced it.
+Later studies found that much of the disagreement comes from how the experiments were run and counted: whether the compute of the output layer is included, how long the learning-rate warmup lasts, whether the optimiser is tuned separately for each model size, and whether embedding parameters are counted [4, 5]. An exponent therefore cannot be judged without knowing the procedure behind it.
 
-A small experiment can afford what large studies usually cannot: repeating every cell with several random seeds, recording every run, and refitting the result under different counting conventions and fitting methods. This makes it possible to see how fragile an allocation exponent is, which is useful to anyone who reads a scaling-law result. Building the full pipeline, from data preparation and model code to curve fitting and statistical inference, is also a demanding exercise in machine-learning engineering and experimental design.
+A small experiment can do things that large studies usually cannot afford. It can repeat every cell with several random seeds, keep a record of every run, and refit the result under different counting conventions and fitting methods. That shows how much an allocation exponent moves when these choices change, which is worth knowing when reading any scaling-law result. Building the full pipeline, from data preparation and model code to curve fitting and statistical inference, was also substantial practice in machine-learning engineering and experimental design.
 
 ## 1.4 Objectives
 
@@ -128,7 +124,7 @@ A small experiment can afford what large studies usually cannot: repeating every
 
 ## 1.5 Research Questions
 
-The objectives are made precise as five research questions (Table 1.1).
+Table 1.1 turns the objectives into five research questions.
 
 Table 1.1 Research questions and how each is answered
 | ID | Question | How it is answered |
@@ -140,7 +136,7 @@ Table 1.1 Research questions and how each is answered
 
 ## 1.6 Scope of the Work
 
-The study covers decoder-only transformers with 24,736 to 2,460,320 non-embedding parameters, trained once over their share of the character-level text8 corpus, with compute budgets from 10^12 to 10^14 FLOPs, on a single laptop CPU. It does not study large models, word-piece tokenisation or other corpora, and it does not claim to decide which published exponent holds at large scale. Differences from the papers are reported as results, together with the reasons that this experiment can and cannot identify.
+The study covers decoder-only transformers with 24,736 to 2,460,320 non-embedding parameters, each trained for a single pass over its share of the character-level text8 corpus, at compute budgets from 10^12 to 10^14 FLOPs, all on one laptop CPU. Large models, word-piece tokenisation and other corpora are outside its scope, and it makes no claim about which published exponent holds at large scale. Where our results differ from the papers, we report the difference as a result and say which possible causes this experiment can test and which it cannot.
 
 ## 1.7 Organisation of the Report
 
@@ -150,21 +146,21 @@ Chapter 2 reviews the scaling-law literature and the points on which it disagree
 
 ## 2.1 Empirical Scaling Studies
 
-Hestness et al. [1] measured how generalisation error falls as training sets grow in four domains: machine translation, language modelling, image processing and speech recognition. They found power-law scaling throughout, and observed that improvements to the model shifted the error curve without appearing to change its exponent. They also reported that the model size required grows sublinearly with the size of the data. This established the empirical basis on which later language-model scaling laws were built.
+Hestness et al. [1] measured how generalisation error falls as the training set grows in four domains: machine translation, language modelling, image processing and speech recognition. The error followed a power law in every domain. Better models shifted the error curve but did not seem to change its exponent, and the model size needed grew sublinearly with the amount of data. Later scaling laws for language models start from these measurements.
 
 ## 2.2 Scaling Laws for Neural Language Models
 
-Kaplan et al. [2] trained transformer language models over a wide range (768 to 1.5 billion non-embedding parameters; 22 million to 23 billion tokens; p. 7, text (bullet list)) and fitted power laws for the loss against parameters, data and compute. For models limited only by their size the loss falls with the non-embedding parameter count with exponent α_N = 0.076, and for models limited only by data with α_D = 0.095 (p. 4; 20, Eq. 1.1; Table 5). They estimate compute from the forward cost per token, C_forward = 2N + 2 n_layer n_ctx d_model (p. 6; 7, Eq. 2.2; Table 1), which includes the attention context term but not the output layer. Their models were trained with a 3000 step linear warmup followed by a cosine decay to zero; 512 sequences of 1024 tokens (p. 7, text).
+Kaplan et al. [2] trained transformer language models over a wide range (768 to 1.5 billion non-embedding parameters; 22 million to 23 billion tokens; p. 7, text (bullet list)) and fitted power laws relating the loss to parameters, data and compute. When size is the only limit, the loss falls with the non-embedding parameter count with exponent α_N = 0.076; when data is the only limit, the exponent is α_D = 0.095 (p. 4; 20, Eq. 1.1; Table 5). Compute is estimated from the forward cost per token, C_forward = 2N + 2 n_layer n_ctx d_model (p. 6; 7, Eq. 2.2; Table 1), which includes the attention context term but leaves out the output layer. The models were trained with a 3000 step linear warmup followed by a cosine decay to zero; 512 sequences of 1024 tokens (p. 7, text).
 
-For the allocation question they report that the optimal model size grows as C_min^0.73 (p. 5; 16; 20, Eq. 6.1; Figure 14 left; Table 6 (p_N)), where C_min is compute adjusted for the batch size. Fitting the same optimal points against the compute actually spent with a fixed batch gives 0.88 (p. 16, Figure 14 left (legend)). Both values are printed in the paper. Because this project also trains with a fixed batch, 0.88 is the like-for-like reference for our measurements, whereas 0.73 is the value that is usually quoted.
+On allocation, they report that the optimal model size grows as C_min^0.73 (p. 5; 16; 20, Eq. 6.1; Figure 14 left; Table 6 (p_N)), where C_min is compute adjusted for batch size. Fitted against the compute actually spent with a fixed batch, the same optimal points give 0.88 (p. 16, Figure 14 left (legend)). The paper prints both values. The one usually quoted is 0.73, but because we also train with a fixed batch, 0.88 is the like-for-like comparison for our measurements.
 
 ## 2.3 Compute-Optimal Training
 
-Hoffmann et al. [3] trained over 400 models, 70 million to over 16 billion parameters, 5 to 500 billion tokens (p. 1, text) and concluded that model size and the number of training tokens should be scaled equally. They estimated the allocation in three independent ways (Table 2.1). The third approach fits a parametric loss surface to all runs at once:
+Hoffmann et al. [3] trained over 400 models, 70 million to over 16 billion parameters, 5 to 500 billion tokens (p. 1, text) and concluded that model size and the number of training tokens should be scaled in equal proportion. They estimated the allocation in three independent ways (Table 2.1); the third fits a parametric loss surface to all runs at once:
 
 L(N, D) = E + A / N^α + B / D^β (2.1)
 
-Here E is the loss that no model reaches, A/N^α the penalty for a finite model and B/D^β the penalty for finite data. Their fitted constants are E = 1.69, A = 406.4, B = 410.7, alpha = 0.34, beta = 0.28 (p. 25, Eq. 10), obtained with a Huber delta = 10^-3 on log loss; L-BFGS from a grid of initialisations (p. 6; 25, Eq. 11). They count all training FLOPs including embeddings; embeddings counted in total parameters; ratio to 6ND between 0.99 and 1.10 (p. 27; 28, Table A4). They also report on learning-rate schedules: cosine cycle matched to steps; overshoot by more than 25% noticeably degrades; 10x decay slightly better than decay to 0 (p. 22; 24, footnote 9; Figure A1).
+Here E is the loss no model can reach, A/N^α is the penalty for a finite model and B/D^β the penalty for finite data. The fitted constants are E = 1.69, A = 406.4, B = 410.7, alpha = 0.34, beta = 0.28 (p. 25, Eq. 10), obtained with a Huber delta = 10^-3 on log loss; L-BFGS from a grid of initialisations (p. 6; 25, Eq. 11). For compute, the paper counts all training FLOPs including embeddings; embeddings counted in total parameters; ratio to 6ND between 0.99 and 1.10 (p. 27; 28, Table A4). On learning-rate schedules it reports: cosine cycle matched to steps; overshoot by more than 25% noticeably degrades; 10x decay slightly better than decay to 0 (p. 22; 24, footnote 9; Figure A1).
 
 Table 2.1 The three estimation approaches of Hoffmann et al. (values as printed, 10th to 90th percentile)
 | Approach | Idea | Reported result | Location |
@@ -174,7 +170,7 @@ Table 2.1 The three estimation approaches of Hoffmann et al. (values as printed
 
 ## 2.4 Explaining the Disagreement
 
-Porian et al. [4] reproduced Kaplan's procedure and then removed the gap to Hoffmann's result one correction at a time (Table 2.2). Counting the compute of the last layer, correcting the warmup length, matching the cosine decay to the run length and tuning the optimiser for each model size each lowered the exponent, until it agreed with the Chinchilla value.
+Porian et al. [4] reproduced Kaplan's procedure and then closed the gap to Hoffmann's result one correction at a time (Table 2.2). Four changes each lowered the exponent: counting the compute of the last layer, fixing the warmup length, matching the cosine decay to the run length and tuning the optimiser for each model size. After all four, the exponent agreed with the Chinchilla value.
 
 Table 2.2 The step-by-step corrections of Porian et al. (p. 5, Table 1)
 | Step | Change to the training procedure | Exponent a (OpenWebText2; RefinedWeb) |
@@ -186,15 +182,15 @@ Table 2.2 The step-by-step corrections of Porian et al. (p. 5, Table 1)
 
 Pearce and Song [5] argue that much of the Kaplan-Chinchilla discrepancy comes from counting non-embedding rather than total parameters, at small scale (p. 1, text; Figure 1). In their simulation the two conventions give 0.51 with total parameters (close to 0.50); local 0.78 with non-embedding parameters (close to 0.73) (p. 1, Figure 1), and they recommend that future studies use total parameters and total compute, and an offset in the compute-loss relationship (p. 1; 2, text (bullet list)).
 
-Besiroglu et al. [6] attempted to replicate Hoffmann's third approach from data reconstructed from the published plots. They found the reported estimates inconsistent with the first two approaches and the reported confidence intervals implausibly narrow, while their own re-derivation agreed with approaches 1 and 2. We observed the same symptom while extracting values for this project: in Hoffmann's Table 2 the approach-3 point estimate for a lies outside its own printed interval (a = 0.46 (0.454, 0.455)).
+Besiroglu et al. [6] tried to replicate Hoffmann's third approach using data reconstructed from the published plots. In their analysis the reported estimates did not agree with the first two approaches and the confidence intervals were implausibly narrow, while their own re-derivation matched approaches 1 and 2. We ran into a related problem while extracting values for this project: in Hoffmann's Table 2, the approach-3 point estimate for a lies outside its own printed interval (a = 0.46 (0.454, 0.455)).
 
 ## 2.5 Transformer Language Models
 
-The transformer [7] replaced recurrence with attention, which lets every position of a sequence combine information from other positions in a single step. A decoder-only language model restricts each position to the positions before it (causal attention), so it can be trained to predict the next symbol at every position at once. Al-Rfou et al. [8] showed that a deep (64-layer) transformer with a fixed context reaches 1.13 bits per character on text8, the corpus used in this project. Our models are far smaller and each reads at most 90 million characters once, so our best validation loss, 1.2996 nats (1.875 bits) per character, is not comparable with that result; the aim here is the scaling relationship, not the best possible model. We train with AdamW, which decouples weight decay from the gradient step [9], implemented in PyTorch [10].
+The transformer [7] replaced recurrence with attention, so each position in a sequence can draw on information from other positions in one step. In a decoder-only language model each position can attend only to earlier ones (causal attention), which lets the model learn to predict the next symbol at every position in parallel. Al-Rfou et al. [8] reached 1.13 bits per character on text8, the corpus we use, with a deep (64-layer) transformer and a fixed context. Our models are much smaller and each reads at most 90 million characters, once. Our best validation loss, 1.2996 nats (1.875 bits) per character, is therefore not comparable with theirs. This project is about the scaling relationship, and we made no attempt to build the strongest model. For training we use AdamW, which decouples weight decay from the gradient step [9], as implemented in PyTorch [10].
 
 ## 2.6 Research Gap
 
-The published studies differ in scale, data, counting conventions and fitting methods, and the later papers show that these choices move the exponent by amounts comparable to the disagreement itself (Table 2.3). What is missing for a reader who wants to understand such results is a small, fully recorded experiment in which each of these choices can be varied and its effect measured, with uncertainty intervals, and in which every comparison with a paper states whether the definitions match. This project provides such an experiment. It also borrows two practices that are common in other empirical sciences but rare in scaling-law work: resampling-based uncertainty [11] and pre-registration of the design and decision rules before the data are collected [12].
+The published studies differ in scale, data, counting conventions and fitting methods, and the later papers show that these choices can move the exponent about as much as the disagreement itself (Table 2.3). The studies reviewed here do not include a small, fully recorded experiment in which each of these choices is varied and its effect measured with uncertainty intervals, and in which every comparison with a paper says whether the definitions match. This project sets out to be one. We also use two practices that are common in other empirical sciences but rare in scaling-law work: resampling-based uncertainty [11] and pre-registering the design and decision rules before collecting data [12].
 
 Table 2.3 Positioning of this work among the reviewed studies
 | Study | Scale studied | Allocation methods | Reported a |
@@ -208,17 +204,17 @@ Table 2.3 Positioning of this work among the reviewed studies
 
 ## 3.1 Overview of the Approach
 
-The work was organised in three phases (Figure 3.1). In the design phase we prepared the data, implemented and tested the model and its compute accounting, and ran pilot studies to choose the training settings; the phase ended by freezing the design and the decision rules in writing (git tag protocol-v1). In the experiment phase every planned run was trained and recorded. In the analysis phase we fitted the scaling laws, estimated uncertainty, applied the frozen decision rules and verified the results, the paper values and the reproducibility of the whole chain.
+The work had three phases (Figure 3.1). First, in the design phase, we prepared the data, wrote and tested the model and its compute accounting, and ran pilot studies to choose the training settings. This phase ended when we froze the design and the decision rules in writing (git tag protocol-v1). Next, in the experiment phase, we trained and recorded every planned run. Finally, in the analysis phase, we fitted the scaling laws, estimated uncertainty and applied the frozen decision rules. We also checked the results and the values taken from the papers, and confirmed that the whole chain could be reproduced.
 
 Figure 3.1 Methodology: the three phases of the project and the steps within each.
 
 ## 3.2 Dataset Description
 
-We use text8 [13]: the first 10^8 bytes of a cleaned English Wikipedia dump of 2006-03-03. Cleaning lower-cases the text and keeps only the letters a to z and the space; digits are spelled out as words. The corpus therefore contains exactly 27 distinct symbols. The text begins:
+We use text8 [13], the first 10^8 bytes of an English Wikipedia dump from 2006-03-03 after cleaning. The cleaning lower-cases the text, spells digits out as words and keeps only the letters a to z and the space, so the corpus has exactly 27 distinct symbols. It begins:
 
 anarchism originated as a term of abuse first used against early working class radicals including the diggers of the english revolution and the sans culottes of the french revolution ...
 
-Each character is stored as one byte holding its index (0 to 26), in one binary file per split. The splits are contiguous blocks of the file, so no sentence is shared between them, and the vocabulary is built from the training split alone. Table 3.1 summarises the dataset and how each part is used.
+We store each character as one byte holding its index (0 to 26), with one binary file per split. Each split is a contiguous block of the file, so no sentence appears in two splits, and the vocabulary comes from the training split alone. Table 3.1 summarises the dataset and what each part is used for.
 
 Table 3.1 Description of the dataset (text8) and its use
 | Property | Value | Use in this project |
@@ -230,11 +226,11 @@ Table 3.1 Description of the dataset (text8) and its use
 | Test split | positions 95M to 100M (5,000,000 characters) | Evaluated once, after the analysis was final |
 | Integrity | SHA-256 of every split recorded | Verified by python tasks.py data --verify |
 
-Training reads windows of 128 consecutive characters plus the next character as the final target. The training text is cut into non-overlapping windows; each run draws a seeded random permutation of the windows and takes exactly as many as it needs. No window is used twice within a run (a single pass), and asking for more windows than exist raises an error, so data can never be repeated silently.
+Training uses windows of 128 consecutive characters, plus the next character as the final target. We cut the training text into non-overlapping windows. Each run shuffles them with a seeded random permutation and takes exactly as many as it needs. No window is used twice in a run, so each run is a single pass over its data, and a run that asks for more windows than exist stops with an error. Data therefore cannot be repeated without our noticing.
 
 ## 3.3 Model Architecture
 
-The model (Figure 3.2) is a pre-LayerNorm decoder-only transformer [7]. Characters are mapped to vectors of width d by a token embedding and added to a learned position embedding. The sequence then passes through L identical blocks, each consisting of causal self-attention with heads of dimension 16 and a two-layer MLP of width 4d with GELU activation, each preceded by a LayerNorm and wrapped in a residual connection. A final LayerNorm is followed by the output layer, which reuses the token embedding (tied weights) to produce 27 scores. There are no bias terms and no dropout. The number of non-embedding parameters is
+The model (Figure 3.2) is a pre-LayerNorm decoder-only transformer [7]. A token embedding maps each character to a vector of width d, and a learned position embedding is added to it. The sequence then goes through L identical blocks. Each block has causal self-attention with heads of dimension 16 and a two-layer MLP of width 4d with GELU activation; both sub-layers come after a LayerNorm and sit inside a residual connection. After a final LayerNorm, the output layer reuses the token embedding (tied weights) to produce 27 scores. The model has no bias terms and no dropout. Its number of non-embedding parameters is
 
 N = L (12d^2 + 2d) + d (3.1)
 
@@ -255,11 +251,11 @@ Table 3.2 The eight model sizes, their parameter counts and their training cost
 
 ## 3.4 Compute Accounting
 
-The usual estimate of training compute, 6N FLOPs per token, ignores attention and the output layer. At our scale these terms are not negligible, so we count the training FLOPs per character as
+The usual estimate of training compute, 6N FLOPs per token, ignores attention and the output layer. At our scale those terms are too large to ignore, so we count the training FLOPs per character as
 
 f(L, d) = 3 · (2N + 2·L·n_ctx·d + 2·V·d) (3.2)
 
-The first term counts one multiplication and one addition per weight in the forward pass; the second is the attention over the context of n_ctx = 128 positions, halved on average by the causal mask, in the form used by Kaplan et al. (p. 6; 7, Eq. 2.2; Table 1); the third is the output layer with V = 27; and the factor 3 accounts for the backward pass. For the smallest model, (2,32), this gives 202,752 FLOPs per character, of which attention is 24%: 33% more than the 6N estimate. The output layer is at most 2.6%, because the vocabulary is tiny. LayerNorm, softmax and GELU are not counted, so 'exact' is a convention, checked against PyTorch's own FLOP counter for the matrix terms. For a budget C, a model of size (L, d) is trained on
+The first term counts one multiplication and one addition per weight in the forward pass. The second is attention over a context of n_ctx = 128 positions, halved on average by the causal mask, in the form Kaplan et al. use (p. 6; 7, Eq. 2.2; Table 1). The third is the output layer with V = 27, and the factor 3 covers the backward pass. For the smallest model, (2,32), this comes to 202,752 FLOPs per character. Attention makes up 24% of that, adding 33% on top of the 6N estimate. Because the vocabulary is tiny, the output layer is at most 2.6%. We do not count LayerNorm, softmax or GELU, so 'exact' is a convention; we checked the matrix terms against PyTorch's own FLOP counter. For a budget C, a model of size (L, d) is trained on
 
 D = C / f(L, d) (3.3)
 
@@ -267,13 +263,13 @@ characters, rounded down to whole optimiser steps.
 
 ## 3.5 Experimental Design
 
-The experiment crosses five compute budgets, 10^12, 3·10^12, 10^13, 3·10^13 and 10^14 FLOPs, with the eight model sizes (Figure 3.3). A combination is a cell. It is feasible when Equation (3.3) gives between 1 million characters (enough optimiser steps) and 90 million (the size of the training split, so that no text is repeated), which leaves 26 cells. Pilot measurements showed that short runs are noisy, so cells were repeated with more random seeds where runs are short: 6 seeds at the two smallest budgets, 4 at 10^13, 2 at 3·10^13 and 1 at 10^14, giving 89 runs. Each cell's loss is the geometric mean over its seeds. Two supporting slices answer RQ1 and RQ2: five sizes trained on the same 15 million characters, and size (4,80) trained on six amounts of data, each with two seeds (20 runs).
+The experiment crosses five compute budgets, 10^12, 3·10^12, 10^13, 3·10^13 and 10^14 FLOPs, with the eight model sizes (Figure 3.3). We call each combination a cell. A cell is feasible when Equation (3.3) gives at least 1 million characters, so that the run has enough optimiser steps, and at most 90 million, the size of the training split, so that no text is repeated. That leaves 26 cells. The pilots showed that short runs are noisy, so cells with short runs got more random seeds: 6 at the two smallest budgets, 4 at 10^13, 2 at 3·10^13 and 1 at 10^14, for 89 runs in total. A cell's loss is the geometric mean over its seeds. Two smaller experiments, the slices, answer RQ1 and RQ2. One trains five sizes on the same 15 million characters; the other trains size (4,80) on six amounts of data. Both use two seeds per point (20 runs).
 
 Figure 3.3 The experimental grid: each feasible cell with its training data and number of seeds, and the interpolated position of the IsoFLOP optimum at each budget.
 
 ## 3.6 Training Procedure
 
-Table 3.3 lists the training settings, which are the same for every run except for the data size, the number of steps and the learning rate, which are set by the formulas below.
+Table 3.3 lists the training settings. They are the same for every run, apart from the data size, the number of steps and the learning rate, which come from the formulas below.
 
 Table 3.3 Training settings (config.yaml, frozen at protocol-v1)
 | Setting | Value |
@@ -287,7 +283,7 @@ Table 3.3 Training settings (config.yaml, frozen at protocol-v1)
 | Precision and hardware | 32-bit floating point on CPU; 5 processes × 2 threads |
 | Checkpoints and evaluation | state saved every 10% of steps; 10 intermediate validation points; final loss on 2M validation characters |
 
-The warmup lasts roughly as many characters as the model has parameters, a rule taken from Porian et al. (p. 5; 6, footnote 5), with a floor added because the raw rule gave only two warmup steps to the smallest model:
+Following Porian et al. (p. 5; 6, footnote 5), the warmup lasts roughly as many characters as the model has parameters. We added a floor, because the rule on its own gave the smallest model only two warmup steps:
 
 w = clamp(⌈N_total / B⌉,  max(10, ⌈0.01·S⌉),  ⌊0.2·S⌋) (3.4)
 
@@ -317,21 +313,21 @@ Output: run record (JSON) with final validation loss, learning curves, parameter
 
 ## 3.7 Pilot Studies and Design Decisions
 
-The original build plan set the batch size from the data size. The first pilot showed that this distorted the results: runs had only 289 to 3,010 optimiser steps, and at one cell the batch size alone moved the loss by 0.22 nats, 7.3 times the two-standard-deviation seed noise (Figure 3.4). The loss was tracking the number of optimiser steps rather than the model size and data, so a scaling law fitted to such runs would have measured an artefact of the batch rule.
+Our original build plan set the batch size from the data size. The first pilot showed that this distorted the results. Runs had only 289 to 3,010 optimiser steps, and at one cell changing the batch size alone moved the loss by 0.22 nats, 7.3 times the two-standard-deviation seed noise (Figure 3.4). The loss was following the number of optimiser steps more closely than the model size or the data, so a scaling law fitted to these runs would mostly have measured an artefact of the batch rule.
 
 Figure 3.4 Pilot finding: the same model trained on the same data reaches different losses depending only on the number of characters per optimiser step.
 
-A dedicated batch-size study then trained three cells at four batch sizes, each with three learning rates. No single batch size was best everywhere, so the fallback rule fixed in advance was applied: choose the batch whose worst-case shortfall from the best is smallest. This selected 1024 characters per step (worst-case shortfall 1.19%). A second pilot fitted the learning-rate model of Equation (3.6) and measured the seed noise at 2.09% per run (95% upper bound 4.61%), largest for short runs: small transformers first stay on a plateau and then start learning, and some seeds leave the plateau later than others. This is why short cells received more seeds. Finally, the pilot's extrapolated optimum at the largest budget fell at the edge of the feasible sizes, so the size (3,80) was added. All of these changes were made, and logged, before the design was frozen.
+We then ran a separate batch-size study, training three cells at four batch sizes with three learning rates each. No batch size was best at every cell, so we used the fallback rule we had fixed in advance: pick the batch whose worst-case shortfall from the best is smallest. That gave 1024 characters per step, with a worst-case shortfall of 1.19%. A second pilot fitted the learning-rate model of Equation (3.6) and measured the seed noise at 2.09% per run (95% upper bound 4.61%). The noise was largest for short runs. Small transformers sit on a plateau for a while before they start learning, and some seeds leave it later than others, which is why short cells got more seeds. Finally, at the largest budget the pilot's extrapolated optimum fell at the edge of the feasible sizes, so we added the size (3,80). We made and logged all of these changes before freezing the design.
 
 ## 3.8 Fitting the Scaling Laws
 
-Parametric surface. Equation (2.1) is fitted to the 26 cell means as Hoffmann et al. did (p. 6; 25, Eq. 11): we minimise the Huber loss of the difference between the logarithms of the predicted and observed losses, with δ = 10^−3, using L-BFGS-B started from 60 random points, because the objective has several local minima:
+Parametric surface. We fit Equation (2.1) to the 26 cell means the way Hoffmann et al. did (p. 6; 25, Eq. 11), minimising the Huber loss of the difference between the log predicted and log observed losses, with δ = 10^−3. The objective has several local minima, so L-BFGS-B is started from 60 random points:
 
 min_E,A,B,α,β  Σ_cells Huber_δ( ln L̂(N_i, D_i) − ln L_i ) (3.7)
 
-For each budget C the fitted surface is then minimised over N subject to f(N)·D = C, which gives N_opt(C) and D_opt(C); straight lines fitted to their logarithms against ln C give a and b. A fit whose parameters touch their bounds, or whose optimum lands on the edge of the search range, is flagged and not reported.
+For each budget C we then minimise the fitted surface over N subject to f(N)·D = C, which gives N_opt(C) and D_opt(C). Straight lines through their logarithms against ln C give a and b. If a fit's parameters touch their bounds or its optimum lands on the edge of the search range, we flag the fit and do not report it.
 
-IsoFLOP minima. At each budget the losses of the tested sizes form a valley. A parabola in ln N is fitted to it,
+IsoFLOP minima. At each budget the losses of the tested sizes form a valley, and we fit a parabola in ln N to it,
 
 L = c_0 + c_1 ln N + c_2 (ln N)^2,     N_opt = exp(−c_1 / 2c_2) (3.8)
 
@@ -348,7 +344,7 @@ Output: exponent a, or 'not estimable'
 
 ## 3.9 Uncertainty and Decision Rules
 
-Each exponent is reported with a 95% interval from two bootstraps [11]. The noise bootstrap (Algorithm 3.3) perturbs each cell at its own measured noise level and refits everything; the same perturbed data are used for all four counting conventions, so differences between conventions are estimated in pairs. The case bootstrap resamples runs within each budget. The reported interval is the wider of the two. On synthetic data generated from a known surface, the noise-bootstrap intervals contained the true exponent 94% of the time.
+Every exponent comes with a 95% interval from two bootstraps [11]. The noise bootstrap (Algorithm 3.3) perturbs each cell by its own measured noise level and refits everything. All four counting conventions use the same perturbed data, so the differences between conventions are estimated in pairs. The case bootstrap resamples runs within each budget. We report whichever of the two intervals is wider. On synthetic data generated from a known surface, the noise-bootstrap intervals contained the true exponent 94% of the time.
 
 Algorithm 3.3 Noise bootstrap
 Input: cell means L_i, fitted surface L̂, per-cell noise σ_i, number of resamples B
@@ -359,7 +355,7 @@ Output: 95% interval for each exponent
 4. refit the surface and the IsoFLOP parabolas; record a and b under every convention
 5. Return the 2.5th and 97.5th percentiles of each recorded exponent.
 
-The verdicts are worded by rules that were written down before the main experiment [12] (Table 3.4). The most important is R3: it compares an interval with Kaplan's 0.73 and Hoffmann's 0.5 and allows only four statements.
+The wording of each verdict follows rules we wrote down before the main experiment [12] (Table 3.4). The most important is R3. It compares an interval with Kaplan's 0.73 and Hoffmann's 0.5 and allows only four possible statements.
 
 Table 3.4 Pre-registered decision rules (PROTOCOL.md, tag protocol-v1)
 | Rule | Statement |
@@ -372,7 +368,7 @@ Table 3.4 Pre-registered decision rules (PROTOCOL.md, tag protocol-v1)
 
 ## 3.10 Implementation and Tools
 
-Table 3.5 lists the tools and techniques used. The code is organised as a small library (data, model, compute accounting, schedule, training, parallel runner, fitting, analysis, figures) with one command-line entry point.
+Table 3.5 lists the tools and techniques we used. The code is a small library (data, model, compute accounting, schedule, training, parallel runner, fitting, analysis, figures) with a single command-line entry point.
 
 Table 3.5 Tools and techniques used
 | Category | Tool or technique | Used for |
@@ -385,11 +381,11 @@ Table 3.5 Tools and techniques used
 | Quality | pytest test suite; number checker; git tags | Correctness, traceability, reproducibility |
 | Documents | python-generated Word and slide files | Report and presentation built from the result files |
 
-Listing 3.1 shows the function that implements Equation (3.2); the training cost of every run, and therefore every compute budget, depends on it. Its values are checked by hand-computed tests.
+Listing 3.1 shows the function that implements Equation (3.2). Every run's training cost, and so every compute budget, depends on it, and tests compare its output with values worked out by hand.
 
 Listing 3.1 Parameter and FLOP counting (src/scalemini/flops.py)
 
-Correctness was established by automated tests written before or with each component (Table 3.6). For the most important tests we also checked that they fail on a deliberately broken version of the code, for example with the causal mask removed.
+We checked correctness with automated tests written before or alongside each component (Table 3.6). For the most important ones we also made sure they fail on a deliberately broken version of the code, for example one with the causal mask removed.
 
 Table 3.6 Selected automated tests
 | Test | What it checks |
@@ -401,13 +397,13 @@ Table 3.6 Selected automated tests
 | T12 to T15 | The fits recover known exponents from synthetic data; bootstrap intervals cover the truth |
 | T16 | Every planned run has exactly one finished record |
 
-Every number the analysis reports is written to a facts file with the table, row and column it came from, and a checker rejects any document that contains a number that cannot be traced to that file, to the verified sheet of paper values or to the verified reference list. This report passes that check.
+The analysis writes every number it reports to a facts file, together with the table, row and column it came from. A checker rejects any document containing a number that cannot be traced to that file, to the verified sheet of paper values or to the verified reference list. This report passes the check.
 
 # CHAPTER 4 EXPERIMENTAL RESULTS AND DISCUSSION
 
 ## 4.1 Experiments Completed
 
-All 109 frozen runs (89 grid runs and 20 slice runs) finished without divergence or failure, and every record carries the same git commit, which descends from the frozen design. After the main results, 7 further runs were declared in writing and then run (the addendum): a second seed for each 10^14 cell, so that its noise is measured rather than borrowed, and a learning-rate check at one 10^14 cell. Including the pilots and studies, 257 models were trained on one laptop with 10 CPU cores.
+All 109 frozen runs (89 grid runs and 20 slice runs) finished without diverging or failing. Every record carries the same git commit, a descendant of the frozen design. After the main results were in, we declared 7 more runs in writing and then ran them (the addendum). They add a second seed for each 10^14 cell, so that the noise there is measured directly instead of borrowed, and a learning-rate check at one 10^14 cell. Counting the pilots and studies, we trained 257 models on one laptop with 10 CPU cores.
 
 ## 4.2 Seed Noise
 
@@ -419,11 +415,11 @@ Table 4.1 Seed-to-seed noise of the final validation loss by budget
 | 3e13 | 7 | 2 | 7 | 0.79% | 1.62% |
 | 1e14 (addendum) | 5 | 2 | 5 | 0.51% | – |
 
-Pooled over all replicated cells, the loss of a single run varies by 1.66% between seeds (95% upper bound 2.01%, 63 degrees of freedom). This exceeds the 1% threshold of rule R5, so exponent differences below 0.1 are not interpreted. Averaging the seeds of a cell brings the largest standard deviation of a cell mean down to 0.85%. Noise falls as the budget grows, because longer runs leave the initial plateau reliably (Table 4.1).
+Pooled over all replicated cells, a single run's loss varies by 1.66% from seed to seed (95% upper bound 2.01%, 63 degrees of freedom). That is above the 1% threshold in rule R5, so we do not interpret exponent differences smaller than 0.1. Averaging over a cell's seeds brings the largest standard deviation of a cell mean down to 0.85%. The noise shrinks as the budget grows, because longer runs reliably get off the initial plateau (Table 4.1).
 
 ## 4.3 IsoFLOP Profiles
 
-Figure 4.1 is the central result of the experiment. At each budget, the loss first falls as the model grows, because a small model cannot use the data well, and then rises again, because a large model receives too little data. The minimum of each valley is that budget's compute-optimal model size, and it moves to larger models as compute grows (Table 4.2).
+Figure 4.1 shows the main measurement. At each budget the loss first falls as the model grows, since a small model cannot make good use of the data, and then rises again, since a large model gets too little data. The bottom of each valley is the compute-optimal model size for that budget, and it shifts to larger models as compute grows (Table 4.2).
 
 Figure 4.1 Final validation loss against model size at each budget (cell means), with the fitted IsoFLOP parabolas; vertical lines mark minima accepted under rule R6.
 
@@ -435,11 +431,11 @@ Table 4.2 IsoFLOP minima by budget
 | 3e13 | 7 | 209,143 | 20.8 | yes |
 | 1e14 | 5 | 540,902 | 27.8 | yes |
 
-The valleys are lopsided: very large models trained on very little data lose more than a symmetric parabola predicts. This is one reason the IsoFLOP estimate is treated as an approximation and is cross-checked against the surface.
+The valleys are lopsided. Very large models trained on very little data do worse than a symmetric parabola predicts, which is one reason we treat the IsoFLOP estimate as an approximation and cross-check it against the surface.
 
 ## 4.4 Compute-Optimal Allocation
 
-Table 4.3 gives the pre-registered estimates. The surface frontier gives a = 0.832 [0.636, 0.958]. Under rule R3 this is consistent with Kaplan: Kaplan's 0.73 lies inside the interval and Hoffmann's 0.5 does not. The interval also contains Kaplan's fixed-batch value 0.88, which is the like-for-like reference for our design. The IsoFLOP minima give 0.659 [0.502, 0.869], also consistent with Kaplan, but only marginally, since the lower edge of the interval is 0.502. With the addendum's second seeds at 10^14, the IsoFLOP verdict becomes 'cannot distinguish'. Figure 4.2 shows the fitted relationships.
+Table 4.3 gives the pre-registered estimates. From the surface frontier, a = 0.832 [0.636, 0.958], which rule R3 classes as consistent with Kaplan: Kaplan's 0.73 is inside the interval and Hoffmann's 0.5 is not. The interval also contains 0.88, Kaplan's fixed-batch value and the like-for-like reference for our design. The IsoFLOP minima give 0.659 [0.502, 0.869]. That is also consistent with Kaplan, but only just, as the interval's lower edge is 0.502. Adding the addendum's second seeds at 10^14 changes the IsoFLOP verdict to 'cannot distinguish'. Figure 4.2 shows the fitted relationships.
 
 Table 4.3 Compute-optimal allocation exponents (95% intervals)
 | Estimate | a (N_opt ∝ C^a) | b (D_opt ∝ C^b) | Rule R3 verdict |
@@ -452,15 +448,15 @@ Figure 4.2 Compute-optimal model size (left) and data (right) against compute: 
 
 ## 4.5 Robustness of the Exponent
 
-A single exponent hides how much it depends on choices in the analysis. We therefore computed 35 estimates: three methods (surface, IsoFLOP, and IsoFLOP with a local three-point parabola), each on all cells, with each budget left out in turn, and without the runs shorter than 2,500 steps, for the original grid and for the grid with the addendum. Every point estimate lies from 0.596 to 0.911, and every one is above 0.5 (Figure 4.3); the interval edges range from 0.230 to 1.196. 23 of the 35 intervals exclude 0.5 and the rest include it, so the statement 'the exponent exceeds 0.5' holds for every point estimate but not for every interval.
+To see how much the exponent depends on choices in the analysis, we computed 35 estimates. We used three methods (surface, IsoFLOP, and IsoFLOP with a local three-point parabola) and ran each on all cells, with each budget left out in turn, and without the runs shorter than 2,500 steps, for both the original grid and the grid with the addendum. The point estimates run from 0.596 to 0.911, all above 0.5 (Figure 4.3), and the interval edges range from 0.230 to 1.196. 23 of the 35 intervals exclude 0.5 and the rest include it. Every point estimate puts the exponent above 0.5, then, but not every interval does.
 
 Figure 4.3 Every estimate of the allocation exponent with its 95% interval, grouped by method (the full list is in docs/RESULTS.md).
 
-The slope is not constant across budgets. The local exponents between consecutive IsoFLOP minima are 0.567, 0.628, 0.789 from the smallest to the largest pair of budgets, so the slope steepens towards 10^14. Leaving one budget out, the surface estimate ranges from 0.749 to 0.911 and the IsoFLOP estimate from 0.596 to 0.714. The surface method gives the higher values throughout. The learning-rate check at 10^14 found that half the rate was 1.99% worse and double the rate 0.91% worse than the rate used, so there is no evidence the LR is off at 1e14 (one cell tested).
+The slope also changes across budgets. Between consecutive IsoFLOP minima, from the smallest pair of budgets to the largest, the local exponents are 0.567, 0.628, 0.789, so the slope gets steeper towards 10^14. With one budget left out, the surface estimate ranges from 0.749 to 0.911 and the IsoFLOP estimate from 0.596 to 0.714; the surface method gives the higher values throughout. In the learning-rate check at 10^14, half the rate was 1.99% worse than the rate used and double the rate was 0.91% worse, so there is no evidence the LR is off at 1e14 (one cell tested).
 
 ## 4.6 Where the Fitted Surface Fails
 
-The root-mean-square log residual of the surface fit is 1.83%, larger than the largest standard deviation of a cell mean (0.85%), so the formula does not describe every cell within its noise. The misfit is organised by budget: the mean residual is -1.87% at 10^12, +2.30% at 3·10^12 and +1.14% at 10^13, and close to zero at the larger budgets. It is not confined to short runs (Figure 4.4): of the 6 cells trained for fewer than 2,500 steps, only 2 are under-predicted by more than 2%, and the largest residuals include small models trained for 14,449 and 23,547 steps. Optimisation-limited short runs are therefore one candidate explanation, not an established finding. In synthetic data with a short-run penalty added to our fitted surface, the penalty biased a upward by at most 0.024 and left the coverage of the intervals at 0.93 or more. Because the real misfit is larger than the noise, the surface intervals are probably too narrow, which is why the range across methods is the headline result.
+The surface fit has a root-mean-square log residual of 1.83%. That is larger than the largest standard deviation of a cell mean (0.85%), so the formula does not fit every cell to within its noise. The misfit follows the budget: the mean residual is -1.87% at 10^12, +2.30% at 3·10^12 and +1.14% at 10^13, and close to zero at the larger budgets. Short runs do not account for all of it (Figure 4.4). Of the 6 cells trained for fewer than 2,500 steps, only 2 are under-predicted by more than 2%, and the largest residuals include small models trained for 14,449 and 23,547 steps. Short runs held back by optimisation are therefore only a candidate explanation. On synthetic data, adding a short-run penalty to our fitted surface pushed a up by at most 0.024 and kept the coverage of the intervals at 0.93 or more. Since the real misfit is larger than the noise, the surface intervals are probably too narrow, and this is why we give the range across methods as the headline result.
 
 Figure 4.4 Surface-fit residual of every cell against its number of optimiser steps; the dotted line marks 2,500 steps.
 
@@ -473,28 +469,28 @@ Table 4.4 The allocation exponent under four counting conventions (RQ4)
 | Total N, exact FLOPs | 0.801 [0.596, 0.933] | -0.031 [-0.045, -0.020] | convention effect detected |
 | Total N, 6N FLOPs | 0.805 [0.588, 0.935] | -0.027 [-0.044, -0.019] | convention effect detected |
 
-The paired bootstrap detects small shifts of -0.031 to -0.008 (Table 4.4), but they are far below the 0.1 that rule R5 allows us to interpret, so no practical convention effect is claimed. This agrees with the explanation of Pearce and Song and of Porian et al.: with only 27 symbols, the embedding tables and the output layer that the conventions treat differently are a small part of our models.
+The paired bootstrap picks up small shifts of -0.031 to -0.008 (Table 4.4). These are far below the 0.1 that rule R5 lets us interpret, so we claim no practical effect of the convention. This fits the explanation given by Pearce and Song and by Porian et al. With only 27 symbols, the embedding tables and the output layer, which are the parts the conventions treat differently, make up a small share of our models.
 
 ## 4.8 Power Laws in Model Size and Data
 
-With the data fixed at 15 million characters, the loss falls with model size as a power law with exponent 0.068 over 1.39 decades (R1: power law holds). Kaplan et al. report 0.076 for models trained to convergence on unlimited data (p. 4; 20, Eq. 1.1; Table 5), a different definition. With the model fixed at (4,80), the loss against data bends visibly (R1: not a clean power law (curvature)); its no-offset exponent of 0.143 should be read with that caveat (Figure 4.5). For RQ5, removing the offset E changes the RMS residual of the surface only from 0.0183 to 0.0203, less than the noise, yet moves α from 0.189 to 0.056: E is weakly identified by these data.
+With the data fixed at 15 million characters, the loss falls with model size as a power law with exponent 0.068 over 1.39 decades (R1: power law holds). Kaplan et al. report 0.076 (p. 4; 20, Eq. 1.1; Table 5), but for models trained to convergence on unlimited data, which is a different definition. With the model fixed at (4,80), the curve of loss against data bends visibly (R1: not a clean power law (curvature)), so its no-offset exponent of 0.143 should be read with that in mind (Figure 4.5). On RQ5, dropping the offset E changes the surface's RMS residual only from 0.0183 to 0.0203, which is less than the noise, but it moves α from 0.189 to 0.056. These data pin down E only weakly.
 
 Figure 4.5 Loss against model size at 15 million characters (left) and against data for size (4,80) (right), with power-law fits without (dashed) and with (solid) an offset.
 
 ## 4.9 Held-out Test Split and Generated Text
 
-After the analysis was final, the test split, which had never been used for any decision, was evaluated once for all 89 grid models. Test loss is on average 2.6% higher than validation loss, and the logarithms of the two correlate at 0.9999, so every ranking and conclusion is the same on held-out text.
+Once the analysis was final, we evaluated all 89 grid models once on the test split, which had not been used for any decision. Test loss is on average 2.6% higher than validation loss, and the logarithms of the two correlate at 0.9999, so the rankings and conclusions all hold on held-out text.
 
 Table 4.5 Text generated at the same compute (3·10^13 FLOPs) from the prompt 'the history of '
 | Model | Cell-mean validation loss | Generated text (temperature 0.8, first characters) |
 | Largest, (8,160), 1.9M characters | 1.6726 | the history of the pold has than to beliers s repations in fore latern counts and ta macy clar re absed the crose exper consived jomber as the euch origing in the us known a project care of mone is undence and one eight eight one  |
 | Compute-optimal, (3,80), 19.0M characters | 1.3544 | the history of the time has that the estable is position use of larget council in th center control sequently have an encouraged tom so all sometimes indical assembly by the project cliff an one nine six that the described of the  |
 
-Table 4.5 illustrates what the losses mean. At the same compute, the oversized model trained on little text mixes real words with invented ones, while the compute-optimal model writes mostly real words. Both are single samples and only illustrate the difference.
+Table 4.5 gives a feel for what the losses mean. At the same compute, the oversized model trained on little text mixes real words with made-up ones, while the compute-optimal model writes mostly real words. Each is a single sample, so the table is only an illustration.
 
 ## 4.10 Comparison with Published Results
 
-Figure 4.6 places our estimates beside the published values, all read from the original papers with their locations (Table 4.6). The comparison that uses the same definition as ours is Kaplan's fixed-batch value 0.88, which lies inside our headline interval. Hoffmann's values use total parameters; our total-parameter convention moves a by less than 0.03. Absolute losses and the fitted constants E, A and B are not comparable, because the data, the tokenisation and the scale differ.
+Figure 4.6 puts our estimates next to the published values, each read from the original paper and given with its location (Table 4.6). The value defined the same way as ours is Kaplan's fixed-batch 0.88, and it falls inside our headline interval. Hoffmann's values use total parameters; switching to our total-parameter convention moves a by less than 0.03. Absolute losses and the fitted constants E, A and B cannot be compared, because the data, the tokenisation and the scale are all different.
 
 Figure 4.6 Our allocation exponents (95% intervals) beside published values read from the papers; scale, data and tokenisation differ.
 
@@ -511,26 +507,26 @@ Table 4.6 Allocation exponents compared, with the definition each uses
 
 ## 4.11 Discussion
 
-The experiment supports one conclusion firmly: at 24,736 to 2,460,320 parameters on character-level text, the compute-optimal model size grows faster with compute than the equal-split rule implies. Every estimate is above 0.5, and the pre-registered estimate is consistent with Kaplan's value under the rule fixed in advance. It does not support the stronger statement that Kaplan's allocation is correct and Hoffmann's wrong. The value of a depends on the estimator and on which budgets are included, several intervals include 0.5, and the fitted surface misfits the smallest budgets.
+One conclusion is well supported. For character-level models with 24,736 to 2,460,320 parameters, the compute-optimal model size grows faster with compute than the equal-split rule implies: every estimate is above 0.5, and under the rule fixed in advance the pre-registered estimate is consistent with Kaplan's value. The results do not show that Kaplan's allocation is right and Hoffmann's wrong. The value of a depends on the estimator and on which budgets are included, several intervals include 0.5, and the fitted surface misfits the smallest budgets.
 
-Several explanations for a larger exponent at this scale are possible, but this experiment varied none of them, so they remain candidates: the loss form does not fit the smallest budgets; the learning-rate model explains only part of the variation in the best learning rate (R^2 = 0.42), whereas Porian et al. show that per-size tuning lowers the exponent; our models are roughly ten thousand times smaller than those in the papers; and characters carry less information than word pieces. The experiment does rule out two explanations: the counting convention (Section 4.7), and noise in single runs, which the replicate seeds and the bootstraps account for.
+There are several possible reasons for the larger exponent at this scale, but the experiment varied none of them, so they remain candidates. The loss form does not fit the smallest budgets. The learning-rate model explains only part of the variation in the best learning rate (R^2 = 0.42), and Porian et al. show that tuning for each size lowers the exponent. Our models are roughly ten thousand times smaller than those in the papers, and characters carry less information than word pieces. Two explanations can be ruled out: the counting convention (Section 4.7), and noise in single runs, which the replicate seeds and the bootstraps account for.
 
-The project also produced a methodological finding that is easy to overlook: the batch-size rule of the original plan would have produced a scaling law of the optimiser rather than of the model (Section 3.7). The same kind of hidden procedural effect is what Porian et al. found at large scale, and it is the strongest argument for running pilot studies and freezing the design before the main experiment.
+The pilot also turned up a problem in the method itself. Had we kept the batch-size rule of the original plan, the fitted scaling law would have described the optimiser and not the model (Section 3.7). Porian et al. found the same kind of hidden procedural effect at large scale. For us it was the clearest reason to run pilot studies and freeze the design before the main experiment.
 
 # CHAPTER 5 CONCLUSION AND FUTURE WORK
 
 ## 5.1 Summary of the Work
 
-We built a complete, tested pipeline for scaling-law experiments on a laptop CPU, from data preparation and a from-scratch GPT implementation with exact compute accounting to curve fitting, bootstrap inference and automatic verification of every reported number. Using it, we trained 257 models and measured the compute-optimal allocation of small character-level transformers under a design frozen before the main experiment.
+We built and tested a full pipeline for scaling-law experiments on a laptop CPU. It covers data preparation, a GPT implementation written from scratch with exact compute accounting, curve fitting, bootstrap inference and automatic checking of every reported number. With it we trained 257 models and measured the compute-optimal allocation of small character-level transformers, using a design frozen before the main experiment.
 
-## 5.2 Key Findings
+## 5.2 Main Findings
 
-- The compute-optimal model size grows with compute with an exponent a from 0.596 to 0.911 across all 35 estimates; every point estimate exceeds the equal-split value of 0.5.
+- Across all 35 estimates, the exponent a for compute-optimal model size lies in the range 0.596 to 0.911, and every point estimate is above the equal-split value of 0.5.
 - The pre-registered estimate, 0.832 [0.636, 0.958], is consistent with Kaplan under rule R3, and its interval also contains Kaplan's fixed-batch value 0.88.
 - The IsoFLOP estimate is lower and less certain, and its verdict depends on the replicate seeds at the largest budget.
 - Counting conventions change a by less than 0.03, too little to interpret here.
 - The fitted loss surface misfits the smallest budgets, so its intervals are probably too narrow.
-- A batch-size rule that ties batch size to data size can masquerade as a scaling law; the pilot caught it.
+- Tying batch size to data size can produce something that looks like a scaling law; the pilot caught this.
 
 ## 5.3 Limitations
 
@@ -538,7 +534,7 @@ We built a complete, tested pipeline for scaling-law experiments on a laptop CPU
 - Exponent intervals are wide, and the estimate depends on the method and on the budgets included.
 - The learning rate comes from a fitted model, and the rates at the largest budget are extrapolated, although a check at one cell found no sign that they are wrong.
 - The batch size was fixed by a fallback rule because the preferred rule could not be satisfied.
-- The team recorded the design and the decision rules in advance, but not its expected results.
+- We recorded the design and the decision rules in advance, but not the results we expected.
 
 ## 5.4 Future Scope
 
