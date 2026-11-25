@@ -316,12 +316,14 @@ def content() -> Report:
         "model size needed grew sublinearly with the amount of data. Later scaling laws for language models start from "
         "these measurements.")
     r.h2("2.2 Scaling Laws for Neural Language Models")
-    r.p(f"Kaplan et al. {c('kaplan')} trained transformer language models over a wide range ({val('K10')}; {loc('K10')}) and "
+    r.p(f"Kaplan et al. {c('kaplan')} trained transformer language models over a wide range, with model sizes from “768 to "
+        f"1.5 billion non-embedding parameters” and datasets from “22 million to 23 billion tokens” ({loc('K10')}), and "
         f"fitted power laws relating the loss to parameters, data and compute. When size is the only limit, the loss falls "
         f"with the non-embedding parameter count with exponent α<sub>N</sub> = {val('K1')}; when data is the only limit, the "
         f"exponent is α<sub>D</sub> = {val('K2')} ({loc('K1')}). Compute is estimated from the forward cost per token, "
         f"{val('K9')} ({loc('K9')}), which includes the attention context term but leaves out the output layer. The models "
-        f"were trained with a {val('K11')} ({loc('K11')}).")
+        f"were trained with “a 3000 step linear warmup followed by a cosine decay to zero” and a batch size of “512 "
+        f"sequences of 1024 tokens” ({loc('K11')}).")
     r.p(f"On allocation, they report that the optimal model size grows as C<sub>min</sub><sup>{val('K5')}</sup> "
         f"({loc('K5')}), where C<sub>min</sub> is compute adjusted for batch size. Fitted against the compute actually spent "
         f"with a fixed batch, the same optimal points give {val('K6')} ({loc('K6')}). The paper prints both values. The one "
@@ -329,8 +331,9 @@ def content() -> Report:
         "measurements.")
     r.h2("2.3 Compute-Optimal Training")
     t_h, t_p, t_pos = r.tab_label(), r.tab_label(), r.tab_label()
-    r.p(f"Hoffmann et al. {c('hoffmann')} trained {val('H7')} ({loc('H7')}) and concluded that model size and the number of "
-        f"training tokens should be scaled in equal proportion. They estimated the allocation in three independent ways "
+    r.p(f"Hoffmann et al. {c('hoffmann')} trained over 400 language models “ranging from 70 million to over 16 billion "
+        f"parameters on 5 to 500 billion tokens” ({loc('H7')}) and concluded that “model size and the number of training "
+        f"tokens should be scaled in equal proportions”. They estimated the allocation in three independent ways "
         f"({t_h}); the third fits a parametric loss surface to all runs at once:")
     e_surf = r.eq_label()
     r.eq(e_surf, "L(N, D) = E + A / N<sup>α</sup> + B / D<sup>β</sup>")
@@ -357,8 +360,10 @@ def content() -> Report:
         ["3", "Cosine decay matched to the run length", val("P5")],
         ["4", "Tune the optimiser for each model size", val("P6")]],
         widths=[0.6, 3.3, 4.2], font=10)
-    r.p(f"Pearce and Song {c('pearce')} argue that {val('S1')} ({loc('S1')}). In their simulation the two conventions give "
-        f"{val('S3')} ({loc('S3')}), and they recommend that future studies {val('S2')} ({loc('S2')}).")
+    r.p(f"Pearce and Song {c('pearce')} argue that much of the Kaplan-Chinchilla discrepancy comes from Kaplan “counting "
+        f"non-embedding rather than total parameters”, together with an analysis done at small scale ({loc('S1')}). In "
+        f"their simulation the two conventions give {val('S3')} ({loc('S3')}), and they recommend that the scaling community "
+        f"“measures total parameters and total compute, and uses an offset in the compute-loss relationship” ({loc('S2')}).")
     r.p(f"Besiroglu et al. {c('besiroglu')} tried to replicate Hoffmann's third approach using data reconstructed from the "
         "published plots. In their analysis the reported estimates did not agree with the first two approaches and the "
         "confidence intervals were implausibly narrow, while their own re-derivation matched approaches 1 and 2. We ran "
@@ -384,9 +389,11 @@ def content() -> Report:
         f"before collecting data {c('nosek')}.")
     r.table(t_pos, "Positioning of this work among the reviewed studies", [
         ["Study", "Scale studied", "Allocation methods", "Reported a"],
-        [f"Kaplan et al. {c('kaplan')}", val("K10"), "Optimal points from training curves",
+        [f"Kaplan et al. {c('kaplan')}", "768 to 1.5B non-embedding parameters; 22M to 23B tokens",
+         "Optimal points from training curves",
          f"{val('K5')} (batch-adjusted); {val('K6')} (fixed batch)"],
-        [f"Hoffmann et al. {c('hoffmann')}", val("H7"), "Curve minima, IsoFLOP, parametric surface", "0.50, 0.49, 0.46"],
+        [f"Hoffmann et al. {c('hoffmann')}", "over 400 models; 70M to over 16B parameters; 5B to 500B tokens",
+         "Curve minima, IsoFLOP, parametric surface", "0.50, 0.49, 0.46"],
         [f"Porian et al. {c('porian')}", val("P12"), "Kaplan-style procedure, corrected step by step", "0.864 to 0.518 (OWT2)"],
         [f"Pearce and Song {c('pearce')}", "Simulation from a Chinchilla fit", "Two parameter-counting conventions", val("S3")],
         ["This work", f"{F['design_N_min']:,} to {F['design_N_max']:,} non-embedding parameters; text8 characters; one CPU",

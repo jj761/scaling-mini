@@ -150,13 +150,13 @@ Hestness et al. [1] measured how generalisation error falls as the training set 
 
 ## 2.2 Scaling Laws for Neural Language Models
 
-Kaplan et al. [2] trained transformer language models over a wide range (768 to 1.5 billion non-embedding parameters; 22 million to 23 billion tokens; p. 7, text (bullet list)) and fitted power laws relating the loss to parameters, data and compute. When size is the only limit, the loss falls with the non-embedding parameter count with exponent α_N = 0.076; when data is the only limit, the exponent is α_D = 0.095 (p. 4; 20, Eq. 1.1; Table 5). Compute is estimated from the forward cost per token, C_forward = 2N + 2 n_layer n_ctx d_model (p. 6; 7, Eq. 2.2; Table 1), which includes the attention context term but leaves out the output layer. The models were trained with a 3000 step linear warmup followed by a cosine decay to zero; 512 sequences of 1024 tokens (p. 7, text).
+Kaplan et al. [2] trained transformer language models over a wide range, with model sizes from “768 to 1.5 billion non-embedding parameters” and datasets from “22 million to 23 billion tokens” (p. 7, text (bullet list)), and fitted power laws relating the loss to parameters, data and compute. When size is the only limit, the loss falls with the non-embedding parameter count with exponent α_N = 0.076; when data is the only limit, the exponent is α_D = 0.095 (p. 4; 20, Eq. 1.1; Table 5). Compute is estimated from the forward cost per token, C_forward = 2N + 2 n_layer n_ctx d_model (p. 6; 7, Eq. 2.2; Table 1), which includes the attention context term but leaves out the output layer. The models were trained with “a 3000 step linear warmup followed by a cosine decay to zero” and a batch size of “512 sequences of 1024 tokens” (p. 7, text).
 
 On allocation, they report that the optimal model size grows as C_min^0.73 (p. 5; 16; 20, Eq. 6.1; Figure 14 left; Table 6 (p_N)), where C_min is compute adjusted for batch size. Fitted against the compute actually spent with a fixed batch, the same optimal points give 0.88 (p. 16, Figure 14 left (legend)). The paper prints both values. The one usually quoted is 0.73, but because we also train with a fixed batch, 0.88 is the like-for-like comparison for our measurements.
 
 ## 2.3 Compute-Optimal Training
 
-Hoffmann et al. [3] trained over 400 models, 70 million to over 16 billion parameters, 5 to 500 billion tokens (p. 1, text) and concluded that model size and the number of training tokens should be scaled in equal proportion. They estimated the allocation in three independent ways (Table 2.1); the third fits a parametric loss surface to all runs at once:
+Hoffmann et al. [3] trained over 400 language models “ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens” (p. 1, text) and concluded that “model size and the number of training tokens should be scaled in equal proportions”. They estimated the allocation in three independent ways (Table 2.1); the third fits a parametric loss surface to all runs at once:
 
 L(N, D) = E + A / N^α + B / D^β (2.1)
 
@@ -180,7 +180,7 @@ Table 2.2 The step-by-step corrections of Porian et al. (p. 5, Table 1)
 | 3 | Cosine decay matched to the run length | OpenWebText2 0.574 (0.54, 0.61); RefinedWeb 0.571 (0.56, 0.59) |
 | 4 | Tune the optimiser for each model size | OpenWebText2 0.518 (0.49, 0.54); RefinedWeb 0.497 (0.49, 0.50) |
 
-Pearce and Song [5] argue that much of the Kaplan-Chinchilla discrepancy comes from counting non-embedding rather than total parameters, at small scale (p. 1, text; Figure 1). In their simulation the two conventions give 0.51 with total parameters (close to 0.50); local 0.78 with non-embedding parameters (close to 0.73) (p. 1, Figure 1), and they recommend that future studies use total parameters and total compute, and an offset in the compute-loss relationship (p. 1; 2, text (bullet list)).
+Pearce and Song [5] argue that much of the Kaplan-Chinchilla discrepancy comes from Kaplan “counting non-embedding rather than total parameters”, together with an analysis done at small scale (p. 1, text; Figure 1). In their simulation the two conventions give 0.51 with total parameters (close to 0.50); local 0.78 with non-embedding parameters (close to 0.73) (p. 1, Figure 1), and they recommend that the scaling community “measures total parameters and total compute, and uses an offset in the compute-loss relationship” (p. 1; 2, text (bullet list)).
 
 Besiroglu et al. [6] tried to replicate Hoffmann's third approach using data reconstructed from the published plots. In their analysis the reported estimates did not agree with the first two approaches and the confidence intervals were implausibly narrow, while their own re-derivation matched approaches 1 and 2. We ran into a related problem while extracting values for this project: in Hoffmann's Table 2, the approach-3 point estimate for a lies outside its own printed interval (a = 0.46 (0.454, 0.455)).
 
@@ -194,8 +194,8 @@ The published studies differ in scale, data, counting conventions and fitting me
 
 Table 2.3 Positioning of this work among the reviewed studies
 | Study | Scale studied | Allocation methods | Reported a |
-| Kaplan et al. [2] | 768 to 1.5 billion non-embedding parameters; 22 million to 23 billion tokens | Optimal points from training curves | 0.73 (batch-adjusted); 0.88 (fixed batch) |
-| Hoffmann et al. [3] | over 400 models, 70 million to over 16 billion parameters, 5 to 500 billion tokens | Curve minima, IsoFLOP, parametric surface | 0.50, 0.49, 0.46 |
+| Kaplan et al. [2] | 768 to 1.5B non-embedding parameters; 22M to 23B tokens | Optimal points from training curves | 0.73 (batch-adjusted); 0.88 (fixed batch) |
+| Hoffmann et al. [3] | over 400 models; 70M to over 16B parameters; 5B to 500B tokens | Curve minima, IsoFLOP, parametric surface | 0.50, 0.49, 0.46 |
 | Porian et al. [4] | 16 models from 5M to 901M parameters; OpenWebText2 (~30B tokens) and RefinedWeb (~600B tokens) | Kaplan-style procedure, corrected step by step | 0.864 to 0.518 (OWT2) |
 | Pearce and Song [5] | Simulation from a Chinchilla fit | Two parameter-counting conventions | 0.51 with total parameters (close to 0.50); local 0.78 with non-embedding parameters (close to 0.73) |
 | This work | 24,736 to 2,460,320 non-embedding parameters; text8 characters; one CPU | IsoFLOP and parametric surface, four conventions, bootstraps | 0.596 to 0.911 |
