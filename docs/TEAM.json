@@ -1,10 +1,23 @@
 {
   "_how_to_use": "Edit these values, add or remove students as needed, then run: python scripts/make_final_report.py and python scripts/make_final_deck.py --pdf. Values left in [[...]] are highlighted yellow in the report.",
   "students": [
-    {"name": "Student 1", "roll": ""},
-    {"name": "Student 2", "roll": ""},
-    {"name": "Student 3", "roll": ""}
+    {
+      "name": "Student 1",
+      "roll": ""
+    },
+    {
+      "name": "Student 2",
+      "roll": ""
+    },
+    {
+      "name": "Student 3",
+      "roll": ""
+    }
   ],
-  "guide": {"name": "Dr. Vandana Bhattacharjee", "designation": "Professor"},
-  "head_of_department": "Dr. Abhijit Mustafi"
+  "guide": {
+    "name": "Dr. Vandana Bhattacharjee",
+    "designation": "Professor"
+  },
+  "head_of_department": "Dr. Abhijit Mustafi",
+  "_note": "Public version: student names and roll numbers are withheld."
 }

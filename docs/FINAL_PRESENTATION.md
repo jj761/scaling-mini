@@ -3,9 +3,9 @@ Compute-optimal allocation in small character-level transformers
 Department of Computer Science and Engineering · Birla Institute of Technology, Mesra
 B.Tech Computer Science and Engineering · Minor Project
 Introduce the team and the guide. One sentence on the topic: how a fixed compute budget should be split between a bigger model and more training data, measured on small models we trained ourselves.
-- TEAM  (TEAM)
-- TEAM  (TEAM)
-- TEAM  (TEAM)
+- TEAM
+- TEAM
+- TEAM
 - TEAM
 - TEAM
 - Department of CSE, BIT Mesra

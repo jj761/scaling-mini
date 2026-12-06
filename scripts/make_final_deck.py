@@ -47,7 +47,7 @@ def content() -> dict:
                "institute": "Department of Computer Science and Engineering · Birla Institute of Technology, Mesra",
                "title": "Scaling Laws in Miniature",
                "subtitle": "Compute-optimal allocation in small character-level transformers",
-               "students": [plain(f"{x['name']}  ({x['roll']})") for x in TEAM["students"]],
+               "students": [plain(x["name"] + (f"  ({x['roll']})" if x["roll"] else "")) for x in TEAM["students"]],
                "guide": [plain(TEAM["guide"]["name"]), plain(TEAM["guide"]["designation"]), "Department of CSE, BIT Mesra"],
                "footer": "B.Tech Computer Science and Engineering · Minor Project",
                "notes": "Introduce the team and the guide. One sentence on the topic: how a fixed compute budget should be split "
@@ -282,7 +282,7 @@ def main() -> None:
     cj.write_text(json.dumps(cnt, indent=1, ensure_ascii=False), encoding="utf-8")
     text = to_md(cnt)
     for x in TEAM["students"]:
-        for v in (x["name"], x["roll"]):
+        for v in filter(None, (x["name"], x["roll"])):
             text = text.replace(plain(v), "TEAM")
     for v in (TEAM["guide"]["name"], TEAM["guide"]["designation"]):
         text = text.replace(plain(v), "TEAM")

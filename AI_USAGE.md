@@ -15,3 +15,6 @@ This file records which files a coding agent (Claude Code) produced. The team re
 | 2026-11-12 | scripts/{make_final_report,make_final_deck,make_report_figures}.py, slides/build_report.js, slides/build.js layouts, docs/{FINAL_REPORT,FINAL_PRESENTATION}.*, docs/{REFERENCES.csv,SUBMISSION_PLAN.md,TEAM.json}, check_numbers.py label handling | agent | |
 | 2026-11-24 | scripts/make_final_report.py prose revised for plain wording; docs/FINAL_REPORT.* rebuilt (AI use already disclosed to the professor) | agent, at the team's request | |
 | 2026-11-25 | scripts/make_viva_guide.py, docs/VIVA_GUIDE.pdf (viva guide for a team member) | agent | |
+| 2026-11-25 | scripts/make_final_report.py second plain-wording pass (headings in sentence case, bold run-in labels removed, straight quotes, n/a for empty table cells); docs/FINAL_REPORT.* rebuilt | agent, at the team's request | |
+| 2026-11-25 | scripts/make_final_report.py third plain-wording pass (Sections 1.3, 2.3, 2.4, 3.1, 4.5, 4.7, 4.11, 5.4); docs/FINAL_REPORT.* rebuilt | agent, at the team's request | |
+| 2026-11-25 | scripts/make_final_report.py fourth plain-wording pass (abstract and all chapter prose in a plainer student voice; numbers, headings, tables and quotes unchanged); docs/FINAL_REPORT.* rebuilt | agent, at the team's request | |

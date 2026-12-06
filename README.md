@@ -1,19 +1,36 @@
 # Scaling Laws in Miniature
 
+![Python 3.13](https://img.shields.io/badge/python-3.13-3776AB) ![PyTorch 2.14 (CPU)](https://img.shields.io/badge/PyTorch-2.14%20CPU-EE4C2C)
+![96 tests](https://img.shields.io/badge/tests-96%20passing-2E7D32) ![Pre-registered](https://img.shields.io/badge/design-pre--registered-0E5E6F)
+![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
+
 **How should a fixed compute budget be split between a bigger model and more training data?**
 We answer this question at laptop scale. We train small GPT-style, character-level language models on a CPU and fit
 the same scaling laws as Kaplan et al. (2020) and Hoffmann et al. (2022, "Chinchilla"). We then compare the results
 with those two papers and with the follow-up papers by Porian et al. (2024) and Pearce & Song (2024).
 
-This is a B.Tech CSE Semester V minor project at BIT Mesra. It is a **controlled, pre-registered, small-scale
-replication**, not a new method. Every number in the report traces back to a result file, and every paper value
+This is a B.Tech CSE Semester V minor project at BIT Mesra, built by a team of three students (names are withheld
+in this public version). It was presented to the department panel and **graded A**. It is a **controlled,
+pre-registered, small-scale replication**, not a new method. Every number in the report traces back to a result file, and every paper value
 traces to a page in the PDF. A fresh clone reproduces the analysis byte for byte.
+
+### At a glance
+
+- **Result:** the compute-optimal model size grows as C^a with **a between 0.596 and 0.911** across 35 estimates
+  (pre-registered estimate 0.832 [0.636, 0.958]), above Chinchilla's 0.5 at this tiny scale.
+- **Built from scratch:** a GPT-style transformer, exact FLOP accounting, a resumable parallel training runner,
+  scaling-law fitting (Huber + L-BFGS-B, IsoFLOP parabolas) and bootstrap inference, in about 1,900 lines of library code plus tests.
+- **Run like a study:** 257 trained models on one laptop CPU, a design frozen in git before the main runs, a pilot
+  that caught a batch-size artefact before it could fake a scaling law, and a hostile self-audit.
+- **Checkable:** 96 automated tests, every reported number traced to a result file by a checker, every paper value
+  verified against its PDF page, and a fresh-clone rebuild that reproduces the result tables byte for byte.
 
 | Start here | |
 |---|---|
 | **Final project report** (department template) | [docs/FINAL_REPORT.pdf](docs/FINAL_REPORT.pdf) / [.docx](docs/FINAL_REPORT.docx) (5 chapters, 28 body pages) |
 | **Final presentation** (department guidelines) | [docs/FINAL_PRESENTATION.pdf](docs/FINAL_PRESENTATION.pdf) / [.pptx](docs/FINAL_PRESENTATION.pptx) (15 slides, speaker notes) |
-| How to finish and submit them | [docs/SUBMISSION_PLAN.md](docs/SUBMISSION_PLAN.md); team details in [docs/TEAM.json](docs/TEAM.json) |
+| Viva guide: the project from scratch | [docs/VIVA_GUIDE.pdf](docs/VIVA_GUIDE.pdf) (27 pages, worked examples, likely questions) |
+| Presentation script | [docs/PRESENTATION_SCRIPT.pdf](docs/PRESENTATION_SCRIPT.pdf) (15-minute talk, slide by slide) |
 | Short paper-style report | [docs/REPORT.pdf](docs/REPORT.pdf) (8 pages + appendix) |
 | Presentation (panel, long) | [docs/SLIDES.pdf](docs/SLIDES.pdf) / [.pptx](docs/SLIDES.pptx) (14 slides + 3 backup) |
 | Presentation (approval, short) | [docs/APPROVAL_DECK.pdf](docs/APPROVAL_DECK.pdf) / [.pptx](docs/APPROVAL_DECK.pptx) (13 slides) |
@@ -332,10 +349,15 @@ paper verification → addendum → audit → fresh-clone reproduction.
 
 ## 13. Status and AI use
 
-All computation is complete and reproduced. Items only the team can do (supervisor approval, a human spot-check of
-the paper values, the text8 licence line, names, the AI-use statement, rehearsal) are listed in
-[docs/HUMAN_TODO.md](docs/HUMAN_TODO.md). The full checklist is [docs/DONE.md](docs/DONE.md).
+**Complete.** The project was presented to the department panel and graded A. All computation is complete and
+reproduced; the working checklists from the project are kept in [docs/HUMAN_TODO.md](docs/HUMAN_TODO.md) and
+[docs/DONE.md](docs/DONE.md).
 
 A coding agent (Claude Code) wrote much of the code and the generated documents under the tests above. What it
 produced is listed in [AI_USAGE.md](AI_USAGE.md), and every team member reviews and must be able to explain each
 module.
+
+## License
+
+The code is released under the [MIT License](LICENSE). The text8 corpus and the four papers are not redistributed
+here and keep their own terms.

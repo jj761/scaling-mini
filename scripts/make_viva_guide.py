@@ -686,7 +686,7 @@ def build(tmp: Path):
     A(P("Compute-optimal allocation in small character-level transformers, explained from scratch for the viva",
         "subtitle"))
     A(sp(18))
-    A(P("Prepared for Student 1, one of the three authors. It assumes programming and DSA, and no machine-"
+    A(P("Prepared for a member of the team. It assumes programming and DSA, and no machine-"
         "learning theory beyond what a neural network is. Every step of the project is explained in the order it was "
         "done, each formula is worked through with the project's own numbers, and the last sections list the weak "
         "points, likely viva questions and the problems found in the documents."))
