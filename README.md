@@ -9,11 +9,6 @@ We answer this question at laptop scale. We train small GPT-style, character-lev
 the same scaling laws as Kaplan et al. (2020) and Hoffmann et al. (2022, "Chinchilla"). We then compare the results
 with those two papers and with the follow-up papers by Porian et al. (2024) and Pearce & Song (2024).
 
-This is a B.Tech CSE Semester V minor project at BIT Mesra, built by a team of three students (names are withheld
-in this public version). It was presented to the department panel and **graded A**. It is a **controlled,
-pre-registered, small-scale replication**, not a new method. Every number in the report traces back to a result file, and every paper value
-traces to a page in the PDF. A fresh clone reproduces the analysis byte for byte.
-
 ### At a glance
 
 - **Result:** the compute-optimal model size grows as C^a with **a between 0.596 and 0.911** across 35 estimates
@@ -54,7 +49,6 @@ traces to a page in the PDF. A fresh clone reproduces the analysis byte for byte
 10. [Limitations](#10-limitations)
 11. [Timeline and git tags](#11-timeline-and-git-tags)
 12. [Data, papers and licences](#12-data-papers-and-licences)
-13. [Status and AI use](#13-status-and-ai-use)
 
 ---
 
@@ -347,15 +341,6 @@ paper verification → addendum → audit → fresh-clone reproduction.
   - Porian et al., *Resolving Discrepancies in Compute-Optimal Scaling of Language Models*, arXiv:2406.19146v4
   - Pearce & Song, *Reconciling Kaplan and Chinchilla Scaling Laws*, arXiv:2406.12907v3
 
-## 13. Status and AI use
-
-**Complete.** The project was presented to the department panel and graded A. All computation is complete and
-reproduced; the working checklists from the project are kept in [docs/HUMAN_TODO.md](docs/HUMAN_TODO.md) and
-[docs/DONE.md](docs/DONE.md).
-
-A coding agent (Claude Code) wrote much of the code and the generated documents under the tests above. What it
-produced is listed in [AI_USAGE.md](AI_USAGE.md), and every team member reviews and must be able to explain each
-module.
 
 ## License
 
